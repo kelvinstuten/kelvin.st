@@ -12,7 +12,7 @@ export type Output =
   | { kind: 'none' }
 
 // Top-level personal commands; favourite games and cars only appear under `favorites`
-export const ABOUT_IDS = ['hobbies', 'favorites', 'tools']
+export const ABOUT_IDS = ['projects', 'hobbies', 'favorites', 'tools']
 export const FILES = ['skills/', ...ABOUT_IDS.map((id) => `${id}.txt`)]
 // Commands offered by Tab completion (hidden gimmicks are left out on purpose)
 export const COMMANDS = ['help', 'ls', 'cat', 'skills', ...ABOUT_IDS, 'whoami', 'contact', 'credits', 'clear']
@@ -63,6 +63,7 @@ export function run(raw: string): Output | 'clear' {
         title: 'Available commands:',
         rows: [
           ['skills [group]', 'my skills, e.g. skills cloud'],
+          ['projects', 'apps I built'],
           ['hobbies', 'what I do when I am not working'],
           ['favorites', 'favourite games, cars & websites'],
           ['tools', 'tools I work with'],
