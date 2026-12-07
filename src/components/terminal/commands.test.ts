@@ -27,7 +27,7 @@ describe('run', () => {
     const output = run('help')
     assert.ok(output !== 'clear' && output.kind === 'table')
     const listed = output.rows.map(([cmd]) => cmd)
-    for (const cmd of ['hobbies', 'favorites', 'tools', 'whoami', 'contact', 'credits', 'clear']) {
+    for (const cmd of ['projects', 'hobbies', 'favorites', 'tools', 'whoami', 'contact', 'credits', 'clear']) {
       assert.ok(listed.includes(cmd), `help should list ${cmd}`)
     }
     for (const hidden of ['sudo', 'fortune', 'coffee', 'games', 'cars']) {
@@ -77,13 +77,22 @@ describe('run', () => {
     assert.match(asText(run('cars')), /command not found/)
   })
 
+  it('lists projects with GitHub links', () => {
+    const output = run('projects')
+    assert.ok(output !== 'clear' && output.kind === 'sections')
+    const [projects] = output.sections
+    assert.equal(projects.title, 'Projects')
+    assert.deepEqual(projects.items.map((item) => item.label), ['AutoTabGroups', 'PriceWatchy'])
+    assert.ok(projects.items.every((item) => item.href?.startsWith('https://github.com/kelvinstuten/')))
+  })
+
   it('shows hobbies and tools', () => {
     assert.deepEqual(sectionTitles(run('hobbies')), ['Hobbies'])
     assert.deepEqual(sectionTitles(run('tools')), ['Tools'])
   })
 
   it('lists files with ls and opens them with cat', () => {
-    assert.match(asText(run('ls')), /skills\/ {2}hobbies\.txt {2}favorites\.txt {2}tools\.txt/)
+    assert.match(asText(run('ls')), /skills\/ {2}projects\.txt {2}hobbies\.txt {2}favorites\.txt {2}tools\.txt/)
     assert.deepEqual(sectionTitles(run('cat tools.txt')), sectionTitles(run('tools')))
     assert.match(asText(run('cat skills/')), /Is a directory/)
     assert.match(asText(run('cat secrets.txt')), /No such file or directory/)
@@ -124,6 +133,6 @@ describe('complete', () => {
 
   it('only offers public commands and existing files', () => {
     assert.ok(!COMMANDS.includes('sudo'))
-    assert.deepEqual(FILES, ['skills/', 'hobbies.txt', 'favorites.txt', 'tools.txt'])
+    assert.deepEqual(FILES, ['skills/', 'projects.txt', 'hobbies.txt', 'favorites.txt', 'tools.txt'])
   })
 })

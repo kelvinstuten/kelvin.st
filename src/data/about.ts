@@ -53,6 +53,22 @@ export const aboutSections: AboutSection[] = [
     ],
   },
   {
+    id: 'projects',
+    title: 'Projects',
+    items: [
+      {
+        label: 'AutoTabGroups',
+        note: 'browser extension that sorts your tabs into groups by domain, no server or tracking',
+        href: 'https://github.com/kelvinstuten/AutoTabGroups',
+      },
+      {
+        label: 'PriceWatchy',
+        note: 'browser extension that tracks prices in any webshop, all stored in your own browser',
+        href: 'https://github.com/kelvinstuten/PriceWatchy',
+      },
+    ],
+  },
+  {
     id: 'tools',
     title: 'Tools',
     items: [{ label: 'Obsidian' }, { label: 'Visual Studio Code' }, { label: 'Claude' }, { label: 'Unsloth Studio' }],
