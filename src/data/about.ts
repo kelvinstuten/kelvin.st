@@ -66,6 +66,11 @@ export const aboutSections: AboutSection[] = [
         note: 'browser extension that tracks prices in any webshop, all stored in your own browser',
         href: 'https://github.com/kelvinstuten/PriceWatchy',
       },
+      {
+        label: 'QuickWatchPiP',
+        note: "browser extension that pops your favourite Twitch and YouTube livestreams into Picture-in-Picture and shows who's live",
+        href: 'https://github.com/kelvinstuten/QuickWatchPiP',
+      },
     ],
   },
   {
