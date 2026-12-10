@@ -2,13 +2,15 @@
 
 ![kelvin.st](.github/social-preview-1280x640.png)
 
-The personal website of Kelvin Stuten, DevOps Tech Lead, live at **[kelvin.st](https://kelvin.st)**. One fast, static page: a short intro, and an interactive terminal that shows my skills and answers to commands.
+The personal website of Kelvin Stuten, DevOps Tech Lead, live at **[kelvin.st](https://kelvin.st)**. Two fast, static pages: a short intro with an interactive terminal that shows my skills and answers to commands, and a page with my projects.
 
 - **The terminal types itself**: on load it runs `skills --all` and lists my skills in six groups. The text is in the HTML from the start; only the typing is a CSS animation.
 - **Type your own commands**: click inside and try `help`. There are commands for my projects, hobbies, favourites, tools and how to reach me. Tab completes, ↑/↓ walks the history, `ls` and `cat` browse it like files.
-- **Hidden until you ask**: projects, hobbies and favourites only appear through a command, but are in the HTML so search engines can still read them.
+- **Hidden until you ask**: hobbies, favourites and tools only appear through a command, but are in the HTML so search engines can still read them.
+- **Projects page**: my browser extensions with their store images and links to the Chrome Web Store and GitHub, at [/projects](https://kelvin.st/projects).
+- **Menu in reach**: Home and Projects sit in the sidebar under my name; on phones a small menu bar slides in once you scroll past it.
 - **Light or dark**: follows your system setting. The toggle in the corner overrides it; switching back to your system's choice follows the system again.
-- **Fast and private**: statically rendered, the photo is served as AVIF/WebP, no cookies, and strict security headers.
+- **Fast and private**: statically rendered, images are served as AVIF/WebP, no cookies, and security headers.
 - **Works everywhere**: desktop, tablet and phone, with no sideways scrolling; respects reduced motion.
 
 ## Screenshots
@@ -17,6 +19,7 @@ The personal website of Kelvin Stuten, DevOps Tech Lead, live at **[kelvin.st](h
   <img src=".github/readme/screenshot-1-dark.png" width="100%" alt="The homepage in dark mode, with the terminal listing the skill groups">
   <img src=".github/readme/screenshot-2-light.png" width="49%" alt="The homepage in light mode">
   <img src=".github/readme/screenshot-3-terminal.png" width="49%" alt="The terminal after typing help and projects">
+  <img src=".github/readme/screenshot-5-projects.png" width="100%" alt="The projects page with PriceWatchy featured">
 </p>
 <p align="center">
   <img src=".github/readme/screenshot-4-mobile.png" width="30%" alt="The homepage on a phone">
@@ -44,14 +47,16 @@ Install with `--ignore-scripts` so package install scripts never run on your mac
 | `npm start` | Serve the production build |
 | `npm run lint` | ESLint |
 | `npm run typecheck` | TypeScript type check |
-| `npm test` | Unit tests for the terminal commands |
+| `npm test` | Unit tests: terminal commands, projects data and the menu |
 
 ## Changing the content
 
 | What | Where |
 |---|---|
 | Skills in the terminal | `src/data/skills.ts` |
-| Projects, hobbies, favourites (games, cars, websites) and tools | `src/data/about.ts` |
+| Projects (page and terminal), with images in `public/images/projects/` | `src/data/projects.ts` |
+| Hobbies, favourites (games, cars, websites) and tools | `src/data/about.ts` |
+| Menu pages | `src/data/navigation.ts` |
 | Terminal commands and the `help` text | `src/components/terminal/commands.ts` |
 | Intro text | `src/app/page.tsx` |
 | Photo and social links | `src/components/sidebar.tsx` |
@@ -64,6 +69,7 @@ src/
   app/
     layout.tsx        the page frame: sidebar + main panel, metadata and structured data (WebSite, ProfilePage, Person)
     page.tsx          the intro and the terminal
+    projects/page.tsx the projects page: one featured card, the rest in a grid
     not-found.tsx     the 404 page ("This page got lost in the pipeline")
     manifest.ts       web app manifest: name, colours and icons for a home screen
     sitemap.ts        sitemap.xml
@@ -73,14 +79,19 @@ src/
       commands.ts       what each command does: plain functions without React
       commands.test.ts  tests for every command, run with Node's built-in test runner
     sidebar.tsx       photo, name and links
+    SidebarNav.tsx    the Home / Projects menu in the sidebar
+    StickyMobileNav.tsx  phones: a small menu bar that slides in once the sidebar menu scrolls away
     ThemeProvider.tsx light/dark, following the system (next-themes)
     ThemeToggle.tsx   the sun/moon button
   data/
     skills.ts         skill groups (also used for search engines' "knowsAbout")
-    about.ts          projects, hobbies, favourites and tools
+    projects.ts       projects: the single source for the projects page and the terminal's `projects` command
+    projects.test.ts  tests for the projects data and that every menu page exists
+    about.ts          hobbies, favourites and tools (the projects section is derived from projects.ts)
+    navigation.ts     the pages in the menu
   styles/
     globals.css       colours, the terminal's typing animation and scrollbar
-public/               photo, favicons, robots.txt
+public/               photo, project images, favicons, robots.txt
 next.config.js        security headers and image settings
 .github/
   workflows/ci.yml    lint, typecheck, tests, build and npm audit on every pull request
@@ -96,7 +107,7 @@ How it fits together: the content lives in `src/data/`, the terminal logic in `c
 npm test
 ```
 
-They cover `help`, `skills`, `projects`, `hobbies`, `favorites`, `tools`, `credits`, `ls` and `cat`, Tab completion and unknown commands, and check that the favourite websites and projects link out over https.
+They cover `help`, `skills`, `projects`, `hobbies`, `favorites`, `tools`, `credits`, `ls` and `cat`, Tab completion and unknown commands, and check that the favourite websites and projects link out over https. The projects tests also check that every project has an image, that exactly one is featured, that the terminal and the page list the same projects, and that every menu page exists.
 
 ## Quality and security
 

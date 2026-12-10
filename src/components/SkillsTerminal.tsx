@@ -280,9 +280,10 @@ export default function SkillsTerminal() {
           ))}
         </div>
 
-        {/* Personal content only appears through commands, but is in the HTML for search engines */}
+        {/* Personal content only appears through commands, but is in the HTML for search engines.
+            Projects are left out: they have their own visible page at /projects. */}
         <div hidden>
-          {aboutSections.map((section) => (
+          {aboutSections.filter((section) => section.id !== 'projects').map((section) => (
             <SectionList key={section.id} section={section} asHeading />
           ))}
         </div>
