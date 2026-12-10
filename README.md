@@ -67,12 +67,13 @@ Install with `--ignore-scripts` so package install scripts never run on your mac
 ```
 src/
   app/
-    layout.tsx        the page frame: sidebar + main panel, metadata and structured data (WebSite, ProfilePage, Person)
+    layout.tsx        the page frame: sidebar + main panel, metadata and structured data (WebSite, Person)
     page.tsx          the intro and the terminal
     projects/page.tsx the projects page: one featured card, the rest in a grid
     not-found.tsx     the 404 page ("This page got lost in the pipeline")
     manifest.ts       web app manifest: name, colours and icons for a home screen
     sitemap.ts        sitemap.xml
+    favicon.ico       browser-tab icon (16, 32, 48 px); apple-icon.png is the iPhone home-screen icon
     llms.txt/route.ts /llms.txt, a summary of the site for AI assistants (built from the data files)
   components/
     SkillsTerminal.tsx  the terminal: renders output, input, history, the CSS intro animation
@@ -95,7 +96,7 @@ src/
     llms.ts           the text of /llms.txt
   styles/
     globals.css       colours, the terminal's typing animation and scrollbar
-public/               photo, project images, link-preview image, favicons, robots.txt, .well-known/security.txt
+public/               photo, project images, link-preview image, Android icons, robots.txt, .well-known/security.txt
 next.config.js        security headers and image settings
 .github/
   workflows/ci.yml    lint, typecheck, tests, build and npm audit on every pull request
