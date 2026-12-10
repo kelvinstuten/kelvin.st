@@ -1,10 +1,12 @@
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faGraduationCap, faCode, faSeedling, faRoute, faCloud, faPalette } from '@fortawesome/free-solid-svg-icons'
 import SkillsTerminal from '@/components/SkillsTerminal'
+import { profilePageJsonLd } from '@/data/structuredData'
 
 export default function Home() {
   return (
       <div className='grid'>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(profilePageJsonLd()) }} />
         <section className='grid gap-2 mb-5 md:mb-10' aria-labelledby="intro-heading">
             <h2 id="intro-heading" className="text-3xl md:text-4xl 2xl:text-5xl">Hi, I&apos;m Kelvin!</h2>
             <p className="text-lg md:text-xl 2xl:text-2xl">Started as a student <FontAwesomeIcon icon={faGraduationCap} aria-hidden /> web designer <FontAwesomeIcon icon={faPalette} aria-hidden /></p>

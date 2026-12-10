@@ -3,6 +3,7 @@ import Image from 'next/image'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faGithub, faChrome } from '@fortawesome/free-brands-svg-icons'
 import { projects, type Project } from '@/data/projects'
+import { projectsJsonLd } from '@/data/structuredData'
 
 export const metadata: Metadata = {
   title: 'Projects | Kelvin Stuten',
@@ -69,6 +70,7 @@ export default function ProjectsPage() {
   const others = projects.filter((project) => project !== featured)
   return (
     <div className="grid w-full max-w-5xl gap-6">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(projectsJsonLd(projects)) }} />
       <section className="grid gap-2" aria-labelledby="projects-heading">
         <h2 id="projects-heading" className="text-3xl md:text-4xl 2xl:text-5xl">
           Projects

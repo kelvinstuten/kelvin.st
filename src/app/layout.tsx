@@ -11,6 +11,7 @@ config.autoAddCss = false
 
 import Sidebar from '../components/sidebar';
 import { skills } from '@/data/skills';
+import { SITE_URL, PERSON_ID, WEBSITE_ID } from '@/data/site';
 import ThemeProvider from '../components/ThemeProvider';
 import ThemeToggle from '../components/ThemeToggle';
 import StickyMobileNav from '../components/StickyMobileNav';
@@ -19,7 +20,7 @@ import '@/styles/globals.css'
 
 const inter = Inter({ subsets: ['latin'] })
 
-const siteUrl = 'https://kelvin.st'
+const siteUrl = SITE_URL
 const title = 'Kelvin Stuten | DevOps Tech Lead'
 const description =
   'Kelvin Stuten is a DevOps Tech Lead specializing in Azure, Kubernetes, CI/CD pipelines, AI agents and cloud-native web development.'
@@ -67,10 +68,10 @@ export const metadata: Metadata = {
   ],
 }
 
-// Structured data (schema.org) for search engines. Only describe what is visible on the page.
-// WebSite gives Google the site name, ProfilePage marks this as a profile of one person.
-const personId = `${siteUrl}/#person`
-const websiteId = `${siteUrl}/#website`
+// Site-wide structured data (schema.org): the WebSite (site name) and the Person it is about.
+// Page-specific data lives with the page (ProfilePage on /, CollectionPage on /projects). Only describe what is visible.
+const personId = PERSON_ID
+const websiteId = WEBSITE_ID
 const structuredData = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -81,14 +82,6 @@ const structuredData = {
       name: 'Kelvin Stuten',
       alternateName: 'kelvin.st',
       publisher: { '@id': personId },
-    },
-    {
-      '@type': 'ProfilePage',
-      '@id': `${siteUrl}/#profilepage`,
-      url: siteUrl,
-      name: title,
-      isPartOf: { '@id': websiteId },
-      mainEntity: { '@id': personId },
     },
     {
       '@type': 'Person',
