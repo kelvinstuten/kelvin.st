@@ -1,16 +1,15 @@
 import { MetadataRoute } from 'next'
 
+// No lastModified: a build date is not a real change date, and Google ignores unreliable dates
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
     {
       url: 'https://kelvin.st',
-      lastModified: new Date(),
       changeFrequency: 'monthly',
       priority: 1,
     },
     {
       url: 'https://kelvin.st/projects',
-      lastModified: new Date(),
       changeFrequency: 'monthly',
       priority: 0.8,
     },

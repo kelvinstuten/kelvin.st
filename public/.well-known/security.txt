@@ -1,0 +1,5 @@
+# How to report a security issue with kelvin.st (RFC 9116)
+Contact: mailto:hello@kelvin.st
+Expires: 2027-12-11T00:00:00.000Z
+Preferred-Languages: en, nl
+Canonical: https://kelvin.st/.well-known/security.txt

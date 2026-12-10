@@ -4,12 +4,9 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faGithub, faChrome } from '@fortawesome/free-brands-svg-icons'
 import { projects, type Project } from '@/data/projects'
 import { projectsJsonLd } from '@/data/structuredData'
+import { projectsMetadata } from '@/data/pageMetadata'
 
-export const metadata: Metadata = {
-  title: 'Projects | Kelvin Stuten',
-  description: 'Browser extensions by Kelvin Stuten: PriceWatchy, AutoTabGroups and QuickWatchPiP. Everything runs in your own browser.',
-  alternates: { canonical: '/projects' },
-}
+export const metadata: Metadata = projectsMetadata
 
 function ProjectCard({ project }: { project: Project }) {
   const big = project.featured
