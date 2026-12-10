@@ -30,16 +30,16 @@ export default function Sidebar() {
             </div>
             <div className="place-content-center self-center mb-12">
                 <h3 className="text-center text-xl uppercase mb-2">Follow me on</h3>
-                <ul className="grid place-content-center gap-3">
-                    <li className="font-bold hover:scale-110"><a className="block" href="https://www.linkedin.com/in/kelvinstuten" target="_blank" rel="noopener noreferrer"><FontAwesomeIcon className="text-3xl align-middle mr-2" icon={faLinkedin} />Linkedin</a></li>
-                    <li className="font-bold hover:scale-110"><a className="block" href="https://github.com/kelvinstuten" target="_blank" rel="noopener noreferrer"><FontAwesomeIcon className="text-3xl align-middle mr-2" icon={faGithub} />Github</a></li>
-                    <li className="font-bold hover:scale-110"><a className="block" href="https://www.instagram.com/kelvinstuten" target="_blank" rel="noopener noreferrer"><FontAwesomeIcon className="text-3xl align-middle mr-2" icon={faInstagram} />Instagram</a></li>
+                <ul className="grid place-content-center gap-1">
+                    <li className="font-bold"><a className="-mx-3 flex items-center gap-2 rounded-lg px-3 py-1 transition-colors hover:bg-black/[0.06] dark:hover:bg-white/10" href="https://www.linkedin.com/in/kelvinstuten" target="_blank" rel="noopener noreferrer"><FontAwesomeIcon className="text-3xl" icon={faLinkedin} />Linkedin</a></li>
+                    <li className="font-bold"><a className="-mx-3 flex items-center gap-2 rounded-lg px-3 py-1 transition-colors hover:bg-black/[0.06] dark:hover:bg-white/10" href="https://github.com/kelvinstuten" target="_blank" rel="noopener noreferrer"><FontAwesomeIcon className="text-3xl" icon={faGithub} />Github</a></li>
+                    <li className="font-bold"><a className="-mx-3 flex items-center gap-2 rounded-lg px-3 py-1 transition-colors hover:bg-black/[0.06] dark:hover:bg-white/10" href="https://www.instagram.com/kelvinstuten" target="_blank" rel="noopener noreferrer"><FontAwesomeIcon className="text-3xl" icon={faInstagram} />Instagram</a></li>
                 </ul>
             </div>
             <div className="place-content-center self-center mb-12">
                 <h3 className="text-center uppercase mb-2">or say hello!</h3>
-                <ul className="grid place-content-center gap-3">
-                    <li className="font-bold hover:scale-110"><a className="block" href="mailto:hello@kelvin.st"><FontAwesomeIcon className="text-3xl align-middle mr-2" icon={faEnvelope} />E-mail</a></li>
+                <ul className="grid place-content-center gap-1">
+                    <li className="font-bold"><a className="-mx-3 flex items-center gap-2 rounded-lg px-3 py-1 transition-colors hover:bg-black/[0.06] dark:hover:bg-white/10" href="mailto:hello@kelvin.st"><FontAwesomeIcon className="text-3xl" icon={faEnvelope} />E-mail</a></li>
                 </ul>
             </div>
             <div className="self-center xl:self-end">

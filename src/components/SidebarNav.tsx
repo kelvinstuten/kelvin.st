@@ -18,13 +18,13 @@ export default function SidebarNav() {
         {pages.map(({ href, label }) => {
           const active = pathname === href
           return (
-            <li key={href} className="font-bold hover:scale-110">
+            <li key={href} className="font-bold">
               <Link
                 href={href}
                 aria-current={active ? 'page' : undefined}
-                className={`-mx-3 block rounded-lg px-3 py-1 text-left ${active ? 'bg-black/[0.06] dark:bg-white/10' : ''}`}
+                className={`-mx-3 flex items-center gap-2 rounded-lg px-3 py-1 text-left transition-colors hover:bg-black/[0.06] dark:hover:bg-white/10 ${active ? 'bg-black/[0.06] dark:bg-white/10' : ''}`}
               >
-                <FontAwesomeIcon className="text-3xl align-middle mr-2 w-8" icon={icons[href as keyof typeof icons]} />
+                <FontAwesomeIcon className="text-[1.65rem]" icon={icons[href as keyof typeof icons]} />
                 {label}
               </Link>
             </li>
