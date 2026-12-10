@@ -1,5 +1,6 @@
 // Personal "about me" content for the skills terminal.
 // Only shown through terminal commands, but also rendered (hidden) in the HTML for search engines.
+import { projects } from './projects.ts'
 
 export type AboutItem = {
   label: string
@@ -55,23 +56,8 @@ export const aboutSections: AboutSection[] = [
   {
     id: 'projects',
     title: 'Projects',
-    items: [
-      {
-        label: 'AutoTabGroups',
-        note: 'browser extension that sorts your tabs into groups by domain, no server or tracking',
-        href: 'https://github.com/kelvinstuten/AutoTabGroups',
-      },
-      {
-        label: 'PriceWatchy',
-        note: 'browser extension that tracks prices in any webshop, all stored in your own browser',
-        href: 'https://github.com/kelvinstuten/PriceWatchy',
-      },
-      {
-        label: 'QuickWatchPiP',
-        note: "browser extension that pops your favourite Twitch and YouTube livestreams into Picture-in-Picture and shows who's live",
-        href: 'https://github.com/kelvinstuten/QuickWatchPiP',
-      },
-    ],
+    // Derived from projects.ts, so the terminal and the /projects page never drift apart
+    items: projects.map((project) => ({ label: project.name, note: project.summary, href: project.githubUrl })),
   },
   {
     id: 'tools',

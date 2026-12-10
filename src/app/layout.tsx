@@ -1,25 +1,20 @@
-// NextJS import
 import type { Metadata } from 'next'
 
-// Vercel Analytics
 import { Analytics } from '@vercel/analytics/next';
 import { SpeedInsights } from '@vercel/speed-insights/next';
 
-// Google font import
 import { Inter } from 'next/font/google'
 
-// FontAwesome import
 import { config } from '@fortawesome/fontawesome-svg-core'
 import '@fortawesome/fontawesome-svg-core/styles.css'
 config.autoAddCss = false
 
-// Component Imports
 import Sidebar from '../components/sidebar';
 import { skills } from '@/data/skills';
 import ThemeProvider from '../components/ThemeProvider';
 import ThemeToggle from '../components/ThemeToggle';
+import StickyMobileNav from '../components/StickyMobileNav';
 
-// Stylesheet Imports
 import '@/styles/globals.css'
 
 const inter = Inter({ subsets: ['latin'] })
@@ -128,6 +123,7 @@ export default function RootLayout({
             dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
           />
           <ThemeToggle />
+          <StickyMobileNav />
           <div className="font-sans flex min-h-dvh flex-col md:flex-row">
             <div className="grid p-10 top-0 relative md:sticky md:self-start md:min-h-dvh md:p-10 xl:p-12 md:basis-4/12 2xl:basis-3/12">
               <Sidebar/>

@@ -1,0 +1,36 @@
+'use client'
+
+import Link from 'next/link'
+import { usePathname } from 'next/navigation'
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
+import { faHouse, faCubes } from '@fortawesome/free-solid-svg-icons'
+import { pages } from '@/data/navigation'
+
+const icons = { '/': faHouse, '/projects': faCubes } as const
+
+// Page menu under the name, styled like the sidebar's social lists; the current page gets a soft highlight.
+// StickyMobileNav watches this element (#sidebar-nav) to know when it has scrolled out of view.
+export default function SidebarNav() {
+  const pathname = usePathname()
+  return (
+    <nav id="sidebar-nav" aria-label="Pages" className="mt-10">
+      <ul className="grid place-content-center gap-1">
+        {pages.map(({ href, label }) => {
+          const active = pathname === href
+          return (
+            <li key={href} className="font-bold hover:scale-110">
+              <Link
+                href={href}
+                aria-current={active ? 'page' : undefined}
+                className={`-mx-3 block rounded-lg px-3 py-1 text-left ${active ? 'bg-black/[0.06] dark:bg-white/10' : ''}`}
+              >
+                <FontAwesomeIcon className="text-3xl align-middle mr-2 w-8" icon={icons[href as keyof typeof icons]} />
+                {label}
+              </Link>
+            </li>
+          )
+        })}
+      </ul>
+    </nav>
+  )
+}

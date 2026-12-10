@@ -1,7 +1,6 @@
-// NextJS import
 import Image from 'next/image'
+import SidebarNav from './SidebarNav'
 
-// FontAwesome import
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faEnvelope, faHeart } from '@fortawesome/free-solid-svg-icons'
 import { faGithub, faInstagram, faLinkedin } from '@fortawesome/free-brands-svg-icons'
@@ -9,7 +8,7 @@ import { faGithub, faInstagram, faLinkedin } from '@fortawesome/free-brands-svg-
 export default function Sidebar() {
     return (
         <div className="custom-sidebar grid">
-            <div className="place-content-top mb-12">
+            <div className="mb-12">
                 <div className="relative m-auto mb-5 w-[80%] pb-[80%] sm:w-[50%] sm:pb-[50%] md:w-[90%] md:pb-[90%] lg:w-[70%] lg:pb-[70%]">
                     <Image 
                         className="w-full h-full rounded-[50%] overflow-hidden object-cover"
@@ -26,6 +25,7 @@ export default function Sidebar() {
                 <div className="text-center">
                     <h1 className="text-3xl sm:text-3xl md:text-2xl lg:text-3xl font-bold">Kelvin Stuten</h1>
                     <h2 className="text-2xl sm:text-2xl md:text-xl lg:text-2xl">DevOps Tech Lead</h2>
+                    <SidebarNav />
                 </div>
             </div>
             <div className="place-content-center self-center mb-12">
@@ -37,12 +37,12 @@ export default function Sidebar() {
                 </ul>
             </div>
             <div className="place-content-center self-center mb-12">
-                <h3 className="text-center text-md uppercase mb-2">or say hello!</h3>
+                <h3 className="text-center uppercase mb-2">or say hello!</h3>
                 <ul className="grid place-content-center gap-3">
                     <li className="font-bold hover:scale-110"><a className="block" href="mailto:hello@kelvin.st"><FontAwesomeIcon className="text-3xl align-middle mr-2" icon={faEnvelope} />E-mail</a></li>
                 </ul>
             </div>
-            <div className="place-content-bottom self-center xl:self-end">
+            <div className="self-center xl:self-end">
                 <p className="text-center">Made with <FontAwesomeIcon className="animate-pulse" icon={faHeart} /></p>
             </div>
         </div>

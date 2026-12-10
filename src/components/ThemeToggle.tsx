@@ -28,7 +28,7 @@ export default function ThemeToggle() {
       disabled={!mounted}
       aria-label={`Switch to ${next} mode`}
       title={`Switch to ${next} mode`}
-      className="fixed top-5 right-5 z-50 grid h-10 w-10 cursor-pointer place-items-center overflow-hidden rounded-full
+      className="fixed top-3 right-4 z-50 md:top-5 md:right-5 grid h-10 w-10 cursor-pointer place-items-center overflow-hidden rounded-full
         bg-white/80 text-[#012030] shadow-sm ring-1 ring-black/10 backdrop-blur-md
         transition-colors duration-200 hover:bg-white
         dark:bg-white/10 dark:text-white dark:ring-white/20 dark:hover:bg-white/20
