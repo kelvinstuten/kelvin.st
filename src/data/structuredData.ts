@@ -3,6 +3,7 @@
 // Relative imports with .ts extensions so Node's test runner can load this file directly.
 import { PERSON_ID, SITE_URL, WEBSITE_ID } from './site.ts'
 import type { Project } from './projects.ts'
+import { PROJECTS_TITLE } from './pageMetadata.ts'
 
 const PROJECTS_URL = `${SITE_URL}/projects`
 
@@ -27,7 +28,7 @@ export function projectsJsonLd(projects: Project[]) {
         '@type': 'CollectionPage',
         '@id': `${PROJECTS_URL}#page`,
         url: PROJECTS_URL,
-        name: 'Projects | Kelvin Stuten',
+        name: PROJECTS_TITLE,
         isPartOf: { '@id': WEBSITE_ID },
         author: { '@id': PERSON_ID },
         breadcrumb: { '@id': `${PROJECTS_URL}#breadcrumb` },

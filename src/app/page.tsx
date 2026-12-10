@@ -1,7 +1,13 @@
+import type { Metadata } from 'next'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faGraduationCap, faCode, faSeedling, faRoute, faCloud, faPalette } from '@fortawesome/free-solid-svg-icons'
 import SkillsTerminal from '@/components/SkillsTerminal'
 import { profilePageJsonLd } from '@/data/structuredData'
+
+// The homepage's own address, so variants (www, query strings) all count as this page
+export const metadata: Metadata = {
+  alternates: { canonical: '/' },
+}
 
 export default function Home() {
   return (

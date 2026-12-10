@@ -73,6 +73,7 @@ src/
     not-found.tsx     the 404 page ("This page got lost in the pipeline")
     manifest.ts       web app manifest: name, colours and icons for a home screen
     sitemap.ts        sitemap.xml
+    llms.txt/route.ts /llms.txt, a summary of the site for AI assistants (built from the data files)
   components/
     SkillsTerminal.tsx  the terminal: renders output, input, history, the CSS intro animation
     terminal/
@@ -89,9 +90,12 @@ src/
     projects.test.ts  tests for the projects data and that every menu page exists
     about.ts          hobbies, favourites and tools (the projects section is derived from projects.ts)
     navigation.ts     the pages in the menu
+    site.ts           site address, description and the structured-data ids
+    structuredData.ts structured data for the homepage (ProfilePage) and /projects (apps, breadcrumb)
+    llms.ts           the text of /llms.txt
   styles/
     globals.css       colours, the terminal's typing animation and scrollbar
-public/               photo, project images, favicons, robots.txt
+public/               photo, project images, link-preview image, favicons, robots.txt, .well-known/security.txt
 next.config.js        security headers and image settings
 .github/
   workflows/ci.yml    lint, typecheck, tests, build and npm audit on every pull request

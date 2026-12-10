@@ -11,7 +11,7 @@ config.autoAddCss = false
 
 import Sidebar from '../components/sidebar';
 import { skills } from '@/data/skills';
-import { SITE_URL, PERSON_ID, WEBSITE_ID } from '@/data/site';
+import { SITE_URL, PERSON_ID, WEBSITE_ID, SITE_DESCRIPTION, OG_IMAGE } from '@/data/site';
 import ThemeProvider from '../components/ThemeProvider';
 import ThemeToggle from '../components/ThemeToggle';
 import StickyMobileNav from '../components/StickyMobileNav';
@@ -22,8 +22,7 @@ const inter = Inter({ subsets: ['latin'] })
 
 const siteUrl = SITE_URL
 const title = 'Kelvin Stuten | DevOps Tech Lead'
-const description =
-  'Kelvin Stuten is a DevOps Tech Lead specializing in Azure, Kubernetes, CI/CD pipelines, AI agents and cloud-native web development.'
+const description = SITE_DESCRIPTION
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -34,13 +33,14 @@ export const metadata: Metadata = {
     url: siteUrl,
     title,
     description,
-    images: [{ url: '/images/kelvin-stuten-2026.jpg', width: 1200, height: 1200, alt: 'Kelvin Stuten' }],
+    // Landscape image so shared links get a large preview card
+    images: [OG_IMAGE],
   },
   twitter: {
-    card: 'summary',
+    card: 'summary_large_image',
     title,
     description,
-    images: ['/images/kelvin-stuten-2026.jpg'],
+    images: [OG_IMAGE.url],
   },
   icons: [
     {
