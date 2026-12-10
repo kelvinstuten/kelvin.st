@@ -3,10 +3,10 @@
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import { faHouse, faCubes } from '@fortawesome/free-solid-svg-icons'
+import { faTerminal, faLayerGroup } from '@fortawesome/free-solid-svg-icons'
 import { pages } from '@/data/navigation'
 
-const icons = { '/': faHouse, '/projects': faCubes } as const
+const icons = { '/': faTerminal, '/projects': faLayerGroup } as const
 
 // Page menu under the name, styled like the sidebar's social lists; the current page gets a soft highlight.
 // StickyMobileNav watches this element (#sidebar-nav) to know when it has scrolled out of view.
