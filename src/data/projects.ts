@@ -45,10 +45,11 @@ export const projects: Project[] = [
   {
     slug: 'quickwatchpip',
     name: 'QuickWatchPiP',
-    summary: "browser extension that pops your favourite Twitch and YouTube livestreams into Picture-in-Picture and shows who's live",
-    tagline: "Your favourite livestreams in Picture-in-Picture, and who's live.",
-    description: 'One click pops a Twitch or YouTube stream into Picture-in-Picture while you keep working. Spotify too.',
-    tags: ['Chrome extension', 'Livestreams'],
+    summary: "browser extension that plays your favourite Twitch streams, YouTube videos and Spotify music in Picture-in-Picture with one click, and shows who's live",
+    tagline: 'Your favourite streams, videos and music in Picture-in-Picture, with one click.',
+    description:
+      "Click a favourite and it floats in Picture-in-Picture while you stay on your own tab. Twitch, YouTube and Spotify, with a Live badge for who's streaming. No server, no account.",
+    tags: ['Chrome extension', 'Twitch · YouTube · Spotify'],
     image: '/images/projects/quickwatchpip.jpg',
     githubUrl: 'https://github.com/kelvinstuten/QuickWatchPiP',
   },
