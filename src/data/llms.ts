@@ -19,7 +19,7 @@ export function llmsTxt(): string {
     '',
     '## Projects',
     '',
-    ...projects.map((p) => `- [${p.name}](${p.storeUrl ?? p.githubUrl}): ${p.tagline}${p.storeUrl ? ` Source: ${p.githubUrl}` : ''}`),
+    ...projects.map((p) => `- [${p.name}](${p.storeUrl ?? p.githubUrl}): ${p.description}${p.storeUrl ? ` Source: ${p.githubUrl}` : ''}`),
     '',
     '## Skills',
     '',

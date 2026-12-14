@@ -5,7 +5,7 @@ import { OG_IMAGE } from './site.ts'
 
 export const PROJECTS_TITLE = 'Kelvin Stuten | Projects'
 export const PROJECTS_DESCRIPTION =
-  'Browser extensions by Kelvin Stuten: PriceWatchy, AutoTabGroups and QuickWatchPiP. Everything runs in your own browser.'
+  'Browser tools by Kelvin Stuten that run on your device: PriceWatchy, AutoTabGroups and QuickWatchPiP. No account. No server. No tracking.'
 
 export const projectsMetadata: Metadata = {
   title: PROJECTS_TITLE,

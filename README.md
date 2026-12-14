@@ -69,7 +69,7 @@ src/
   app/
     layout.tsx        the page frame: sidebar + main panel, metadata and structured data (WebSite, Person)
     page.tsx          the intro and the terminal
-    projects/page.tsx the projects page: one featured card, the rest in a grid
+    projects/page.tsx the projects page: one row per project with its install button
     not-found.tsx     the 404 page ("This page got lost in the pipeline")
     manifest.ts       web app manifest: name, colours and icons for a home screen
     sitemap.ts        sitemap.xml

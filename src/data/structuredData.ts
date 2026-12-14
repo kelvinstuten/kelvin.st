@@ -12,7 +12,7 @@ export function projectsJsonLd(projects: Project[]) {
     '@type': 'SoftwareApplication',
     '@id': `${PROJECTS_URL}#${project.slug}`,
     name: project.name,
-    description: project.tagline,
+    description: project.description,
     image: `${SITE_URL}${project.image}`,
     url: project.storeUrl ?? project.githubUrl,
     sameAs: [project.githubUrl, project.storeUrl].filter(Boolean),

@@ -8,53 +8,48 @@ import { projectsMetadata } from '@/data/pageMetadata'
 
 export const metadata: Metadata = projectsMetadata
 
-function ProjectCard({ project }: { project: Project }) {
-  const big = project.featured
+// One row per project: image on the left, text and the install button on the right (stacked on phones),
+// so every install button is visible without scrolling on a normal screen
+function ProjectCard({ project, first }: { project: Project; first: boolean }) {
+  const install = project.storeUrl ?? project.githubUrl
   return (
-    <article className="overflow-hidden rounded-xl bg-black/25 ring-1 ring-white/10">
+    <article className="grid overflow-hidden rounded-xl bg-black/25 ring-1 ring-white/10 md:grid-cols-[2fr_3fr]">
       <Image
         src={project.image}
         alt={`${project.name}, screenshot of the extension`}
         width={1400}
         height={560}
-        sizes={big ? '(max-width: 768px) 100vw, 60vw' : '(max-width: 768px) 100vw, 30vw'}
-        className="h-auto w-full"
-        priority={big}
+        sizes="(max-width: 768px) 100vw, 30vw"
+        className="h-full w-full object-cover object-left"
+        priority={first}
       />
-      <div className="grid gap-3 p-5">
+      <div className="grid content-center gap-3 p-5">
         <div>
-          <h3 className={big ? 'text-2xl' : 'text-xl'}>{project.name}</h3>
-          <p className="text-white/80">{project.tagline}</p>
+          <h3 className="text-xl md:text-2xl">{project.name}</h3>
+          <p className="text-white/90">{project.tagline}</p>
         </div>
-        {big && <p className="text-sm text-white/65">{project.description}</p>}
-        <ul className="flex flex-wrap gap-2 text-xs">
-          {project.tags.map((tag) => (
-            <li key={tag} className="rounded-full bg-white/10 px-3 py-1 text-white/80">
-              {tag}
-            </li>
-          ))}
-        </ul>
-        <div className="flex flex-wrap gap-2 pt-1">
-          {project.storeUrl && (
-            <a
-              href={project.storeUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-semibold text-[#012030] transition-colors hover:bg-white/85"
-            >
-              <FontAwesomeIcon icon={faChrome} aria-hidden />
-              Chrome Web Store
-            </a>
-          )}
+        <p className="text-sm text-white/65">{project.description}</p>
+        <div className="flex flex-wrap items-center gap-2">
           <a
-            href={project.githubUrl}
+            href={install}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold ring-1 ring-white/30 transition-colors hover:bg-white/10"
+            className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-semibold text-[#012030] transition-colors hover:bg-white/85"
           >
-            <FontAwesomeIcon icon={faGithub} aria-hidden />
-            GitHub
+            <FontAwesomeIcon icon={project.storeUrl ? faChrome : faGithub} aria-hidden />
+            {project.storeUrl ? 'Add to Chrome' : 'Install from GitHub'}
           </a>
+          {project.storeUrl && (
+            <a
+              href={project.githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold ring-1 ring-white/30 transition-colors hover:bg-white/10"
+            >
+              <FontAwesomeIcon icon={faGithub} aria-hidden />
+              Source
+            </a>
+          )}
         </div>
       </div>
     </article>
@@ -62,26 +57,21 @@ function ProjectCard({ project }: { project: Project }) {
 }
 
 export default function ProjectsPage() {
-  // The featured project goes first and large; the rest in a grid underneath
-  const featured = projects.find((project) => project.featured) ?? projects[0]
-  const others = projects.filter((project) => project !== featured)
+  // The featured project goes first
+  const ordered = [...projects].sort((a, b) => Number(Boolean(b.featured)) - Number(Boolean(a.featured)))
   return (
-    <div className="grid w-full max-w-5xl gap-6">
+    <div className="grid w-full max-w-5xl gap-5">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(projectsJsonLd(projects)) }} />
       <section className="grid gap-2" aria-labelledby="projects-heading">
         <h2 id="projects-heading" className="text-3xl md:text-4xl 2xl:text-5xl">
           Projects
         </h2>
-        <p className="text-lg md:text-xl 2xl:text-2xl text-white/80">
-          Browser extensions I build in my spare time. Everything runs in your own browser: no server, no account.
-        </p>
+        <p className="text-lg md:text-xl 2xl:text-2xl">Browser tools that run on your device. No account. No server. No tracking.</p>
+        <p className="text-white/70">Your prices, tabs and favourites never leave your browser.</p>
       </section>
-      <ProjectCard project={featured} />
-      <div className="grid gap-6 md:grid-cols-2">
-        {others.map((project) => (
-          <ProjectCard key={project.slug} project={project} />
-        ))}
-      </div>
+      {ordered.map((project, i) => (
+        <ProjectCard key={project.slug} project={project} first={i === 0} />
+      ))}
     </div>
   )
 }

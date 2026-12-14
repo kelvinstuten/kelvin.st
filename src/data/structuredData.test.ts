@@ -22,7 +22,7 @@ describe('projects structured data', () => {
 
   it('only uses text that is visible on the page', () => {
     for (const [i, app] of ofType('SoftwareApplication').entries()) {
-      assert.equal(app.description, projects[i].tagline)
+      assert.equal(app.description, projects[i].description)
       assert.equal('offers' in app || 'aggregateRating' in app, false)
     }
   })

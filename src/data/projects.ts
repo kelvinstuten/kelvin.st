@@ -8,7 +8,7 @@ export type Project = {
   summary: string
   /** Headline on the projects page */
   tagline: string
-  /** Longer text, shown for the featured project */
+  /** Two sentences under the tagline on the projects page */
   description: string
   tags: string[]
   image: string
@@ -21,9 +21,9 @@ export const projects: Project[] = [
   {
     slug: 'autotabgroups',
     name: 'AutoTabGroups',
-    summary: 'browser extension that sorts your tabs into groups by domain, no server or tracking',
-    tagline: 'Sorts your tabs into groups by domain, automatically.',
-    description: 'Make a group, list its domains, and every matching tab lands in it. No server, no account, no tracking.',
+    summary: 'browser extension that puts every tab into the right group the moment it opens, based on the website',
+    tagline: 'Never sort a tab by hand again.',
+    description: 'Every tab lands in the right group the moment it opens, based on the website. Set it up once and your tab bar stays tidy.',
     tags: ['Chrome extension', 'Productivity'],
     image: '/images/projects/autotabgroups.jpg',
     githubUrl: 'https://github.com/kelvinstuten/AutoTabGroups',
@@ -32,10 +32,10 @@ export const projects: Project[] = [
   {
     slug: 'pricewatchy',
     name: 'PriceWatchy',
-    summary: 'browser extension that tracks prices in any webshop, all stored in your own browser',
-    tagline: 'Watch the price of any product in any webshop.',
+    summary: 'browser extension that watches prices in any online store and shows you when they drop',
+    tagline: 'Stop checking the same product page every day.',
     description:
-      'Track products, see their price history and get a count on the icon when a price drops or hits your target. Checks run in your own browser, so even shops that block servers work.',
+      'PriceWatchy watches the price for you, in any online store, and shows you when it drops. Your own browser does the checking, so even shops that block servers, like Albert Heijn and Zalando, work.',
     tags: ['Chrome extension', 'Privacy-first', 'Price tracker'],
     image: '/images/projects/pricewatchy.jpg',
     githubUrl: 'https://github.com/kelvinstuten/PriceWatchy',
@@ -45,10 +45,10 @@ export const projects: Project[] = [
   {
     slug: 'quickwatchpip',
     name: 'QuickWatchPiP',
-    summary: "browser extension that plays your favourite Twitch streams, YouTube videos and Spotify music in Picture-in-Picture with one click, and shows who's live",
-    tagline: 'Your favourite streams, videos and music in Picture-in-Picture, with one click.',
+    summary: 'browser extension that floats your favourite Twitch streams, YouTube videos and Spotify music on top of everything, and tells you who went live',
+    tagline: 'Keep watching while you work.',
     description:
-      "Click a favourite and it floats in Picture-in-Picture while you stay on your own tab. Twitch, YouTube and Spotify, with a Live badge for who's streaming. No server, no account.",
+      'Your favourite Twitch streams, YouTube videos and Spotify music float on top of everything, one click from your toolbar. A number on the icon tells you when a streamer goes live.',
     tags: ['Chrome extension', 'Twitch · YouTube · Spotify'],
     image: '/images/projects/quickwatchpip.jpg',
     githubUrl: 'https://github.com/kelvinstuten/QuickWatchPiP',
