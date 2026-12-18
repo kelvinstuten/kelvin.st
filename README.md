@@ -73,7 +73,7 @@ src/
     not-found.tsx     the 404 page ("This page got lost in the pipeline")
     manifest.ts       web app manifest: name, colours and icons for a home screen
     sitemap.ts        sitemap.xml
-    favicon.ico       browser-tab icon (16, 32, 48 px); apple-icon.png is the iPhone home-screen icon
+    favicon.ico       browser-tab icon (16, 32, 48 px); icon.png (192 px) for Google; apple-icon.png for iPhone
     llms.txt/route.ts /llms.txt, a summary of the site for AI assistants (built from the data files)
   components/
     SkillsTerminal.tsx  the terminal: renders output, input, history, the CSS intro animation
