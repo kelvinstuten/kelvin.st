@@ -32,9 +32,11 @@ export const aboutSections: AboutSection[] = [
     id: 'games',
     title: 'Favourite games',
     items: [
+      { label: 'Grand Theft Auto VI' },
       { label: 'BeamNG.drive' },
       { label: 'Elden Ring' },
       { label: "Baldur's Gate 3" },
+      { label: 'The Legend of Zelda: Ocarina of Time' },
       { label: 'iRacing' },
     ],
   },
