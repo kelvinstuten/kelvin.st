@@ -20,12 +20,11 @@ export const aboutSections: AboutSection[] = [
     id: 'hobbies',
     title: 'Hobbies',
     items: [
-      { label: 'Sim racing', note: 'iRacing & BeamNG.drive' },
+      { label: 'Homelab & Automation' },
+      { label: 'AI', note: 'new models, agents, coding' },
       { label: 'Cars & motorsport' },
-      { label: 'Homelab' },
-      { label: 'Automating things' },
-      { label: 'Building AI apps', note: 'running them locally' },
       { label: 'Gaming' },
+      { label: 'Sim racing', note: 'iRacing' },
     ],
   },
   {
