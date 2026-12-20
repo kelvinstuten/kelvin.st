@@ -54,3 +54,6 @@ export const projects: Project[] = [
     githubUrl: 'https://github.com/kelvinstuten/QuickWatchPiP',
   },
 ]
+
+/** Projects in display order: the featured one first, the rest as listed */
+export const projectsInOrder: Project[] = [...projects].sort((a, b) => Number(Boolean(b.featured)) - Number(Boolean(a.featured)))

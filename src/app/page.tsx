@@ -3,10 +3,11 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faGraduationCap, faCode, faSeedling, faRoute, faCloud, faPalette } from '@fortawesome/free-solid-svg-icons'
 import SkillsTerminal from '@/components/SkillsTerminal'
 import { profilePageJsonLd } from '@/data/structuredData'
+import { LLMS_TXT_ALTERNATE } from '@/data/site'
 
 // The homepage's own address, so variants (www, query strings) all count as this page
 export const metadata: Metadata = {
-  alternates: { canonical: '/' },
+  alternates: { canonical: '/', types: LLMS_TXT_ALTERNATE },
 }
 
 export default function Home() {

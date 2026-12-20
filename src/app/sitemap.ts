@@ -13,5 +13,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'monthly',
       priority: 0.8,
     },
+    {
+      // Summary for AI assistants; listed so crawlers that follow the sitemap find it too
+      url: 'https://kelvin.st/llms.txt',
+      changeFrequency: 'monthly',
+      priority: 0.5,
+    },
   ]
 }

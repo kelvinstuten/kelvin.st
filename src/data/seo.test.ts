@@ -3,10 +3,11 @@ import { describe, it } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { llmsTxt } from './llms.ts'
-import { projects } from './projects.ts'
+import { projects, projectsInOrder } from './projects.ts'
+import { aboutSections } from './about.ts'
 import { skillGroups } from './skills.ts'
 import { OG_IMAGE, SITE_DESCRIPTION } from './site.ts'
-import { PROJECTS_DESCRIPTION, PROJECTS_TITLE, projectsMetadata } from './pageMetadata.ts'
+import { PROJECTS_DESCRIPTION, PROJECTS_TAGLINE, PROJECTS_TITLE, projectsMetadata } from './pageMetadata.ts'
 import { projectsJsonLd } from './structuredData.ts'
 
 describe('llms.txt', () => {
@@ -21,6 +22,23 @@ describe('llms.txt', () => {
   it('lists every project and skill group from the site data', () => {
     for (const project of projects) assert.ok(text.includes(`[${project.name}](`), `missing ${project.name}`)
     for (const group of skillGroups) assert.ok(text.includes(`- ${group.label}: `), `missing ${group.label}`)
+  })
+
+  it('lists the projects in the same order as the projects page, featured first', () => {
+    const positions = projectsInOrder.map((project) => text.indexOf(`[${project.name}](`))
+    assert.deepEqual([...positions].sort((a, b) => a - b), positions)
+    assert.equal(projectsInOrder[0].featured, true)
+  })
+
+  it('describes the projects page with the brand line', () => {
+    assert.ok(text.includes(PROJECTS_TAGLINE))
+  })
+
+  it('includes every terminal section and item: hobbies, favourites and tools', () => {
+    for (const section of aboutSections.filter((s) => s.id !== 'projects')) {
+      assert.ok(text.includes(`### ${section.title}`), `missing ${section.title}`)
+      for (const item of section.items) assert.ok(text.includes(item.label), `missing ${item.label}`)
+    }
   })
 })
 

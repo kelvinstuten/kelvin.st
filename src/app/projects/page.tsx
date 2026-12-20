@@ -2,9 +2,9 @@ import type { Metadata } from 'next'
 import Image from 'next/image'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faGithub, faChrome } from '@fortawesome/free-brands-svg-icons'
-import { projects, type Project } from '@/data/projects'
+import { projects, projectsInOrder, type Project } from '@/data/projects'
 import { projectsJsonLd } from '@/data/structuredData'
-import { projectsMetadata } from '@/data/pageMetadata'
+import { projectsMetadata, PROJECTS_TAGLINE } from '@/data/pageMetadata'
 
 export const metadata: Metadata = projectsMetadata
 
@@ -56,8 +56,7 @@ function ProjectCard({ project }: { project: Project }) {
 
 export default function ProjectsPage() {
   // The featured project goes first and large; the rest in a grid underneath
-  const featured = projects.find((project) => project.featured) ?? projects[0]
-  const others = projects.filter((project) => project !== featured)
+  const [featured, ...others] = projectsInOrder
   return (
     <div className="grid w-full max-w-5xl gap-6">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(projectsJsonLd(projects)) }} />
@@ -65,7 +64,7 @@ export default function ProjectsPage() {
         <h2 id="projects-heading" className="text-3xl md:text-4xl 2xl:text-5xl">
           Projects
         </h2>
-        <p className="text-lg md:text-xl 2xl:text-2xl">Browser tools that run on your device. No account. No server. No tracking.</p>
+        <p className="text-lg md:text-xl 2xl:text-2xl">{PROJECTS_TAGLINE}</p>
         <p className="text-white/70">Your prices, tabs and favourites never leave your browser.</p>
       </section>
       <ProjectCard project={featured} />

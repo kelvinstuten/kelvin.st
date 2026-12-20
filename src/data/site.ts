@@ -7,3 +7,6 @@ export const SITE_DESCRIPTION =
 
 // Large link-preview image (1280x640), used by every page
 export const OG_IMAGE = { url: '/images/og-image.png', width: 1280, height: 640, alt: 'Kelvin Stuten, DevOps Tech Lead' }
+
+// <link rel="alternate"> to /llms.txt on every page, so AI crawlers that read the HTML find the summary
+export const LLMS_TXT_ALTERNATE = { 'text/plain': '/llms.txt' }
