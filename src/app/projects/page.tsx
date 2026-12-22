@@ -5,6 +5,7 @@ import { faGithub, faChrome } from '@fortawesome/free-brands-svg-icons'
 import { projects, projectsInOrder, type Project } from '@/data/projects'
 import { projectsJsonLd } from '@/data/structuredData'
 import { projectsMetadata, PROJECTS_TAGLINE } from '@/data/pageMetadata'
+import PageTransition from '@/components/PageTransition'
 
 export const metadata: Metadata = projectsMetadata
 
@@ -58,6 +59,7 @@ export default function ProjectsPage() {
   // The featured project goes first and large; the rest in a grid underneath
   const [featured, ...others] = projectsInOrder
   return (
+    <PageTransition>
     <div className="grid w-full max-w-5xl gap-6">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(projectsJsonLd(projects)) }} />
       <section className="grid gap-2" aria-labelledby="projects-heading">
@@ -74,5 +76,6 @@ export default function ProjectsPage() {
         ))}
       </div>
     </div>
+    </PageTransition>
   )
 }

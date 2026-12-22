@@ -85,6 +85,7 @@ src/
     sidebar.tsx       photo, name and links
     SidebarNav.tsx    the Home / Projects menu in the sidebar
     StickyMobileNav.tsx  phones: a small menu bar that slides in once the sidebar menu scrolls away
+    PageTransition.tsx   the soft fade between Home and Projects (motion in globals.css)
     ThemeProvider.tsx light/dark, following the system (next-themes)
     ThemeToggle.tsx   the sun/moon button
   data/
