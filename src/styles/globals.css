@@ -32,12 +32,15 @@ html.dark {
 }
 
 .custom-main {
-  background-color: #012030;
+  --main: #012030;
+  position: relative;
+  isolation: isolate; /* keeps the moving background above this colour and below the content */
+  background-color: var(--main);
   color: #ffffff;
 }
 
 .dark .custom-main {
-  background-color: #071a24;
+  --main: #071a24;
 }
 
 /* Sidebar: white by default, dark when toggled */

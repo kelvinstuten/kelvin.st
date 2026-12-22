@@ -13,6 +13,7 @@ The personal website of Kelvin Stuten, DevOps Tech Lead, live at **[kelvin.st](h
 - **Lab**: how this site grew since 2023, the DevOps behind it and the apps I try out in my homelab, at [/lab](https://kelvin.st/lab).
 - **Menu in reach**: Home, Projects and Lab sit in the sidebar under my name; on phones a small menu bar slides in once you scroll past it.
 - **Collapsible sidebar**: the arrow on its edge folds the sidebar to icons on tablet and desktop, and the site remembers your choice. Open, it adapts to the height of the window. On phones the profile fills the first screen.
+- **Moving background**: thin lines drift slowly behind every page and bend around the mouse. Every visit gets one of six patterns at random, from height lines to dunes, and keeps it from page to page.
 - **Light or dark**: follows your system setting. The button on my photo overrides it; switching back to your system's choice follows the system again.
 - **Fast and private**: statically rendered, images are served as AVIF/WebP, no cookies, and security headers.
 - **Works everywhere**: desktop, tablet and phone, with no sideways scrolling; respects reduced motion.
@@ -52,7 +53,7 @@ Then open http://localhost:3000.
 | `npm start` | Serve the production build |
 | `npm run lint` | ESLint |
 | `npm run typecheck` | TypeScript type check |
-| `npm test` | Unit tests: terminal commands, projects data and the menu |
+| `npm test` | Unit tests: terminal commands, backgrounds, projects data and the menu |
 
 ## Changing the content
 
@@ -87,6 +88,9 @@ src/
     terminal/
       commands.ts       what each command does: plain functions without React
       commands.test.ts  tests for every command, run with Node's built-in test runner
+    background/
+      patterns.ts       the six moving backgrounds, one function each
+      MovingBackground.tsx  picks one per visit and draws it; stands still with reduced motion
     sidebar.tsx       photo, name and links
     SidebarNav.tsx    the Home / Projects menu in the sidebar
     SidebarToggle.tsx    the arrow that folds the sidebar to icons (sidebarScript.ts restores the choice before the first paint)

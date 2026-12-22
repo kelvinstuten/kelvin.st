@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next'
 import { Analytics } from '@vercel/analytics/next'
 import { SpeedInsights } from '@vercel/speed-insights/next'
 import JsonLd from '@/components/JsonLd'
+import MovingBackground from '@/components/background/MovingBackground'
 import Sidebar from '@/components/sidebar'
 import SidebarToggle from '@/components/SidebarToggle'
 import { sidebarScript } from '@/components/sidebarScript'
@@ -94,6 +95,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               tabIndex={-1}
               className="custom-main grid flex-1 grid-cols-[minmax(0,64rem)] place-content-center px-5 py-10 outline-none min-[400px]:px-6 md:basis-8/12 md:p-10 xl:p-12 2xl:basis-9/12"
             >
+              <MovingBackground />
               {children}
             </main>
           </div>
