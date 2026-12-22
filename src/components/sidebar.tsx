@@ -14,8 +14,9 @@ export default function Sidebar() {
                         className="w-full h-full rounded-[50%] overflow-hidden object-cover"
                         src="/images/kelvin-stuten-2026.jpg"
                         fill={true}
-                        sizes="(max-width: 640px) 80vw, (max-width: 768px) 50vw, (max-width: 1024px) 90vw, 70vw"
-                        alt="Kelvin Stuten, Tech Lead and DevOps Engineer, exploring nature with his camera"
+                        /* Width of the photo itself: a share of the sidebar, which is a third (from 2xl a quarter) of the screen */
+                        sizes="(max-width: 639px) 65vw, (max-width: 767px) 45vw, (max-width: 1023px) 22vw, 20vw"
+                        alt="Portrait of Kelvin Stuten"
                         priority
                         placeholder="blur"
                         blurDataURL="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAASABIAAD/wAARCAAKAAoDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9sAQwAGBgYGBgYKBgYKDgoKCg4SDg4ODhIXEhISEhIXHBcXFxcXFxwcHBwcHBwcIiIiIiIiJycnJycsLCwsLCwsLCws/9sAQwEHBwcLCgsTCgoTLh8aHy4uLi4uLi4uLi4uLi4uLi4uLi4uLi4uLi4uLi4uLi4uLi4uLi4uLi4uLi4uLi4uLi4u/90ABAAB/9oADAMBAAIRAxEAPwDxzwl4VGt6DqM32Gae42/6JIgOCyAkheQpPrn8Oa4CS2mikaKWNkdCVZWUggjggj1FfZHw4VU8E6XsAGYyTjjku2a8Q8SO/wDwkWpcn/j7n7/9NGqVGzbNHK6Ssf/Z"
@@ -31,8 +32,8 @@ export default function Sidebar() {
             <div className="place-content-center self-center mb-12">
                 <h3 className="text-center text-xl uppercase mb-2">Follow me on</h3>
                 <ul className="grid place-content-center gap-1.5">
-                    <li className="font-bold"><a className="-mx-3 flex items-center gap-2 rounded-lg px-3 py-1.5 transition-colors hover:bg-black/[0.06] dark:hover:bg-white/10" href="https://www.linkedin.com/in/kelvinstuten" target="_blank" rel="noopener noreferrer"><FontAwesomeIcon className="text-3xl" icon={faLinkedin} />Linkedin</a></li>
-                    <li className="font-bold"><a className="-mx-3 flex items-center gap-2 rounded-lg px-3 py-1.5 transition-colors hover:bg-black/[0.06] dark:hover:bg-white/10" href="https://github.com/kelvinstuten" target="_blank" rel="noopener noreferrer"><FontAwesomeIcon className="text-3xl" icon={faGithub} />Github</a></li>
+                    <li className="font-bold"><a className="-mx-3 flex items-center gap-2 rounded-lg px-3 py-1.5 transition-colors hover:bg-black/[0.06] dark:hover:bg-white/10" href="https://www.linkedin.com/in/kelvinstuten" target="_blank" rel="noopener noreferrer"><FontAwesomeIcon className="text-3xl" icon={faLinkedin} />LinkedIn</a></li>
+                    <li className="font-bold"><a className="-mx-3 flex items-center gap-2 rounded-lg px-3 py-1.5 transition-colors hover:bg-black/[0.06] dark:hover:bg-white/10" href="https://github.com/kelvinstuten" target="_blank" rel="noopener noreferrer"><FontAwesomeIcon className="text-3xl" icon={faGithub} />GitHub</a></li>
                     <li className="font-bold"><a className="-mx-3 flex items-center gap-2 rounded-lg px-3 py-1.5 transition-colors hover:bg-black/[0.06] dark:hover:bg-white/10" href="https://www.instagram.com/kelvinstuten" target="_blank" rel="noopener noreferrer"><FontAwesomeIcon className="text-3xl" icon={faInstagram} />Instagram</a></li>
                 </ul>
             </div>

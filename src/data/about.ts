@@ -57,8 +57,9 @@ export const aboutSections: AboutSection[] = [
   {
     id: 'projects',
     title: 'Projects',
-    // Derived from projects.ts, so the terminal and the /projects page never drift apart
-    items: projects.map((project) => ({ label: project.name, note: project.summary, href: project.githubUrl })),
+    // Derived from projects.ts, so the terminal and the /projects page never drift apart.
+    // Links to where you install it: the Chrome Web Store, or GitHub when it is not in the store
+    items: projects.map((project) => ({ label: project.name, note: project.summary, href: project.storeUrl ?? project.githubUrl })),
   },
   {
     id: 'tools',

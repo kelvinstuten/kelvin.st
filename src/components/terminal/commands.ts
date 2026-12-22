@@ -16,6 +16,11 @@ export const ABOUT_IDS = ['projects', 'hobbies', 'favorites', 'tools']
 export const FILES = ['skills/', ...ABOUT_IDS.map((id) => `${id}.txt`)]
 // Commands offered by Tab completion (hidden gimmicks are left out on purpose)
 export const COMMANDS = ['help', 'ls', 'cat', 'skills', ...ABOUT_IDS, 'whoami', 'contact', 'credits', 'clear']
+// Commands that `/?cmd=…` may run and the address bar shows. An exact list, so a crafted link can never
+// put its own text on the site (unknown commands echo what was typed)
+export const SHAREABLE = ['help', 'skills', ...skillGroups.map((g) => `skills ${g.id}`), ...ABOUT_IDS, 'whoami', 'contact', 'credits', 'ls']
+// Buttons under the terminal, for visitors who would rather not type
+export const QUICK_COMMANDS = ['projects', 'hobbies', 'favorites', 'contact', 'help']
 export const KONAMI = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a']
 
 export const FORTUNES = [
@@ -39,8 +44,18 @@ export function sectionsFor(id: string): AboutSection[] | undefined {
   if (!ABOUT_IDS.includes(id)) return undefined
   const section = aboutById(id)
   if (!section) return undefined
+  if (id === 'projects') {
+    const page = { label: 'kelvin.st/projects', href: '/projects' }
+    return [section, { id: 'projects-page', title: 'Screenshots and install buttons', items: [page] }]
+  }
   if (id !== 'favorites') return [section]
   return [aboutById('games'), aboutById('cars'), section].filter((s): s is AboutSection => Boolean(s))
+}
+
+/** The command in its shareable form, or null when it may not be run from (or put in) a link */
+export function shareable(raw: string | null): string | null {
+  const command = (raw ?? '').trim().toLowerCase().split(/\s+/).join(' ')
+  return SHAREABLE.includes(command) ? command : null
 }
 
 export function run(raw: string): Output | 'clear' {
@@ -76,6 +91,7 @@ export function run(raw: string): Output | 'clear' {
         footer: [
           `Skill groups: ${GROUP_IDS.join(', ')}`,
           'Tip: use Tab to autocomplete and ↑/↓ for history.',
+          'Share a command: copy the address after running it, e.g. kelvin.st/?cmd=hobbies',
         ],
       }
     case 'skills': {
@@ -103,7 +119,20 @@ export function run(raw: string): Output | 'clear' {
         'DevOps Tech Lead. From web designer to developer to running the platform.',
       )
     case 'contact':
-      return text('email     hello@kelvin.st', 'linkedin  linkedin.com/in/kelvinstuten', 'github    github.com/kelvinstuten')
+      return {
+        kind: 'sections',
+        sections: [
+          {
+            id: 'contact',
+            title: 'Contact',
+            items: [
+              { label: 'hello@kelvin.st', note: 'email', href: 'mailto:hello@kelvin.st' },
+              { label: 'linkedin.com/in/kelvinstuten', note: 'LinkedIn', href: 'https://www.linkedin.com/in/kelvinstuten' },
+              { label: 'github.com/kelvinstuten', note: 'GitHub', href: 'https://github.com/kelvinstuten' },
+            ],
+          },
+        ],
+      }
     case 'clear':
       return 'clear'
     case 'credits':

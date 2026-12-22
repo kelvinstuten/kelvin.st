@@ -65,7 +65,7 @@ export default function ProjectsPage() {
           Projects
         </h2>
         <p className="text-lg md:text-xl 2xl:text-2xl">{PROJECTS_TAGLINE}</p>
-        <p className="text-white/70">Your prices, tabs and favourites never leave your browser.</p>
+        <p className="text-white/70">No data is ever sent to me.</p>
       </section>
       <ProjectCard project={featured} />
       <div className="grid gap-6 md:grid-cols-2">

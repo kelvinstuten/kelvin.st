@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from 'react'
 import { skillGroups } from '@/data/skills'
 import { aboutSections, type AboutSection } from '@/data/about'
-import { complete, KONAMI, run, type Output, type Tone } from './terminal/commands'
+import { complete, KONAMI, QUICK_COMMANDS, run, shareable, type Output, type Tone } from './terminal/commands'
 
 type Entry = { id: number; command: string; output: Output; intro?: boolean }
 
@@ -34,6 +34,14 @@ function Prompt() {
   )
 }
 
+// Keep the address in step with the last command, so copying it shares that command
+function showInAddress(command: string | null) {
+  const url = new URL(window.location.href)
+  if (command) url.searchParams.set('cmd', command)
+  else url.searchParams.delete('cmd')
+  window.history.replaceState(null, '', url)
+}
+
 function SectionList({ section, asHeading }: { section: AboutSection; asHeading?: boolean }) {
   const Heading = asHeading ? 'h3' : 'div'
   return (
@@ -48,8 +56,8 @@ function SectionList({ section, asHeading }: { section: AboutSection; asHeading?
             {item.href ? (
               <a
                 href={item.href}
-                target="_blank"
-                rel="noopener noreferrer"
+                // Other websites open in a new tab; our own pages and mail links don't
+                {...(item.href.startsWith('https://') && { target: '_blank', rel: 'noopener noreferrer' })}
                 className="text-sky-300 underline decoration-sky-300/40 underline-offset-2 hover:decoration-sky-300"
               >
                 {item.label}
@@ -151,6 +159,7 @@ export default function SkillsTerminal() {
 
   const scrollRef = useRef<HTMLDivElement>(null)
   const inputRef = useRef<HTMLInputElement>(null)
+  const buttonsRef = useRef<HTMLDivElement>(null)
   const nextId = useRef(1)
 
   // Keep the newest command output in view (scrolls the terminal, not the page).
@@ -164,10 +173,21 @@ export default function SkillsTerminal() {
     } else if (el.scrollHeight > el.clientHeight) {
       el.scrollTop = el.scrollHeight
     } else {
-      // On phones the terminal grows with its content, so bring the prompt into view instead
-      inputRef.current?.scrollIntoView({ block: 'nearest' })
+      // On phones the terminal grows with its content, so bring the end of it (prompt and buttons) into view instead
+      buttonsRef.current?.scrollIntoView({ block: 'nearest' })
     }
   }, [entries])
+
+  // A shared link (/?cmd=hobbies) shows that command instead of the intro
+  useEffect(() => {
+    const command = shareable(new URLSearchParams(window.location.search).get('cmd'))
+    if (!command) return
+    const timer = setTimeout(() => {
+      const output = run(command)
+      if (output !== 'clear') setEntries([{ id: nextId.current++, command, output }])
+    })
+    return () => clearTimeout(timer)
+  }, [])
 
   // Secret: the Konami code (↑↑↓↓←→←→BA) anywhere on the page
   useEffect(() => {
@@ -197,21 +217,22 @@ export default function SkillsTerminal() {
     return () => window.removeEventListener('keydown', onKey)
   }, [])
 
-  const submit = useCallback(() => {
-    const command = input
+  const execute = useCallback((command: string) => {
     const result = run(command)
     if (command.trim()) setHistory((h) => [...h, command])
     setHistoryIndex(null)
     setInput('')
+    showInAddress(shareable(command))
     if (result === 'clear') return setEntries([])
     setEntries((list) => [...list, { id: nextId.current++, command, output: result }])
-  }, [input])
+  }, [])
 
   const onKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
     if (e.key === 'Enter') {
       e.preventDefault()
-      submit()
-    } else if (e.key === 'Tab' && input) {
+      execute(input)
+    } else if (e.key === 'Tab' && !e.shiftKey && complete(input) !== input) {
+      // Only when there is something to complete; otherwise Tab moves on, so the keyboard never gets stuck here
       e.preventDefault()
       setInput(complete(input))
     } else if (e.key === 'ArrowUp' && history.length) {
@@ -242,7 +263,7 @@ export default function SkillsTerminal() {
   }
 
   return (
-    <div className="w-full max-w-4xl overflow-hidden rounded-xl bg-black/35 font-mono text-[13px] leading-relaxed shadow-lg ring-1 ring-white/10 md:text-sm">
+    <div className="w-full max-w-4xl overflow-hidden rounded-xl bg-black/35 font-mono text-[13px] leading-relaxed shadow-lg ring-1 ring-white/10 has-[input:focus-visible]:ring-2 has-[input:focus-visible]:ring-emerald-400/70 md:text-sm">
       <div className="flex items-center gap-2 border-b border-white/10 bg-white/5 px-4 py-2.5" aria-hidden>
         <span className="h-3 w-3 rounded-full bg-rose-400/80" />
         <span className="h-3 w-3 rounded-full bg-amber-300/80" />
@@ -311,6 +332,19 @@ export default function SkillsTerminal() {
             className="min-w-0 flex-1 bg-transparent text-base text-white caret-emerald-400 outline-none placeholder:text-white/30 md:text-sm"
           />
         </div>
+      </div>
+
+      <div ref={buttonsRef} role="group" aria-label="Run a command" className="flex flex-wrap gap-2 border-t border-white/10 bg-white/5 px-4 py-3">
+        {QUICK_COMMANDS.map((command) => (
+          <button
+            key={command}
+            type="button"
+            onClick={() => execute(command)}
+            className="cursor-pointer rounded-md bg-white/10 px-3 py-1.5 text-white/85 transition-colors hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-emerald-400"
+          >
+            {command}
+          </button>
+        ))}
       </div>
     </div>
   )

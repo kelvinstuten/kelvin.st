@@ -30,7 +30,7 @@ describe('projects', () => {
     assert.ok(terminal)
     assert.deepEqual(
       terminal.items.map((item) => [item.label, item.href]),
-      projects.map((project) => [project.name, project.githubUrl]),
+      projects.map((project) => [project.name, project.storeUrl ?? project.githubUrl]),
     )
   })
 })

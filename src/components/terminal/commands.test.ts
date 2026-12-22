@@ -1,7 +1,7 @@
 // Unit tests for the terminal commands. Run with `npm test` (Node's built-in test runner, no dependencies).
 import { describe, it } from 'node:test'
 import assert from 'node:assert/strict'
-import { COMMANDS, complete, FILES, FORTUNES, run, type Output } from './commands.ts'
+import { COMMANDS, complete, FILES, FORTUNES, QUICK_COMMANDS, run, SHAREABLE, shareable, type Output } from './commands.ts'
 import { skillGroups } from '../../data/skills.ts'
 
 // Helpers to read results without repeating type guards in every test
@@ -77,13 +77,20 @@ describe('run', () => {
     assert.match(asText(run('cars')), /command not found/)
   })
 
-  it('lists projects with GitHub links', () => {
+  it('lists projects with install links and points to the projects page', () => {
     const output = run('projects')
     assert.ok(output !== 'clear' && output.kind === 'sections')
-    const [projects] = output.sections
+    const [projects, page] = output.sections
     assert.equal(projects.title, 'Projects')
     assert.deepEqual(projects.items.map((item) => item.label), ['AutoTabGroups', 'PriceWatchy', 'QuickWatchPiP'])
-    assert.ok(projects.items.every((item) => item.href?.startsWith('https://github.com/kelvinstuten/')))
+    assert.ok(projects.items.every((item) => item.href?.startsWith('https://')))
+    assert.deepEqual(page.items.map((item) => item.href), ['/projects'])
+  })
+
+  it('makes every contact detail a link', () => {
+    const output = run('contact')
+    assert.ok(output !== 'clear' && output.kind === 'sections')
+    assert.ok(output.sections[0].items.every((item) => /^(mailto:|https:\/\/)/.test(item.href ?? '')))
   })
 
   it('shows hobbies and tools', () => {
@@ -111,6 +118,28 @@ describe('run', () => {
 
   it('reports unknown commands', () => {
     assert.match(asText(run('foo')), /command not found: foo/)
+  })
+})
+
+describe('shareable', () => {
+  it('accepts the public commands, also with odd casing and spaces', () => {
+    assert.equal(shareable('hobbies'), 'hobbies')
+    assert.equal(shareable('  Skills   CLOUD '), 'skills cloud')
+  })
+
+  it('refuses everything else, so a link cannot put its own text on the site', () => {
+    for (const raw of [null, '', 'clear', 'sudo', 'buy my stuff', 'skills buy my stuff', 'cat buy my stuff', 'ping evil.example']) {
+      assert.equal(shareable(raw), null, `should refuse ${raw}`)
+    }
+  })
+
+  it('only lists commands that work, and every button is one of them', () => {
+    for (const command of SHAREABLE) {
+      const output = run(command)
+      assert.ok(output !== 'clear' && output.kind !== 'none', command)
+      if (output.kind === 'text') assert.ok(!output.lines.some((line) => line.tone === 'error'), command)
+    }
+    for (const command of QUICK_COMMANDS) assert.equal(shareable(command), command)
   })
 })
 

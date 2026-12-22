@@ -6,6 +6,8 @@ The personal website of Kelvin Stuten, DevOps Tech Lead, live at **[kelvin.st](h
 
 - **The terminal types itself**: on load it runs `skills --all` and lists my skills in six groups. The text is in the HTML from the start; only the typing is a CSS animation.
 - **Type your own commands**: click inside and try `help`. There are commands for my projects, hobbies, favourites, tools and how to reach me. Tab completes, ↑/↓ walks the history, `ls` and `cat` browse it like files.
+- **Or click**: buttons under the terminal run the most useful commands, handy on a phone.
+- **Share a command**: the address follows what you run, so [kelvin.st/?cmd=hobbies](https://kelvin.st/?cmd=hobbies) opens with that command. Only a fixed list of commands works in a link.
 - **Hidden until you ask**: hobbies, favourites and tools only appear through a command, but are in the HTML so search engines can still read them.
 - **Projects page**: my browser extensions with their store images and links to the Chrome Web Store and GitHub, at [/projects](https://kelvin.st/projects).
 - **Menu in reach**: Home and Projects sit in the sidebar under my name; on phones a small menu bar slides in once you scroll past it.
@@ -57,7 +59,7 @@ Install with `--ignore-scripts` so package install scripts never run on your mac
 | Projects (page and terminal), with images in `public/images/projects/` | `src/data/projects.ts` |
 | Hobbies, favourites (games, cars, websites) and tools | `src/data/about.ts` |
 | Menu pages | `src/data/navigation.ts` |
-| Terminal commands and the `help` text | `src/components/terminal/commands.ts` |
+| Terminal commands, their buttons, shareable links and the `help` text | `src/components/terminal/commands.ts` |
 | Intro text | `src/app/page.tsx` |
 | Photo and social links | `src/components/sidebar.tsx` |
 | Title, description and structured data for search engines | `src/app/layout.tsx` |
@@ -112,7 +114,7 @@ How it fits together: the content lives in `src/data/`, the terminal logic in `c
 npm test
 ```
 
-They cover `help`, `skills`, `projects`, `hobbies`, `favorites`, `tools`, `credits`, `ls` and `cat`, Tab completion and unknown commands, and check that the favourite websites and projects link out over https. The projects tests also check that every project has an image, that exactly one is featured, that the terminal and the page list the same projects, and that every menu page exists.
+They cover `help`, `skills`, `projects`, `hobbies`, `favorites`, `tools`, `credits`, `ls` and `cat`, Tab completion, shareable links and unknown commands, and check that the favourite websites and projects link out over https. The projects tests also check that every project has an image, that exactly one is featured, that the terminal and the page list the same projects, and that every menu page exists.
 
 ## Quality and security
 

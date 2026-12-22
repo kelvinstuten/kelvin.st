@@ -9,7 +9,7 @@ export const skillGroups: SkillGroup[] = [
   {
     id: 'cloud',
     label: 'Cloud & Platform',
-    skills: ['Cloud computing', 'Azure Cloud & Azure Devops', 'Kubernetes', 'Docker', 'Openstack', 'Microservices', 'Akamai'],
+    skills: ['Cloud computing', 'Azure Cloud & Azure DevOps', 'Kubernetes', 'Docker', 'OpenStack', 'Microservices', 'Akamai'],
   },
   {
     id: 'devops',
@@ -19,7 +19,7 @@ export const skillGroups: SkillGroup[] = [
       'Continuous Integration (CI)',
       'Continuous Delivery (CD)',
       'Bicep/ARM',
-      'Yaml',
+      'YAML',
       'SaltStack',
       'Git',
       'LogicMonitor',
@@ -40,7 +40,7 @@ export const skillGroups: SkillGroup[] = [
   {
     id: 'dev',
     label: 'Development',
-    skills: ['Webdevelopment', '.NET', 'C#', 'Python', 'TypeScript', 'Javascript', 'ReactJS', 'NextJS', 'HTML', 'CSS', 'jQuery'],
+    skills: ['Web development', '.NET', 'C#', 'Python', 'TypeScript', 'JavaScript', 'React', 'Next.js', 'HTML', 'CSS', 'jQuery'],
   },
   {
     id: 'data',
@@ -50,7 +50,7 @@ export const skillGroups: SkillGroup[] = [
   {
     id: 'creative',
     label: 'Creative & More',
-    skills: ['Webdesign', 'Photography', 'Photoshop', 'Lightroom', 'Search Engine Optimization (SEO)', 'Blockchain', 'Scrum'],
+    skills: ['Web design', 'Photography', 'Photoshop', 'Lightroom', 'Search Engine Optimization (SEO)', 'Blockchain', 'Scrum'],
   },
 ]
 
