@@ -66,8 +66,11 @@ html.dark {
     --photo-left: calc(var(--photo-full) - (var(--too-much) - var(--less-space) - var(--less-size)));
     --extra: clamp(0rem, (9rem - var(--photo-left)) * 0.6, 4.5rem);
     --photo: max(4rem, var(--photo-left) + var(--extra));
-    min-height: 100svh;
+    /* Safari's address bar floats over the page: the background runs on behind it, the content stays above it (svh) */
+    --behind-bar: calc(100lvh - 100svh);
+    min-height: calc(100svh + var(--behind-bar));
     padding-block: calc(2.5rem - var(--less-space) * 0.116 - var(--extra) * 0.056);
+    padding-bottom: calc(2.5rem - var(--less-space) * 0.116 - var(--extra) * 0.056 + var(--behind-bar));
   }
 
   .custom-sidebar {
@@ -134,6 +137,15 @@ html.dark {
 
   #sidebar-nav a .icon {
     font-size: calc(1.65rem - var(--less-size) * 0.065 - var(--extra) * 0.07);
+  }
+}
+
+/* iPhones: at least the strip behind Safari's floating bar, measured at 98px on a 402px wide iPhone */
+@supports (-webkit-touch-callout: none) {
+  @media (width < 48rem) {
+    .site-sidebar {
+      --behind-bar: max(100lvh - 100svh, 6.5rem);
+    }
   }
 }
 
