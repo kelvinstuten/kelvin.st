@@ -2,12 +2,13 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
+import Icon from './Icon'
 import { faTerminal, faLayerGroup, faFlask } from '@fortawesome/free-solid-svg-icons'
 import { currentPage, pages } from '@/data/navigation'
 import { sidebarItem, sidebarLabel } from './sidebarItem'
 
-const icons = { '/': faTerminal, '/projects': faLayerGroup, '/lab': faFlask } as const
+/** Also used by the menu bar on phones */
+export const pageIcons = { '/': faTerminal, '/projects': faLayerGroup, '/lab': faFlask } as const
 
 // Page menu under the name, styled like the sidebar's social lists; the current page gets a soft highlight.
 // StickyMobileNav watches this element (#sidebar-nav) to know when it has scrolled out of view.
@@ -25,7 +26,7 @@ export default function SidebarNav() {
                 aria-current={active}
                 className={`${sidebarItem} text-left ${active ? 'bg-black/[0.06] dark:bg-white/10' : ''}`}
               >
-                <FontAwesomeIcon className="text-[1.65rem]" fixedWidth icon={icons[href as keyof typeof icons]} />
+                <Icon className="text-[1.65rem]" icon={pageIcons[href as keyof typeof pageIcons]} />
                 <span className={sidebarLabel}>{label}</span>
               </Link>
             </li>

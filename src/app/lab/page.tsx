@@ -1,11 +1,12 @@
 import type { ReactNode } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
+import Icon from '@/components/Icon'
 import { faArrowRight } from '@fortawesome/free-solid-svg-icons'
 import { ciSteps, homelabGroups, labPages, thenAndNow } from '@/data/lab'
 import { pageMetadata } from '@/data/pageMetadata'
 import { labJsonLd } from '@/data/structuredData'
+import JsonLd from '@/components/JsonLd'
 import PageTransition from '@/components/PageTransition'
 import { AppChip, PageHeader } from '@/components/ui'
 
@@ -23,7 +24,7 @@ const pictures: Record<string, ReactNode> = {
     <div className="relative aspect-16/10 h-full w-full overflow-hidden">
       {thenAndNow.map(({ year, src }, i) => (
         <div key={year} className={`absolute inset-0 ${i === 1 ? '[clip-path:polygon(58%_0,100%_0,100%_100%,42%_100%)]' : ''}`}>
-          <Image src={src} alt="" fill sizes="(max-width: 768px) 100vw, 620px" className="object-cover object-top" priority />
+          <Image src={src} alt="" fill sizes="(max-width: 768px) 100vw, 620px" className="object-cover object-top" loading="eager" />
           <span className={`absolute bottom-3 rounded-full bg-black px-3 py-0.5 text-sm font-semibold ${i === 0 ? 'left-3' : 'right-3'}`}>{year}</span>
         </div>
       ))}
@@ -69,7 +70,7 @@ export default function LabPage() {
   return (
     <PageTransition>
       <div className="@container grid w-full max-w-5xl gap-8">
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(labJsonLd()) }} />
+        <JsonLd data={labJsonLd()} />
         <PageHeader title="Lab">
           <p>How I build and run this site, and what I try out at home.</p>
         </PageHeader>
@@ -84,11 +85,11 @@ export default function LabPage() {
                   {pictures[slug]}
                 </div>
                 <div className="grid content-center gap-3 p-6 @2xl:p-8">
-                  <h3 className="text-balance text-2xl md:text-3xl">{title}</h3>
+                  <h2 className="text-balance text-2xl md:text-3xl">{title}</h2>
                   <p className="text-pretty text-white/75">{summary}</p>
                   <p className="flex items-center gap-2 font-semibold" aria-hidden>
                     <span className="underline decoration-white/30 underline-offset-4 transition-colors group-hover:decoration-white">Read more</span>
-                    <FontAwesomeIcon icon={faArrowRight} className="text-xs transition-transform group-hover:translate-x-1 motion-reduce:transition-none" />
+                    <Icon icon={faArrowRight} className="text-xs transition-transform group-hover:translate-x-1 motion-reduce:transition-none" />
                   </p>
                 </div>
               </Link>

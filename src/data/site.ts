@@ -5,6 +5,13 @@ export const WEBSITE_ID = `${SITE_URL}/#website`
 export const SITE_DESCRIPTION =
   'Kelvin Stuten is a DevOps Tech Lead specializing in Azure, Kubernetes, CI/CD pipelines, AI agents and cloud-native web development.'
 
+export const EMAIL = 'hello@kelvin.st'
+export const SOCIALS = [
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/kelvinstuten' },
+  { label: 'GitHub', href: 'https://github.com/kelvinstuten' },
+  { label: 'Instagram', href: 'https://www.instagram.com/kelvinstuten' },
+] as const
+
 // Large link-preview image (1280x640), used by every page
 export const OG_IMAGE = { url: '/images/og-image.png', width: 1280, height: 640, alt: 'Kelvin Stuten, DevOps Tech Lead' }
 

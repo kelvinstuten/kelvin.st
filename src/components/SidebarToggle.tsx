@@ -1,7 +1,7 @@
 'use client'
 
 import { useSyncExternalStore } from 'react'
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
+import Icon from './Icon'
 import { faChevronLeft } from '@fortawesome/free-solid-svg-icons'
 import { SIDEBAR_KEY } from './sidebarScript'
 
@@ -38,7 +38,7 @@ export default function SidebarToggle() {
       title={label}
       className="absolute -right-3.5 top-[50dvh] z-20 -translate-y-1/2 hidden size-7 cursor-pointer place-items-center rounded-full bg-white text-xs text-[#012030] shadow-md ring-1 ring-black/15 transition-colors hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500 md:grid dark:bg-[#0b3347] dark:text-white dark:ring-white/25 dark:hover:bg-[#124560]"
     >
-      <FontAwesomeIcon icon={faChevronLeft} className="transition-transform duration-200 mini:rotate-180 motion-reduce:transition-none" aria-hidden />
+      <Icon icon={faChevronLeft} className="transition-transform duration-200 mini:rotate-180 motion-reduce:transition-none" />
     </button>
   )
 }

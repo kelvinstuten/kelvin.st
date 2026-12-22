@@ -1,11 +1,12 @@
 import Link from 'next/link'
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
+import Icon from '@/components/Icon'
 import { faArrowRight } from '@fortawesome/free-solid-svg-icons'
 import { faGithub } from '@fortawesome/free-brands-svg-icons'
 import { thenAndNow, labPages } from '@/data/lab'
 import { pageMetadata } from '@/data/pageMetadata'
 import { labJsonLd } from '@/data/structuredData'
 import CompareSlider from '@/components/CompareSlider'
+import JsonLd from '@/components/JsonLd'
 import PageTransition from '@/components/PageTransition'
 import { BackLink, Block, ButtonLink, PageHeader, PageNav, Rows } from '@/components/ui'
 
@@ -89,7 +90,7 @@ export default function ThisSitePage() {
   return (
     <PageTransition>
       <article className="grid w-full max-w-4xl gap-12">
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(labJsonLd('how-this-site-is-built')) }} />
+        <JsonLd data={labJsonLd('how-this-site-is-built')} />
         <div className="grid gap-6">
           <BackLink href="/lab">Lab</BackLink>
           <PageHeader title="Then and now">
@@ -126,7 +127,7 @@ export default function ThisSitePage() {
             {history.map(({ when, commit, message, text }) => (
               <li key={commit} className="relative grid gap-2 pb-9 pl-7 last:pb-0">
                 <span className="absolute -left-1.5 top-1.5 size-3 rounded-full bg-emerald-400" aria-hidden />
-                <h4 className="font-semibold">{when}</h4>
+                <h3 className="font-semibold">{when}</h3>
                 <a
                   href={`${REPO}/commit/${commit}`}
                   target="_blank"
@@ -155,7 +156,7 @@ export default function ThisSitePage() {
             className="group inline-flex items-center gap-2 justify-self-start rounded font-semibold focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
           >
             <span className="underline decoration-white/30 underline-offset-4 transition-colors group-hover:decoration-white">{devops.title}</span>
-            <FontAwesomeIcon icon={faArrowRight} className="text-xs transition-transform group-hover:translate-x-1 motion-reduce:transition-none" aria-hidden />
+            <Icon icon={faArrowRight} className="text-xs transition-transform group-hover:translate-x-1 motion-reduce:transition-none" />
           </Link>
         </Block>
 

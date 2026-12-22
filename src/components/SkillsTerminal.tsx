@@ -131,7 +131,7 @@ function OutputView({ output, intro }: { output: Output; intro?: boolean }) {
               <span aria-hidden>▸ </span>
               {group.label}
             </span>{' '}
-            <span className="text-white/40" aria-hidden>
+            <span className="text-white/55" aria-hidden>
               ({group.id} · {group.skills.length})
             </span>
           </Heading>
@@ -330,7 +330,7 @@ export default function SkillsTerminal() {
             autoCorrect="off"
             spellCheck={false}
             enterKeyHint="send"
-            className="min-w-0 flex-1 bg-transparent text-base text-white caret-emerald-400 outline-none placeholder:text-white/30 md:text-sm"
+            className="min-w-0 flex-1 bg-transparent text-base text-white caret-emerald-400 outline-none placeholder:text-white/55 md:text-sm"
           />
         </div>
       </div>
@@ -341,7 +341,7 @@ export default function SkillsTerminal() {
             key={command}
             type="button"
             onClick={() => execute(command)}
-            className="cursor-pointer rounded-md bg-white/10 px-3 py-1.5 text-white/85 transition-colors hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-emerald-400"
+            className="min-h-11 cursor-pointer rounded-md bg-white/10 px-3.5 text-white/85 transition-colors hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-emerald-400"
           >
             {command}
           </button>

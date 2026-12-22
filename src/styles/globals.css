@@ -2,12 +2,30 @@
 
 @variant dark (&:where(.dark, .dark *));
 
+/* Laptop-height screens: the sidebar gets tighter, so the e-mail link at the bottom still fits */
+@custom-variant short {
+  @media (width >= 48rem) and (height < 60rem) {
+    @slot;
+  }
+}
+
 /* Sidebar collapsed to icons by SidebarToggle.tsx; phones always show the full one */
 @custom-variant mini {
   @media (width >= 48rem) {
     html[data-sidebar='mini'] & {
       @slot;
     }
+  }
+}
+
+/* Icons follow the text next to them: 1em high, all equally wide. See Icon.tsx */
+@layer components {
+  .icon {
+    display: inline-block;
+    width: 1.25em;
+    height: 1em;
+    overflow: visible;
+    vertical-align: -0.125em;
   }
 }
 
@@ -40,7 +58,7 @@ html.dark {
   color: #ffffff;
 }
 
-/* Phones: a page below Projects or Lab starts with its own content; the menu is in StickyMobileNav */
+/* Phones: a page that is not in the menu starts with its own content; the menu is in StickyMobileNav */
 @media (max-width: 767px) {
   /* A new page scrolls to its title: stop below the menu bar (4rem), not behind it */
   html {

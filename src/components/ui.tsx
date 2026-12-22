@@ -1,16 +1,15 @@
 // Small building blocks shared by the project and lab pages
 import type { ReactNode } from 'react'
 import Link from 'next/link'
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import type { IconDefinition } from '@fortawesome/fontawesome-svg-core'
-import { faArrowLeft, faArrowRight } from '@fortawesome/free-solid-svg-icons'
+import Icon from './Icon'
+import { faArrowLeft, faArrowRight, type IconDefinition } from '@fortawesome/free-solid-svg-icons'
 
 const focus = 'focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white'
 
 export function BackLink({ href, children }: { href: string; children: ReactNode }) {
   return (
-    <Link href={href} className={`inline-flex w-fit items-center gap-2 rounded text-sm text-white/70 transition-colors hover:text-white ${focus}`}>
-      <FontAwesomeIcon icon={faArrowLeft} className="text-xs" aria-hidden />
+    <Link href={href} className={`-my-3 inline-flex w-fit items-center gap-2 rounded py-3 text-sm text-white/70 transition-colors hover:text-white ${focus}`}>
+      <Icon icon={faArrowLeft} className="text-xs" />
       {children}
     </Link>
   )
@@ -18,9 +17,9 @@ export function BackLink({ href, children }: { href: string; children: ReactNode
 
 export function ArrowLink({ href, children }: { href: string; children: ReactNode }) {
   return (
-    <Link href={href} className={`group inline-flex w-fit items-center gap-2 rounded font-semibold ${focus}`}>
+    <Link href={href} className={`group -my-2.5 inline-flex w-fit items-center gap-2 rounded py-2.5 font-semibold ${focus}`}>
       <span className="underline decoration-white/30 underline-offset-4 transition-colors group-hover:decoration-white">{children}</span>
-      <FontAwesomeIcon icon={faArrowRight} className="text-xs" aria-hidden />
+      <Icon icon={faArrowRight} className="text-xs" />
     </Link>
   )
 }
@@ -32,11 +31,11 @@ export function ButtonLink({ href, icon, primary, children }: { href: string; ic
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      className={`inline-flex w-fit items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold transition-colors ${focus} ${
+      className={`inline-flex min-h-11 w-fit items-center gap-2 rounded-full px-4 py-2 md:min-h-0 text-sm font-semibold transition-colors ${focus} ${
         primary ? 'bg-white text-[#012030] hover:bg-white/85' : 'ring-1 ring-white/30 hover:bg-white/10'
       }`}
     >
-      <FontAwesomeIcon icon={icon} aria-hidden />
+      <Icon icon={icon} />
       {children}
     </a>
   )
@@ -45,7 +44,7 @@ export function ButtonLink({ href, icon, primary, children }: { href: string; ic
 export function PageHeader({ title, children }: { title: string; children: ReactNode }) {
   return (
     <header className="grid gap-3">
-      <h2 className="text-balance text-3xl md:text-4xl 2xl:text-5xl">{title}</h2>
+      <h1 className="text-balance text-3xl md:text-4xl 2xl:text-5xl">{title}</h1>
       <div className="max-w-2xl text-pretty text-lg text-white/80">{children}</div>
     </header>
   )
@@ -55,7 +54,7 @@ export function Block({ title, intro, children }: { title: string; intro?: strin
   return (
     <section className="grid gap-6">
       <div className="grid gap-1">
-        <h3 className="text-2xl md:text-3xl">{title}</h3>
+        <h2 className="text-2xl md:text-3xl">{title}</h2>
         {intro && <p className="max-w-2xl text-pretty text-white/70">{intro}</p>}
       </div>
       {children}
@@ -92,9 +91,9 @@ export function PageNav({ back, next }: { back: { href: string; name: string }; 
   return (
     <nav aria-label="More pages" className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-t border-white/15 pt-6">
       <BackLink href={back.href}>{back.name}</BackLink>
-      <Link href={next.href} className={`inline-flex items-center gap-2 rounded text-sm text-white/70 transition-colors hover:text-white ${focus}`}>
+      <Link href={next.href} className={`-my-3 inline-flex items-center gap-2 rounded py-3 text-sm text-white/70 transition-colors hover:text-white ${focus}`}>
         {next.name}
-        <FontAwesomeIcon icon={faArrowRight} className="text-xs" aria-hidden />
+        <Icon icon={faArrowRight} className="text-xs" />
       </Link>
     </nav>
   )

@@ -2,6 +2,7 @@ import { faGithub } from '@fortawesome/free-brands-svg-icons'
 import { dailyApps, figuresFrom, homelabGroups, labPages } from '@/data/lab'
 import { pageMetadata } from '@/data/pageMetadata'
 import { labJsonLd } from '@/data/structuredData'
+import JsonLd from '@/components/JsonLd'
 import PageTransition from '@/components/PageTransition'
 import { AppChip, BackLink, Block, ButtonLink, PageHeader, PageNav } from '@/components/ui'
 
@@ -22,7 +23,7 @@ export default function HomelabPage() {
   return (
     <PageTransition>
       <article className="grid w-full max-w-4xl gap-12">
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(labJsonLd('homelab')) }} />
+        <JsonLd data={labJsonLd('homelab')} />
         <div className="grid gap-6">
           <BackLink href="/lab">Lab</BackLink>
           <PageHeader title="My homelab">
@@ -39,7 +40,7 @@ export default function HomelabPage() {
               <li key={name} className={`grid content-start gap-5 rounded-xl border-l-4 bg-black/25 p-5 ${figures.length > 0 ? 'md:p-6 lg:col-span-2' : ''}`} style={{ borderColor: color }}>
                 <div className="grid gap-1">
                   <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
-                    <h4 className="text-xl font-semibold">{name}</h4>
+                    <h3 className="text-xl font-semibold">{name}</h3>
                     {figures.length > 0 && <p className="text-sm text-white/60">Snapshot, {figuresFrom}</p>}
                   </div>
                   <p className="max-w-2xl text-pretty text-white/75">{text}</p>
@@ -66,7 +67,7 @@ export default function HomelabPage() {
             {otherGroups.map(({ name, what, color, apps }) => (
               <li key={name} className="grid gap-3 rounded-xl bg-black/25 p-4 ring-1 ring-white/10 sm:grid-cols-[13rem_1fr] sm:items-center">
                 <div>
-                  <h4 className="font-semibold">{name}</h4>
+                  <h3 className="font-semibold">{name}</h3>
                   <p className="text-sm text-white/60">{what}</p>
                 </div>
                 <ul className="flex flex-wrap gap-2">

@@ -25,7 +25,7 @@ export default function CompareSlider({ before, after }: { before: Side; after: 
     >
       {[before, after].map(({ year, src, alt }, i) => (
         <div key={year} className="absolute inset-0" style={{ clipPath: i === 1 ? `inset(0 0 0 ${at}%)` : undefined }}>
-          <Image src={src} alt={alt} fill sizes="(max-width: 768px) 100vw, 896px" className="object-cover object-top" draggable={false} priority />
+          <Image src={src} alt={alt} fill sizes="(max-width: 768px) 100vw, 896px" className="object-cover object-top" draggable={false} loading="eager" />
           <span className={`absolute bottom-3 rounded-full bg-black px-3 py-0.5 text-sm font-semibold ${i === 0 ? 'left-3' : 'right-3'}`}>{year}</span>
         </div>
       ))}

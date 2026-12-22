@@ -3,15 +3,17 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { useEffect, useState } from 'react'
+import { useEffect, useState, type MouseEvent } from 'react'
+import Icon from './Icon'
 import { currentPage, pages } from '@/data/navigation'
+import { pageIcons } from './SidebarNav'
 
 // Phones only: once the sidebar menu has scrolled out of view, a small menu bar slides in at the top.
-// On a page below a menu page (a project, an article) the sidebar is left out, see globals.css, and the bar is always there.
+// On every other page (a project, an article, the 404) the sidebar is left out, see globals.css, and the bar is always there.
 export default function StickyMobileNav() {
   const pathname = usePathname()
   const [scrolledPast, setScrolledPast] = useState(false)
-  const subpage = pages.some(({ href }) => currentPage(href, pathname) === 'true')
+  const subpage = !pages.some(({ href }) => href === pathname)
   const visible = subpage || scrolledPast
 
   useEffect(() => {
@@ -26,37 +28,52 @@ export default function StickyMobileNav() {
     // Start again when the sidebar returns after a subpage: hidden and scrolled past look the same to the observer
   }, [subpage])
 
+  // The photo leads to the profile: at the top of this page, or of Home from a subpage, which has no profile
+  const toTop = (event: MouseEvent<HTMLAnchorElement>) => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey) return // opens a new tab or window
+    event.currentTarget.blur()
+    if (!subpage) event.preventDefault()
+    const smooth = !subpage && !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    window.scrollTo({ top: 0, behavior: smooth ? 'smooth' : 'instant' })
+  }
+
   return (
-    <div
-      aria-hidden={!visible}
+    <nav
+      aria-label="Pages (compact)"
+      inert={!visible}
       data-subpage={subpage || undefined}
       className={`fixed inset-x-0 top-0 z-40 border-b border-white/10 bg-[#012030]/95 text-white backdrop-blur transition-transform duration-200 motion-reduce:transition-none md:hidden ${
         visible ? 'translate-y-0' : '-translate-y-full'
       }`}
     >
-      <div className="flex h-16 items-center justify-between gap-3 pl-4 pr-16">
-        <Link href="/" tabIndex={visible ? 0 : -1} className="flex items-center gap-3 font-semibold">
-          <Image src="/images/kelvin-stuten-2026.jpg" alt="" width={32} height={32} className="h-8 w-8 rounded-full object-cover" />
-          {/* The name gives way to the menu on narrow phones */}
-          <span className="sr-only min-[480px]:not-sr-only">Kelvin Stuten</span>
+      <div className="flex h-16 items-center gap-2 px-3 min-[360px]:gap-3 min-[360px]:px-4">
+        <Link
+          href="/"
+          // Next would scroll to the page's title; toTop already put us at the very top
+          scroll={false}
+          onClick={toTop}
+          aria-label="Kelvin Stuten, to my profile at the top"
+          className="-m-1.5 shrink-0 rounded-full p-1.5"
+        >
+          <Image src="/images/kelvin-stuten-2026.jpg" alt="" width={32} height={32} className="size-8 rounded-full object-cover" />
         </Link>
-        <nav aria-label="Pages (compact)" className="flex gap-3 text-sm min-[400px]:gap-5 min-[400px]:text-base">
+        <div className="grid flex-1 grid-cols-[auto_auto_auto] gap-1 text-[0.9375rem] font-semibold">
           {pages.map(({ href, label }) => {
             const active = currentPage(href, pathname)
             return (
               <Link
                 key={href}
                 href={href}
-                tabIndex={visible ? 0 : -1}
                 aria-current={active}
-                className={active ? 'font-semibold underline decoration-2 underline-offset-8' : 'opacity-70'}
+                className={`flex h-11 items-center justify-center gap-1.5 rounded-lg px-2 transition-colors ${active ? 'bg-white/15' : 'text-white/75 hover:bg-white/10'}`}
               >
+                <Icon icon={pageIcons[href as keyof typeof pageIcons]} />
                 {label}
               </Link>
             )
           })}
-        </nav>
+        </div>
       </div>
-    </div>
+    </nav>
   )
 }

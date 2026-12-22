@@ -7,6 +7,7 @@ import { projectsInOrder } from '@/data/projects'
 import { projectDetails } from '@/data/projectDetails'
 import { projectJsonLd } from '@/data/structuredData'
 import { pageMetadata } from '@/data/pageMetadata'
+import JsonLd from '@/components/JsonLd'
 import PageTransition from '@/components/PageTransition'
 import { BackLink, Block, ButtonLink, PageNav, Rows } from '@/components/ui'
 
@@ -40,7 +41,7 @@ export default async function ProjectPage({ params }: Props) {
   return (
     <PageTransition>
       <article className="@container grid w-full gap-12">
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(projectJsonLd(project)) }} />
+        <JsonLd data={projectJsonLd(project)} />
 
         <header className="grid gap-6">
           <BackLink href="/projects">Projects</BackLink>
@@ -52,14 +53,14 @@ export default async function ProjectPage({ params }: Props) {
               height={560}
               sizes="(max-width: 768px) 100vw, 60vw"
               className="h-auto w-full rounded-xl"
-              priority
+              preload
             />
           </ViewTransition>
           <div className="grid gap-3">
             <p className="font-semibold" style={{ color: details.accent }}>
               {project.name}
             </p>
-            <h2 className="max-w-3xl text-balance text-3xl leading-tight md:text-4xl 2xl:text-5xl">{project.tagline}</h2>
+            <h1 className="max-w-3xl text-balance text-3xl leading-tight md:text-4xl 2xl:text-5xl">{project.tagline}</h1>
             <p className="max-w-2xl text-pretty text-lg text-white/80">{project.description}</p>
           </div>
           <div className="grid gap-3">
@@ -89,7 +90,7 @@ export default async function ProjectPage({ params }: Props) {
                 className={`h-auto w-full rounded-xl ring-1 ring-white/10 ${i % 2 ? '@3xl:order-last' : ''}`}
               />
               <div className="grid gap-2">
-                <h3 className="text-balance text-2xl leading-snug">{title}</h3>
+                <h2 className="text-balance text-2xl leading-snug">{title}</h2>
                 <p className="max-w-prose text-pretty text-white/75">{text}</p>
               </div>
             </div>

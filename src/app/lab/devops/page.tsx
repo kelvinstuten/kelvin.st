@@ -2,6 +2,7 @@ import { faGithub } from '@fortawesome/free-brands-svg-icons'
 import { ciSteps, labPages, route } from '@/data/lab'
 import { pageMetadata } from '@/data/pageMetadata'
 import { labJsonLd } from '@/data/structuredData'
+import JsonLd from '@/components/JsonLd'
 import PageTransition from '@/components/PageTransition'
 import { BackLink, Block, ButtonLink, PageHeader, PageNav, Rows } from '@/components/ui'
 
@@ -38,7 +39,7 @@ export default function DevOpsPage() {
   return (
     <PageTransition>
       <article className="@container grid w-full max-w-4xl gap-12">
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(labJsonLd('devops')) }} />
+        <JsonLd data={labJsonLd('devops')} />
         <div className="grid gap-6">
           <BackLink href="/lab">Lab</BackLink>
           <PageHeader title={page.title}>
@@ -55,7 +56,7 @@ export default function DevOpsPage() {
               <li key={step[0].name} className="relative grid gap-3">
                 {step.map(({ name, what, color }) => (
                   <div key={name} className="grid gap-1 rounded-xl border-l-4 bg-black/25 p-5" style={{ borderColor: color }}>
-                    <h4 className="text-lg font-semibold">{name}</h4>
+                    <h3 className="text-lg font-semibold">{name}</h3>
                     <p className="text-pretty text-sm text-white/75">{what}</p>
                   </div>
                 ))}
@@ -73,7 +74,7 @@ export default function DevOpsPage() {
         <Block title="The six checks" intro="They run on every push, usually in under a minute.">
           <div className="overflow-hidden rounded-xl bg-black/40 font-mono text-sm ring-1 ring-white/10">
             <p className="border-b border-white/10 px-4 py-3 text-white/70">
-              <span className="text-emerald-400">kelvin@st</span>:<span className="text-sky-400">~</span>$ git push origin main
+              <span className="text-emerald-400">kelvin@st</span>:<span className="text-sky-400">~</span>$ git push
             </p>
             <ol className="grid gap-3 p-4 sm:gap-2">
               {ciSteps.map(({ name, what }) => (

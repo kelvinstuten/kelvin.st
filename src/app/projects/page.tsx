@@ -6,6 +6,7 @@ import { faGithub, faChrome } from '@fortawesome/free-brands-svg-icons'
 import { projects, projectsInOrder, type Project } from '@/data/projects'
 import { projectsJsonLd } from '@/data/structuredData'
 import { projectsMetadata, PROJECTS_TAGLINE } from '@/data/pageMetadata'
+import JsonLd from '@/components/JsonLd'
 import PageTransition from '@/components/PageTransition'
 import { ArrowLink, ButtonLink } from '@/components/ui'
 
@@ -25,17 +26,17 @@ function ProjectCard({ project }: { project: Project }) {
             height={560}
             sizes={big ? '(max-width: 768px) 100vw, 60vw' : '(max-width: 768px) 100vw, 30vw'}
             className="h-auto w-full"
-            priority={big}
+            loading={big ? 'eager' : 'lazy'}
           />
         </ViewTransition>
       </Link>
       <div className="flex flex-1 flex-col gap-3 p-5">
         <div>
-          <h3 className={big ? 'text-2xl' : 'text-xl'}>
+          <h2 className={big ? 'text-2xl' : 'text-xl'}>
             <Link href={page} className="decoration-white/40 underline-offset-4 hover:underline">
               {project.name}
             </Link>
-          </h3>
+          </h2>
           <p className="text-white/90">{project.tagline}</p>
         </div>
         <p className="text-sm text-white/65">{project.description}</p>
@@ -60,11 +61,11 @@ export default function ProjectsPage() {
   return (
     <PageTransition>
     <div className="grid w-full max-w-5xl gap-6">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(projectsJsonLd(projects)) }} />
+      <JsonLd data={projectsJsonLd(projects)} />
       <section className="grid gap-2" aria-labelledby="projects-heading">
-        <h2 id="projects-heading" className="text-3xl md:text-4xl 2xl:text-5xl">
+        <h1 id="projects-heading" className="text-3xl md:text-4xl 2xl:text-5xl">
           Projects
-        </h2>
+        </h1>
         <p className="text-lg md:text-xl 2xl:text-2xl">{PROJECTS_TAGLINE}</p>
         <p className="text-white/70">No data is ever sent to me.</p>
       </section>

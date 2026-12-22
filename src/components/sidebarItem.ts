@@ -1,6 +1,6 @@
 // Looks of one link in the sidebar. `mini:` applies when the sidebar is collapsed to icons, see globals.css.
 export const sidebarItem =
-  'group relative -mx-3 flex items-center gap-2 rounded-lg px-3 py-1.5 transition-colors hover:bg-black/[0.06] dark:hover:bg-white/10 mini:mx-0 mini:size-12 mini:justify-center mini:p-0'
+  'group relative -mx-3 flex min-h-11 items-center gap-2 rounded-lg px-3 py-1.5 md:min-h-0 transition-colors hover:bg-black/[0.06] dark:hover:bg-white/10 mini:mx-0 mini:size-12 mini:justify-center mini:p-0'
 
 /** The text next to the icon; collapsed it becomes a tooltip */
 export const sidebarLabel =
