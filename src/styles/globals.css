@@ -52,6 +52,98 @@ html.dark {
 }
 
 /*
+  Phones: the profile fills the first screen exactly (svh: the part you see while the browser bars are shown).
+  What is too much comes off the empty space first, and then off the photo, the text and the links together.
+  On the smallest phones (--extra) the text and links shrink further, so the photo stays in proportion.
+  44.125rem is the height of everything except the photo.
+*/
+@media (width < 48rem) {
+  .site-sidebar {
+    --too-much: max(0rem, var(--photo-full) + 44.125rem - 100svh);
+    --less-space: min(var(--too-much), 10.75rem);
+    --less-size: min((var(--too-much) - var(--less-space)) * 0.5, 3.25rem);
+    --photo-full: calc(80vw - 4rem);
+    --photo-left: calc(var(--photo-full) - (var(--too-much) - var(--less-space) - var(--less-size)));
+    --extra: clamp(0rem, (9rem - var(--photo-left)) * 0.6, 4.5rem);
+    --photo: max(4rem, var(--photo-left) + var(--extra));
+    min-height: 100svh;
+    padding-block: calc(2.5rem - var(--less-space) * 0.116 - var(--extra) * 0.056);
+  }
+
+  .custom-sidebar {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: calc(1rem - var(--extra) * 0.056);
+  }
+
+  .custom-sidebar > * {
+    margin-bottom: 0;
+  }
+
+  .sidebar-photo {
+    width: var(--photo);
+    margin-bottom: calc(1.25rem - var(--less-space) * 0.046);
+  }
+
+  /* Only smaller on the smallest phones, where it would cover the photo */
+  .sidebar-photo button {
+    width: clamp(2rem, var(--photo) * 0.3, 2.75rem);
+    height: auto;
+    aspect-ratio: 1;
+  }
+
+  .sidebar-name {
+    font-size: calc(1.875rem - var(--less-size) * 0.115 - var(--extra) * 0.056);
+  }
+
+  .sidebar-title {
+    font-size: calc(1.5rem - var(--less-size) * 0.096 - var(--extra) * 0.042);
+  }
+
+  #sidebar-nav {
+    margin-top: calc(2.5rem - var(--less-space) * 0.163);
+  }
+
+  .custom-sidebar ul {
+    gap: calc(0.375rem - var(--less-space) * 0.035);
+  }
+
+  .custom-sidebar :is(#follow, .sidebar-hello) {
+    margin-bottom: calc(0.5rem - var(--less-space) * 0.023);
+  }
+
+  #follow {
+    font-size: calc(1.25rem - var(--less-size) * 0.077 - var(--extra) * 0.028);
+  }
+
+  .sidebar-hello {
+    font-size: calc(1rem - var(--less-size) * 0.038 - var(--extra) * 0.014);
+  }
+
+  /* 40px or higher, only on the smallest phones down to 33px */
+  .custom-sidebar a {
+    min-height: calc(2.75rem - var(--less-size) * 0.077 - var(--extra) * 0.097);
+    font-size: calc(1rem - var(--extra) * 0.028);
+    padding-block: 0;
+  }
+
+  .custom-sidebar a .icon {
+    font-size: calc(1.875rem - var(--less-size) * 0.077 - var(--extra) * 0.083);
+  }
+
+  #sidebar-nav a .icon {
+    font-size: calc(1.65rem - var(--less-size) * 0.065 - var(--extra) * 0.07);
+  }
+}
+
+@media (40rem <= width < 48rem) {
+  .site-sidebar {
+    --photo-full: calc(50vw - 2.5rem);
+  }
+}
+
+/*
   Tablet and desktop: the open sidebar is exactly as high as the window and spreads its links over it.
   When there is not enough room, first the space between the groups gets smaller (down to 1.25rem), and only
   then the photo, the name, the menu text and the icons together. Below about 34rem it scrolls.
