@@ -12,6 +12,8 @@ import { BackLink, Block, ButtonLink, PageNav, Rows } from '@/components/ui'
 
 type Props = { params: Promise<{ slug: string }> }
 
+const dateFormat = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' })
+
 export const dynamicParams = false
 export const generateStaticParams = () => projectsInOrder.map(({ slug }) => ({ slug }))
 
@@ -37,7 +39,7 @@ export default async function ProjectPage({ params }: Props) {
 
   return (
     <PageTransition>
-      <article className="@container grid w-full gap-16">
+      <article className="@container grid w-full gap-12">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(projectJsonLd(project)) }} />
 
         <header className="grid gap-6">
@@ -107,6 +109,22 @@ export default async function ProjectPage({ params }: Props) {
               </div>
             ))}
           </dl>
+        </Block>
+
+        <Block title="What's new">
+          <ol className="@container border-t border-white/15">
+            {details.updates.map(({ version, date, text }) => (
+              <li key={version} className="grid gap-1 border-b border-white/15 py-4 last:border-b-0 last:pb-0 @2xl:grid-cols-[12rem_1fr] @2xl:gap-8">
+                <p className="flex items-baseline gap-3">
+                  <span className="font-semibold tabular-nums">{version}</span>
+                  <time dateTime={date} className="text-sm text-white/60">
+                    {dateFormat.format(new Date(date))}
+                  </time>
+                </p>
+                <p className="max-w-prose text-pretty text-white/75">{text}</p>
+              </li>
+            ))}
+          </ol>
         </Block>
 
         <footer className="grid gap-6">

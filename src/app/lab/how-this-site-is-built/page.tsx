@@ -1,14 +1,14 @@
-import Image from 'next/image'
 import { faGithub } from '@fortawesome/free-brands-svg-icons'
 import { ciSteps, thenAndNow, labPages } from '@/data/lab'
 import { pageMetadata } from '@/data/pageMetadata'
 import { labJsonLd } from '@/data/structuredData'
+import CompareSlider from '@/components/CompareSlider'
 import PageTransition from '@/components/PageTransition'
 import { BackLink, Block, ButtonLink, PageHeader, PageNav, Rows } from '@/components/ui'
 
 export const metadata = pageMetadata({
   path: '/lab/how-this-site-is-built',
-  title: 'Kelvin Stuten | Same site, three years later',
+  title: 'Kelvin Stuten | Then and now',
   description: 'How Kelvin Stuten built kelvin.st: by hand since 2023, later with AI. About speed, SEO, structured data and the checks before every release.',
   image: labPages.find(({ slug }) => slug === 'how-this-site-is-built')!.socialImage,
 })
@@ -16,10 +16,11 @@ export const metadata = pageMetadata({
 // Everything below comes from the git history of this site
 const REPO = 'https://github.com/kelvinstuten/kelvin.st'
 
-const numbers = [
-  { figure: '3 years', text: 'online, still with the same two columns' },
-  { figure: '13 → 16', text: 'every major version of Next.js since the start' },
-  { figure: '8 in 10', text: 'of my commits are made in the evening' },
+const changes = [
+  { what: 'My job', then: 'DevOps Engineer', now: 'DevOps Tech Lead' },
+  { what: 'Built', then: 'By hand', now: 'With Claude as a buddy' },
+  { what: 'On the site', then: 'One page about me', now: 'My projects and homelab too' },
+  { what: 'When I work on it', then: 'In the evening', now: 'Still in the evening' },
 ]
 
 const history = [
@@ -94,11 +95,11 @@ const next = labPages.find(({ slug }) => slug === 'homelab')!
 export default function ThisSitePage() {
   return (
     <PageTransition>
-      <article className="grid w-full max-w-4xl gap-16">
+      <article className="grid w-full max-w-4xl gap-12">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(labJsonLd('how-this-site-is-built')) }} />
         <div className="grid gap-6">
           <BackLink href="/lab">Lab</BackLink>
-          <PageHeader title="Same site, three years later">
+          <PageHeader title="Then and now">
             <p>I got my homepage from August 2023 running again and put it next to the one from today. In between are three years of evenings, first by hand and later with some help from Claude.</p>
           </PageHeader>
           <ButtonLink href={REPO} icon={faGithub}>
@@ -106,23 +107,26 @@ export default function ThisSitePage() {
           </ButtonLink>
         </div>
 
-        <div className="grid gap-6 sm:grid-cols-2">
-          {thenAndNow.map(({ year, src, alt }) => (
-            <figure key={year} className="grid gap-2">
-              <Image src={src} alt={alt} width={1440} height={900} sizes="(max-width: 640px) 100vw, 440px" className="h-auto w-full rounded-lg ring-1 ring-white/20" priority />
-              <figcaption className="text-sm text-white/70">{year}</figcaption>
-            </figure>
-          ))}
-        </div>
+        <CompareSlider before={thenAndNow[0]} after={thenAndNow[1]} />
 
-        <ul className="grid gap-6 sm:grid-cols-3">
-          {numbers.map(({ figure, text }) => (
-            <li key={figure} className="border-l-2 border-emerald-400/60 pl-4">
-              <p className="text-3xl font-semibold text-emerald-300">{figure}</p>
-              <p className="text-pretty text-sm text-white/70">{text}</p>
-            </li>
-          ))}
-        </ul>
+        <table className="w-full table-fixed text-left text-sm sm:text-base">
+          <thead>
+            <tr>
+              <td className="w-[27%]" />
+              <th scope="col" className="pb-3 pr-4 font-semibold text-white/70">{thenAndNow[0].year}</th>
+              <th scope="col" className="pb-3 font-semibold text-emerald-300">{thenAndNow[1].year}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {changes.map(({ what, then, now }) => (
+              <tr key={what} className="border-t border-white/15 align-top">
+                <th scope="row" className="py-3.5 pr-4 font-normal text-white/70">{what}</th>
+                <td className="py-3.5 pr-4">{then}</td>
+                <td className="py-3.5">{now}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
 
         <Block title="First by hand, then with a buddy" intro="Five commits from the git history.">
           <ol className="ml-1.5 border-l border-white/20">

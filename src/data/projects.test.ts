@@ -6,7 +6,7 @@ import { projects } from './projects.ts'
 import { aboutById } from './about.ts'
 import { currentPage, pages } from './navigation.ts'
 import { projectDetails } from './projectDetails.ts'
-import { labPages } from './lab.ts'
+import { dailyApps, homelabGroups, labPages } from './lab.ts'
 
 describe('projects', () => {
   it('has unique slugs and exactly one featured project', () => {
@@ -50,6 +50,17 @@ describe('project pages', () => {
   })
 })
 
+describe("what's new", () => {
+  it('lists the updates of every project with a valid date, newest first', () => {
+    for (const [slug, { updates }] of Object.entries(projectDetails)) {
+      const dates = updates.map(({ date }) => date)
+      assert.ok(dates.length > 0, `no updates for ${slug}`)
+      for (const date of dates) assert.equal(new Date(date).toISOString().slice(0, 10), date)
+      assert.deepEqual(dates, [...dates].sort().reverse(), `${slug} is not newest first`)
+    }
+  })
+})
+
 describe('search descriptions', () => {
   it('are short enough for search results', () => {
     for (const { slug, description } of projects) {
@@ -63,6 +74,15 @@ describe('lab', () => {
   it('lists every page under /lab, and nothing else', () => {
     const folders = readdirSync('src/app/lab', { withFileTypes: true }).filter((entry) => entry.isDirectory())
     assert.deepEqual(folders.map((entry) => entry.name).sort(), labPages.map(({ slug }) => slug).sort())
+  })
+
+  it('takes the daily apps from the homelab list, so none is shown twice', () => {
+    const all = homelabGroups.flatMap(({ apps }) => apps)
+    for (const app of dailyApps.flatMap(({ apps }) => apps)) assert.ok(all.includes(app), `${app} is not in homelabGroups`)
+  })
+
+  it('gives every daily app its own colour', () => {
+    assert.equal(new Set(dailyApps.map(({ color }) => color)).size, dailyApps.length)
   })
 
   it('has a link preview image for every page', () => {

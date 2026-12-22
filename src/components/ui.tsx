@@ -68,7 +68,7 @@ export function Rows({ items }: { items: { title: string; text: string }[] }) {
   return (
     <dl className="@container border-t border-white/15">
       {items.map(({ title, text }) => (
-        <div key={title} className="grid gap-1 border-b border-white/15 py-5 @2xl:grid-cols-[2fr_3fr] @2xl:gap-8">
+        <div key={title} className="grid gap-1 border-b border-white/15 py-5 last:border-b-0 last:pb-0 @2xl:grid-cols-[2fr_3fr] @2xl:gap-8">
           <dt className="text-balance text-lg font-semibold leading-snug">{title}</dt>
           <dd className="text-pretty text-white/75">{text}</dd>
         </div>

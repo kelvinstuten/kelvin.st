@@ -89,12 +89,13 @@ src/
     sidebar.tsx       photo, name and links
     SidebarNav.tsx    the Home / Projects menu in the sidebar
     StickyMobileNav.tsx  phones: a small menu bar that slides in once the sidebar menu scrolls away
+    CompareSlider.tsx    the 2023 and 2026 slider on the Lab page
     PageTransition.tsx   the soft fade between Home and Projects (motion in globals.css)
     ThemeProvider.tsx light/dark, following the system (next-themes)
     ThemeToggle.tsx   the sun/moon button
   data/
     skills.ts         skill groups (also used for search engines' "knowsAbout")
-    projectDetails.ts the story on each project's own page: features, problems solved, privacy
+    projectDetails.ts the story on each project's own page: features, problems solved, privacy, updates
     lab.ts            the pages listed on /lab
     projects.ts       projects: the single source for the projects page and the terminal's `projects` command
     projects.test.ts  tests for the projects data and that every menu page exists

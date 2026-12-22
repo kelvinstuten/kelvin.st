@@ -19,16 +19,15 @@ export const metadata = pageMetadata({
 // Decorative picture per page, made from the same data as the page itself
 const pictures: Record<string, ReactNode> = {
   'how-this-site-is-built': (
-    <div className="relative aspect-16/11 w-full">
+    // One screen, cut in two: 2023 on the left, today on the right of a slanted white line
+    <div className="relative aspect-16/10 h-full w-full overflow-hidden">
       {thenAndNow.map(({ year, src }, i) => (
-        <div
-          key={year}
-          className={`absolute w-[74%] overflow-hidden rounded-lg shadow-2xl ring-1 ring-white/25 ${i === 0 ? 'left-0 top-0 -rotate-2' : 'bottom-0 right-0 rotate-1'}`}
-        >
-          <Image src={src} alt="" width={1440} height={900} sizes="(max-width: 768px) 75vw, 420px" className="h-auto w-full" priority />
-          <span className="absolute right-2 top-2 rounded-full bg-black/75 px-2.5 py-0.5 text-xs font-semibold">{year}</span>
+        <div key={year} className={`absolute inset-0 ${i === 1 ? '[clip-path:polygon(58%_0,100%_0,100%_100%,42%_100%)]' : ''}`}>
+          <Image src={src} alt="" fill sizes="(max-width: 768px) 100vw, 620px" className="object-cover object-top" priority />
+          <span className={`absolute bottom-3 rounded-full bg-black px-3 py-0.5 text-sm font-semibold ${i === 0 ? 'left-3' : 'right-3'}`}>{year}</span>
         </div>
       ))}
+      <div className="absolute inset-0 bg-white [clip-path:polygon(57.7%_0,58.3%_0,42.3%_100%,41.7%_100%)]" />
     </div>
   ),
   homelab: (
@@ -45,8 +44,7 @@ const pictures: Record<string, ReactNode> = {
 }
 
 const backdrops: Record<string, string> = {
-  'how-this-site-is-built': 'from-emerald-500/30 to-sky-600/25',
-  homelab: 'from-violet-500/30 to-amber-500/20',
+  homelab: 'bg-linear-to-br from-violet-500/30 to-amber-500/20 p-6',
 }
 
 export default function LabPage() {
@@ -64,7 +62,7 @@ export default function LabPage() {
                 href={`/lab/${slug}`}
                 className="group grid overflow-hidden rounded-xl bg-black/25 ring-1 ring-white/10 transition-shadow hover:ring-white/30 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white @2xl:grid-cols-[3fr_2fr]"
               >
-                <div className={`grid place-items-center bg-linear-to-br p-6 @2xl:min-h-72 ${backdrops[slug]}`} aria-hidden>
+                <div className={`grid place-items-center @2xl:min-h-72 ${backdrops[slug] ?? ''}`} aria-hidden>
                   {pictures[slug]}
                 </div>
                 <div className="grid content-center gap-3 p-6 @2xl:p-8">

@@ -2,7 +2,7 @@
 export const labPages = [
   {
     slug: 'how-this-site-is-built',
-    title: 'Same site, three years later',
+    title: 'Then and now',
     summary: 'My homepage from 2023 next to the one from today, and what happened in between.',
     socialImage: { url: '/images/lab/site-social.jpg', width: 1280, height: 640, alt: 'The homepage of kelvin.st in 2023 and in 2026' },
   },
@@ -17,7 +17,7 @@ export const labPages = [
 // The same homepage twice: commit 9f6d408 (August 2023) and today, both at 1440×900
 export const thenAndNow = [
   { year: '2023', src: '/images/lab/site-2023.jpg', alt: 'The homepage in August 2023: an older photo, and all skills in one long list' },
-  { year: '2026', src: '/images/lab/site-2026.jpg', alt: 'The homepage in December 2026: a dark theme, a page menu and the skills in a terminal' },
+  { year: '2026', src: '/images/lab/site-2026-light.jpg', alt: 'The homepage in December 2026: a new photo, a page menu and the skills in a terminal' },
 ]
 
 // The steps of .github/workflows/ci.yml, in the same order
@@ -30,12 +30,68 @@ export const ciSteps = [
   { name: 'audit', what: 'known security issues in packages' },
 ]
 
+// The apps in daily use, on top of the homelab page. The figures are one day, copied by hand: change the date with them.
+// Never publish meter readings or a usage graph: those are private, and show when nobody is home.
+export const figuresFrom = 'December 2026'
+export const dailyApps = [
+  {
+    name: 'Pi-hole + Unbound',
+    apps: ['Pi-hole', 'Unbound'],
+    color: '#fda4af',
+    text: 'Pi-hole blocks ads and trackers for every device at home. Unbound looks up the rest itself, so no DNS provider sees the full list of sites.',
+    figures: [
+      { figure: '85,449', text: 'lookups in a day' },
+      { figure: '12.2%', text: 'of them blocked' },
+      { figure: '731,359', text: 'domains on the lists' },
+    ],
+  },
+  {
+    name: 'P1 Monitor',
+    apps: ['P1 Monitor'],
+    color: '#fcd34d',
+    text: 'Reads the smart meter, so I can see what the house uses right now and what that costs.',
+    figures: [
+      { figure: '7.7 kWh', text: 'electricity in a day' },
+      { figure: '2.4 m³', text: 'gas in a day' },
+      { figure: '€4.06', text: 'for both' },
+    ],
+  },
+  {
+    name: 'Immich',
+    apps: ['Immich', 'Photo search in Immich'],
+    color: '#6ee7b7',
+    text: 'All my photos and videos, on my own server. Type "beach" and it finds them.',
+    figures: [],
+  },
+  {
+    name: 'Homebridge',
+    apps: ['Homebridge'],
+    color: '#fdba74',
+    text: 'Puts devices without Apple Home support in the Home app anyway.',
+    figures: [],
+  },
+  {
+    name: 'Syncthing',
+    apps: ['Syncthing'],
+    color: '#7dd3fc',
+    text: 'Keeps folders the same on all my devices, without a cloud in between.',
+    figures: [],
+  },
+  {
+    name: 'Zerobyte',
+    apps: ['Zerobyte'],
+    color: '#c4b5fd',
+    text: 'Makes my backups, on a schedule.',
+    figures: [],
+  },
+]
+
 // Mostly what is public in github.com/kelvinstuten/kubernetes-homelab-examples.
 // Apps tried out, not all of them still in use. Keep it general: no addresses, versions, ports or host names.
 export const homelabGroups = [
-  { name: 'The house', what: 'Lights, sensors and the energy meter', color: '#fcd34d', apps: ['Home Assistant', 'Homebridge', 'P1 Monitor'] },
-  { name: 'Daily life', what: 'Photos, notes, recipes and plans', color: '#6ee7b7', apps: ['Immich', 'Obsidian sync', 'Karakeep', 'Mealie', 'Planka', 'Wallos'] },
+  { name: 'The house', what: 'Smart home', color: '#fcd34d', apps: ['Home Assistant', 'Homebridge', 'P1 Monitor'] },
+  { name: 'Daily life', what: 'Notes, recipes and plans', color: '#6ee7b7', apps: ['Immich', 'Obsidian sync', 'Karakeep', 'Mealie', 'Planka', 'Wallos'] },
   { name: 'AI', what: 'Running models at home', color: '#c4b5fd', apps: ['Open WebUI', 'Ollama', 'Unsloth Studio', 'Photo search in Immich'] },
-  { name: 'Safekeeping', what: 'Files, mail and backups', color: '#7dd3fc', apps: ['Syncthing', 'Zerobyte', 'Mail Archiver', 'Open Archiver'] },
-  { name: 'Network', what: 'Ad blocking, DNS and VPN', color: '#fda4af', apps: ['Pi-hole', 'Unbound', 'Technitium', 'WireGuard', 'Cloudflare Tunnel'] },
+  { name: 'Safekeeping', what: 'Mail archives', color: '#7dd3fc', apps: ['Syncthing', 'Zerobyte', 'Mail Archiver', 'Open Archiver'] },
+  { name: 'Network', what: 'DNS and VPN', color: '#fda4af', apps: ['Pi-hole', 'Unbound', 'Technitium', 'WireGuard', 'Cloudflare Tunnel'] },
 ]

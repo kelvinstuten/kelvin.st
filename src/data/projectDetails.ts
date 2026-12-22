@@ -17,6 +17,8 @@ export type ProjectDetails = {
   /** Technical problems and how they were solved */
   challenges: { problem: string; solution: string }[]
   privacy: { label: string; text: string }[]
+  /** Latest versions, newest first. Only what a user notices; keep it to about three. */
+  updates: { version: string; date: string; text: string }[]
   /** Small print at the bottom */
   note?: string
 }
@@ -65,6 +67,11 @@ export const projectDetails: Record<string, ProjectDetails> = {
       { label: 'Synced', text: 'Only if you turn it on, and then through your own browser account.' },
       { label: 'Access', text: 'It asks for access to all websites, because you decide which shops it reads. It does not keep your browsing history.' },
     ],
+    updates: [
+      { version: '1.2', date: '2026-12-22', text: 'A related product, a price of 0 or another currency no longer counts as a price drop. Pick price on a product corrects a wrong one.' },
+      { version: '1.1.2', date: '2026-12-09', text: 'No tabs or tab groups are left behind after a check.' },
+      { version: '1.1', date: '2026-12-03', text: 'Most prices are now checked without opening a tab.' },
+    ],
   },
   autotabgroups: {
     accent: '#ff8a4c',
@@ -101,6 +108,11 @@ export const projectDetails: Record<string, ProjectDetails> = {
       { label: 'Synced', text: 'Through your own browser account, if browser sync is on, so your groups follow you to your other computers.' },
       { label: 'Access', text: 'It compares the address of a tab with your list. It never reads what is on the page.' },
     ],
+    updates: [
+      { version: '1.2.3', date: '2026-12-22', text: 'Tabs and groups that you or another tool arranged are left alone, and all network requests are blocked.' },
+      { version: '1.1.7', date: '2026-12-14', text: 'You get a warning when a website is already caught by another group.' },
+      { version: '1.1.6', date: '2026-12-10', text: 'Pick another colour in the tab bar and the settings remember it.' },
+    ],
   },
   quickwatchpip: {
     accent: '#b79bff',
@@ -115,7 +127,7 @@ export const projectDetails: Record<string, ProjectDetails> = {
       },
       {
         title: 'Know who is live',
-        text: 'Streams that are live get a red badge. When one of your streamers starts, a number on the icon tells you, so no tab has to stay open to check.',
+        text: 'Add Twitch and YouTube channels, and the ones that are live get a red badge. When a stream starts, a number on the icon tells you, so no tab has to stay open to check.',
         image: shot('quickwatchpip-favourites', 715, 536, 'The popup with favourites as cards; three of them have a red Live badge'),
       },
       {
@@ -142,6 +154,11 @@ export const projectDetails: Record<string, ProjectDetails> = {
       { label: 'Stored', text: 'Your favourites, in your own browser. Removing the extension deletes them.' },
       { label: 'Synced', text: 'Through your own browser account, if browser sync is on.' },
       { label: 'Access', text: 'Only YouTube, Twitch and Spotify. Your browser asks them who is live, just like when you visit them yourself.' },
+    ],
+    updates: [
+      { version: '0.7', date: '2026-12-22', text: 'Add YouTube channels as favourites and see when they go live.' },
+      { version: '0.6', date: '2026-12-18', text: 'Your favourites sync between your computers, and you can copy all links at once.' },
+      { version: '0.5', date: '2026-12-14', text: 'The icon shows how many of your favourites went live.' },
     ],
     note: 'QuickWatchPiP is not affiliated with or endorsed by YouTube, Google, Twitch or Spotify.',
   },
