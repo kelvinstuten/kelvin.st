@@ -40,7 +40,7 @@ npm run dev
 
 Then open http://localhost:3000.
 
-Install with `--ignore-scripts` so package install scripts never run on your machine. When adding or updating packages, only use releases that are at least 3 days old.
+`.npmrc` makes npm skip package install scripts and only pick releases that are at least 3 days old (needs npm 11.10 or newer, which comes with Node 26).
 
 | Command | What it does |
 |---|---|
@@ -100,6 +100,7 @@ src/
     globals.css       colours, the terminal's typing animation and scrollbar
 public/               photo, project images, link-preview image, Android icons, robots.txt, .well-known/security.txt
 next.config.js        security headers and image settings
+.npmrc                no install scripts, only releases at least 3 days old
 .github/
   workflows/ci.yml    lint, typecheck, tests, build and npm audit on every pull request
   dependabot.yml      weekly updates with a 3-day cooldown
