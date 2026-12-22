@@ -3,7 +3,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faArrowRight } from '@fortawesome/free-solid-svg-icons'
-import { homelabGroups, thenAndNow, labPages } from '@/data/lab'
+import { ciSteps, homelabGroups, labPages, thenAndNow } from '@/data/lab'
 import { pageMetadata } from '@/data/pageMetadata'
 import { labJsonLd } from '@/data/structuredData'
 import PageTransition from '@/components/PageTransition'
@@ -12,7 +12,7 @@ import { AppChip, PageHeader } from '@/components/ui'
 export const metadata = pageMetadata({
   path: '/lab',
   title: 'Kelvin Stuten | Lab',
-  description: 'Kelvin Stuten on how things work behind the scenes: how this site is built, and a homelab on Kubernetes for trying out apps.',
+  description: 'Kelvin Stuten on how things work behind the scenes: how this site is built, the DevOps behind it, and a homelab on Kubernetes.',
   image: labPages[0].socialImage,
 })
 
@@ -30,6 +30,23 @@ const pictures: Record<string, ReactNode> = {
       <div className="absolute inset-0 bg-white [clip-path:polygon(57.7%_0,58.3%_0,42.3%_100%,41.7%_100%)]" />
     </div>
   ),
+  devops: (
+    <div className="grid h-full w-full grid-cols-1 content-center gap-4 p-6 font-mono text-sm @2xl:px-8">
+      <p>
+        <span className="text-emerald-400">kelvin@st</span>:<span className="text-sky-400">~</span>$ git push
+      </p>
+      <ul className="grid grid-cols-1 gap-1.5">
+        {ciSteps.map(({ name, what }) => (
+          <li key={name} className="flex gap-3">
+            <span className="text-emerald-400">✓</span>
+            <span className="w-20 shrink-0 font-semibold">{name}</span>
+            <span className="hidden truncate text-white/55 @md:block">{what}</span>
+          </li>
+        ))}
+      </ul>
+      <p className="text-amber-300">→ kelvin.st is live</p>
+    </div>
+  ),
   homelab: (
     <ul className="flex flex-wrap justify-center gap-2">
       {homelabGroups.flatMap(({ color, apps }) =>
@@ -44,6 +61,7 @@ const pictures: Record<string, ReactNode> = {
 }
 
 const backdrops: Record<string, string> = {
+  devops: 'bg-black/50',
   homelab: 'bg-linear-to-br from-violet-500/30 to-amber-500/20 p-6',
 }
 
@@ -53,16 +71,16 @@ export default function LabPage() {
       <div className="@container grid w-full max-w-5xl gap-8">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(labJsonLd()) }} />
         <PageHeader title="Lab">
-          <p>How I built this site, and what I try out at home.</p>
+          <p>How I build and run this site, and what I try out at home.</p>
         </PageHeader>
-        <ul className="grid gap-6">
+        <ul className="grid grid-cols-1 gap-6">
           {labPages.map(({ slug, title, summary }) => (
             <li key={slug}>
               <Link
                 href={`/lab/${slug}`}
-                className="group grid overflow-hidden rounded-xl bg-black/25 ring-1 ring-white/10 transition-shadow hover:ring-white/30 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white @2xl:grid-cols-[3fr_2fr]"
+                className="group grid grid-cols-1 overflow-hidden rounded-xl bg-black/25 ring-1 ring-white/10 transition-shadow hover:ring-white/30 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white @2xl:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]"
               >
-                <div className={`grid place-items-center @2xl:min-h-72 ${backdrops[slug] ?? ''}`} aria-hidden>
+                <div className={`grid grid-cols-1 place-items-center @2xl:min-h-72 ${backdrops[slug] ?? ''}`} aria-hidden>
                   {pictures[slug]}
                 </div>
                 <div className="grid content-center gap-3 p-6 @2xl:p-8">

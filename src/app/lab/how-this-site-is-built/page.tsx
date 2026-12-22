@@ -1,5 +1,8 @@
+import Link from 'next/link'
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
+import { faArrowRight } from '@fortawesome/free-solid-svg-icons'
 import { faGithub } from '@fortawesome/free-brands-svg-icons'
-import { ciSteps, thenAndNow, labPages } from '@/data/lab'
+import { thenAndNow, labPages } from '@/data/lab'
 import { pageMetadata } from '@/data/pageMetadata'
 import { labJsonLd } from '@/data/structuredData'
 import CompareSlider from '@/components/CompareSlider'
@@ -9,7 +12,7 @@ import { BackLink, Block, ButtonLink, PageHeader, PageNav, Rows } from '@/compon
 export const metadata = pageMetadata({
   path: '/lab/how-this-site-is-built',
   title: 'Kelvin Stuten | Then and now',
-  description: 'How Kelvin Stuten built kelvin.st: by hand since 2023, later with AI. About speed, SEO, structured data and the checks before every release.',
+  description: 'How Kelvin Stuten built kelvin.st: by hand since 2023, later with AI. About speed, SEO, structured data and accessibility.',
   image: labPages.find(({ slug }) => slug === 'how-this-site-is-built')!.socialImage,
 })
 
@@ -73,23 +76,13 @@ const seo = [
     title: 'AI search',
     text: 'More and more people ask ChatGPT or Claude instead of Google. For them there is an llms.txt, a plain summary of the whole site.',
   },
-]
-
-const choices = [
-  {
-    title: 'Security',
-    text: 'There is no login, database or form, so there is not much to attack. Security headers limit what the browser is allowed to load.',
-  },
-  {
-    title: 'Few packages',
-    text: 'The terminal and the page transitions are built with what React and the browser already have. New versions of packages have to be at least three days old before I install them.',
-  },
   {
     title: 'Accessibility',
     text: 'You can use everything with just a keyboard. If you turned off animations on your device, they are off here too.',
   },
 ]
 
+const devops = labPages.find(({ slug }) => slug === 'devops')!
 const next = labPages.find(({ slug }) => slug === 'homelab')!
 
 export default function ThisSitePage() {
@@ -151,34 +144,19 @@ export default function ThisSitePage() {
           </p>
         </Block>
 
-        <Block title="SEO and speed" intro="Being easy to find is why I started this site.">
+        <Block title="SEO, speed and accessibility" intro="Being easy to find is why I started this site.">
           <Rows items={seo} />
         </Block>
 
-        <Block title="From push to live" intro="These six checks run on every push.">
-          <div className="overflow-hidden rounded-xl bg-black/40 font-mono text-sm ring-1 ring-white/10">
-            <p className="border-b border-white/10 px-4 py-3 text-white/70">
-              <span className="text-emerald-400">kelvin@st</span>:<span className="text-sky-400">~</span>$ git push origin main
-            </p>
-            <ol className="grid gap-3 p-4 sm:gap-2">
-              {ciSteps.map(({ name, what }) => (
-                <li key={name} className="grid grid-cols-[1.5rem_1fr] sm:grid-cols-[1.5rem_7rem_1fr]">
-                  <span className="text-emerald-400" aria-hidden>
-                    ✓
-                  </span>
-                  <span className="font-semibold">{name}</span>
-                  <span className="col-start-2 text-white/65 sm:col-start-3">{what}</span>
-                </li>
-              ))}
-            </ol>
-          </div>
-          <p className="max-w-2xl text-pretty text-white/75">
-            Vercel builds the site at the same time and puts it live, behind Cloudflare. If the build fails, the old version stays online.
-          </p>
-        </Block>
-
-        <Block title="Other choices">
-          <Rows items={choices} />
+        <Block title="From push to live">
+          <p className="max-w-2xl text-pretty text-white/75">Every push goes through six checks, and Vercel and Cloudflare do the rest.</p>
+          <Link
+            href={`/lab/${devops.slug}`}
+            className="group inline-flex items-center gap-2 justify-self-start rounded font-semibold focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+          >
+            <span className="underline decoration-white/30 underline-offset-4 transition-colors group-hover:decoration-white">{devops.title}</span>
+            <FontAwesomeIcon icon={faArrowRight} className="text-xs transition-transform group-hover:translate-x-1 motion-reduce:transition-none" aria-hidden />
+          </Link>
         </Block>
 
         <PageNav back={{ href: '/lab', name: 'Lab' }} next={{ href: `/lab/${next.slug}`, name: next.title }} />

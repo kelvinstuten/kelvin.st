@@ -21,7 +21,7 @@ export function llmsTxt(): string {
     '',
     `- [Home](${SITE_URL}/): intro and an interactive terminal with skills, hobbies and favourites`,
     `- [Projects](${SITE_URL}/projects): ${PROJECTS_TAGLINE} Browser extensions, with links to the Chrome Web Store and GitHub.`,
-    `- [Lab](${SITE_URL}/lab): how this site is built, and the homelab`,
+    `- [Lab](${SITE_URL}/lab): how this site is built, the DevOps behind it, and the homelab`,
     '',
     '## Projects',
     '',

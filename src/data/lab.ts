@@ -7,6 +7,12 @@ export const labPages = [
     socialImage: { url: '/images/lab/site-social.jpg', width: 1280, height: 640, alt: 'The homepage of kelvin.st in 2023 and in 2026' },
   },
   {
+    slug: 'devops',
+    title: 'The DevOps behind this site',
+    summary: 'What happens between a git push and the live site, with GitHub, Vercel and Cloudflare.',
+    socialImage: { url: '/images/lab/devops-social.jpg', width: 1280, height: 640, alt: 'A terminal where git push starts six checks, and kelvin.st goes live' },
+  },
+  {
     slug: 'homelab',
     title: 'My homelab',
     summary: 'Kubernetes at home, where I try out apps like Home Assistant, Immich and local AI.',
@@ -20,12 +26,22 @@ export const thenAndNow = [
   { year: '2026', src: '/images/lab/site-2026-light.jpg', alt: 'The homepage in December 2026: a new photo, a page menu and the skills in a terminal' },
 ]
 
+// The way from a push to the live site; steps in the same group run at the same time
+export const route = [
+  [{ name: 'git push', what: 'I push to main', color: '#fcd34d' }],
+  [
+    { name: 'GitHub Actions', what: 'Runs six checks on the code', color: '#c4b5fd' },
+    { name: 'Vercel', what: 'Builds the pages as static files and puts them live', color: '#6ee7b7' },
+  ],
+  [{ name: 'Cloudflare', what: 'Sits in front: DNS, HTTPS and protection against attacks', color: '#fdba74' }],
+]
+
 // The steps of .github/workflows/ci.yml, in the same order
 export const ciSteps = [
   { name: 'install', what: 'locked versions, install scripts blocked' },
   { name: 'lint', what: 'code style and accessibility' },
   { name: 'typecheck', what: 'TypeScript has to agree' },
-  { name: 'test', what: 'terminal commands, links and structured data' },
+  { name: 'test', what: 'commands, links and structured data' },
   { name: 'build', what: 'all pages, as static files' },
   { name: 'audit', what: 'known security issues in packages' },
 ]
