@@ -1,5 +1,6 @@
 import Image from 'next/image'
 import SidebarNav from './SidebarNav'
+import { sidebarItem, sidebarLabel } from './sidebarItem'
 
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faEnvelope, faHeart } from '@fortawesome/free-solid-svg-icons'
@@ -7,9 +8,9 @@ import { faGithub, faInstagram, faLinkedin } from '@fortawesome/free-brands-svg-
 
 export default function Sidebar() {
     return (
-        <div className="custom-sidebar grid">
-            <div className="mb-12">
-                <div className="relative m-auto mb-5 w-[80%] pb-[80%] sm:w-[50%] sm:pb-[50%] md:w-[90%] md:pb-[90%] lg:w-[70%] lg:pb-[70%]">
+        <div className="custom-sidebar grid mini:grid-rows-[auto_auto_auto_1fr] mini:justify-items-center">
+            <div className="mb-12 mini:mb-4">
+                <div className="relative m-auto mb-5 w-[80%] pb-[80%] sm:w-[50%] sm:pb-[50%] md:w-[90%] md:pb-[90%] lg:w-[70%] lg:pb-[70%] mini:mb-0 mini:w-12 mini:pb-12">
                     <Image 
                         className="w-full h-full rounded-[50%] overflow-hidden object-cover"
                         src="/images/kelvin-stuten-2026.jpg"
@@ -24,27 +25,27 @@ export default function Sidebar() {
                     />
                 </div>
                 <div className="text-center">
-                    <h1 className="text-3xl sm:text-3xl md:text-2xl lg:text-3xl font-bold">Kelvin Stuten</h1>
-                    <h2 className="text-2xl sm:text-2xl md:text-xl lg:text-2xl">DevOps Tech Lead</h2>
+                    <h1 className="text-3xl sm:text-3xl md:text-2xl lg:text-3xl font-bold mini:sr-only">Kelvin Stuten</h1>
+                    <h2 className="text-2xl sm:text-2xl md:text-xl lg:text-2xl mini:sr-only">DevOps Tech Lead</h2>
                     <SidebarNav />
                 </div>
             </div>
-            <div className="place-content-center self-center mb-12">
-                <h3 className="text-center text-xl uppercase mb-2">Follow me on</h3>
+            <div className="place-content-center self-center mb-12 mini:mb-4 mini:border-t mini:border-current/15 mini:pt-4">
+                <h3 className="text-center text-xl uppercase mb-2 mini:sr-only">Follow me on</h3>
                 <ul className="grid place-content-center gap-1.5">
-                    <li className="font-bold"><a className="-mx-3 flex items-center gap-2 rounded-lg px-3 py-1.5 transition-colors hover:bg-black/[0.06] dark:hover:bg-white/10" href="https://www.linkedin.com/in/kelvinstuten" target="_blank" rel="noopener noreferrer"><FontAwesomeIcon className="text-3xl" icon={faLinkedin} />LinkedIn</a></li>
-                    <li className="font-bold"><a className="-mx-3 flex items-center gap-2 rounded-lg px-3 py-1.5 transition-colors hover:bg-black/[0.06] dark:hover:bg-white/10" href="https://github.com/kelvinstuten" target="_blank" rel="noopener noreferrer"><FontAwesomeIcon className="text-3xl" icon={faGithub} />GitHub</a></li>
-                    <li className="font-bold"><a className="-mx-3 flex items-center gap-2 rounded-lg px-3 py-1.5 transition-colors hover:bg-black/[0.06] dark:hover:bg-white/10" href="https://www.instagram.com/kelvinstuten" target="_blank" rel="noopener noreferrer"><FontAwesomeIcon className="text-3xl" icon={faInstagram} />Instagram</a></li>
+                    <li className="font-bold"><a className={sidebarItem} href="https://www.linkedin.com/in/kelvinstuten" target="_blank" rel="noopener noreferrer"><FontAwesomeIcon className="text-3xl" icon={faLinkedin} /><span className={sidebarLabel}>LinkedIn</span></a></li>
+                    <li className="font-bold"><a className={sidebarItem} href="https://github.com/kelvinstuten" target="_blank" rel="noopener noreferrer"><FontAwesomeIcon className="text-3xl" icon={faGithub} /><span className={sidebarLabel}>GitHub</span></a></li>
+                    <li className="font-bold"><a className={sidebarItem} href="https://www.instagram.com/kelvinstuten" target="_blank" rel="noopener noreferrer"><FontAwesomeIcon className="text-3xl" icon={faInstagram} /><span className={sidebarLabel}>Instagram</span></a></li>
                 </ul>
             </div>
-            <div className="place-content-center self-center mb-12">
-                <h3 className="text-center uppercase mb-2">or say hello!</h3>
+            <div className="place-content-center self-center mb-12 mini:mb-4 mini:border-t mini:border-current/15 mini:pt-4">
+                <h3 className="text-center uppercase mb-2 mini:sr-only">or say hello!</h3>
                 <ul className="grid place-content-center gap-1.5">
-                    <li className="font-bold"><a className="-mx-3 flex items-center gap-2 rounded-lg px-3 py-1.5 transition-colors hover:bg-black/[0.06] dark:hover:bg-white/10" href="mailto:hello@kelvin.st"><FontAwesomeIcon className="text-3xl" icon={faEnvelope} />E-mail</a></li>
+                    <li className="font-bold"><a className={sidebarItem} href="mailto:hello@kelvin.st"><FontAwesomeIcon className="text-3xl" icon={faEnvelope} /><span className={sidebarLabel}>E-mail</span></a></li>
                 </ul>
             </div>
-            <div className="self-center xl:self-end">
-                <p className="text-center">Made with <FontAwesomeIcon className="animate-pulse" icon={faHeart} /></p>
+            <div className="self-center xl:self-end mini:self-end">
+                <p className="text-center"><span className="mini:sr-only">Made with </span><FontAwesomeIcon className="animate-pulse" icon={faHeart} /></p>
             </div>
         </div>
     );

@@ -10,6 +10,8 @@ import '@fortawesome/fontawesome-svg-core/styles.css'
 config.autoAddCss = false
 
 import Sidebar from '../components/sidebar';
+import SidebarToggle from '@/components/SidebarToggle'
+import { sidebarScript } from '@/components/sidebarScript'
 import { skills } from '@/data/skills';
 import { SITE_URL, PERSON_ID, WEBSITE_ID, SITE_DESCRIPTION, OG_IMAGE } from '@/data/site';
 import ThemeProvider from '../components/ThemeProvider';
@@ -86,6 +88,7 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body className={inter.className}>
+        <script dangerouslySetInnerHTML={{ __html: sidebarScript }} />
         <ThemeProvider>
           <script
             type="application/ld+json"
@@ -95,7 +98,8 @@ export default function RootLayout({
           <StickyMobileNav />
           <div className="font-sans flex min-h-dvh flex-col md:flex-row">
             {/* Width in vw, not %, so the sidebar stays put when only one of the pages has a scrollbar */}
-            <div className="site-sidebar grid p-10 top-0 relative md:sticky md:self-start md:min-h-dvh md:p-10 xl:p-12 md:shrink-0 md:basis-[calc(100vw/3)] 2xl:basis-[25vw]">
+            <div className="site-sidebar z-10 grid p-10 top-0 relative md:sticky md:self-start md:min-h-dvh md:p-10 xl:p-12 md:shrink-0 md:basis-[calc(100vw/3)] 2xl:basis-[25vw] md:min-w-0 mini:basis-20 mini:px-4 mini:py-6 transition-[flex-basis,padding] duration-200 ease-out motion-reduce:transition-none">
+              <SidebarToggle />
               <Sidebar/>
             </div>
             <main className="custom-main grid grid-cols-[minmax(0,64rem)] flex-1 p-10 md:p-10 xl:p-12 place-content-center md:basis-8/12 2xl:basis-9/12">

@@ -2,6 +2,15 @@
 
 @variant dark (&:where(.dark, .dark *));
 
+/* Sidebar collapsed to icons by SidebarToggle.tsx; phones always show the full one */
+@custom-variant mini {
+  @media (width >= 48rem) {
+    html[data-sidebar='mini'] & {
+      @slot;
+    }
+  }
+}
+
 /* Body background matches sidebar so no gaps show */
 html {
   background-color: #ffffff;

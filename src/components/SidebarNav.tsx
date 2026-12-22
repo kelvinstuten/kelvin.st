@@ -5,6 +5,7 @@ import { usePathname } from 'next/navigation'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faTerminal, faLayerGroup, faFlask } from '@fortawesome/free-solid-svg-icons'
 import { currentPage, pages } from '@/data/navigation'
+import { sidebarItem, sidebarLabel } from './sidebarItem'
 
 const icons = { '/': faTerminal, '/projects': faLayerGroup, '/lab': faFlask } as const
 
@@ -13,7 +14,7 @@ const icons = { '/': faTerminal, '/projects': faLayerGroup, '/lab': faFlask } as
 export default function SidebarNav() {
   const pathname = usePathname()
   return (
-    <nav id="sidebar-nav" aria-label="Pages" className="mt-10">
+    <nav id="sidebar-nav" aria-label="Pages" className="mt-10 mini:mt-6">
       <ul className="grid place-content-center gap-1.5">
         {pages.map(({ href, label }) => {
           const active = currentPage(href, pathname)
@@ -22,10 +23,10 @@ export default function SidebarNav() {
               <Link
                 href={href}
                 aria-current={active}
-                className={`-mx-3 flex items-center gap-2 rounded-lg px-3 py-1.5 text-left transition-colors hover:bg-black/[0.06] dark:hover:bg-white/10 ${active ? 'bg-black/[0.06] dark:bg-white/10' : ''}`}
+                className={`${sidebarItem} text-left ${active ? 'bg-black/[0.06] dark:bg-white/10' : ''}`}
               >
                 <FontAwesomeIcon className="text-[1.65rem]" fixedWidth icon={icons[href as keyof typeof icons]} />
-                {label}
+                <span className={sidebarLabel}>{label}</span>
               </Link>
             </li>
           )
