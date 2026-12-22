@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 export default function NotFound() {
   return (
-    <div className="grid max-w-2xl gap-6">
+    <div className="mx-auto grid max-w-2xl gap-6">
       <div className="grid gap-2">
         <p className="text-sm font-semibold uppercase tracking-widest text-white/60">Error 404</p>
         <h2 className="text-3xl md:text-4xl 2xl:text-5xl">This page got lost in the pipeline</h2>

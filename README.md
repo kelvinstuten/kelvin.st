@@ -20,7 +20,7 @@ The personal website of Kelvin Stuten, DevOps Tech Lead, live at **[kelvin.st](h
 <p>
   <img src=".github/readme/screenshot-1-dark.png" width="100%" alt="The homepage in dark mode, with the terminal listing the skill groups">
   <img src=".github/readme/screenshot-2-light.png" width="49%" alt="The homepage in light mode">
-  <img src=".github/readme/screenshot-3-terminal.png" width="49%" alt="The terminal after typing help and projects">
+  <img src=".github/readme/screenshot-3-terminal.png" width="49%" alt="The terminal after running help and whoami, with the command buttons below it">
   <img src=".github/readme/screenshot-5-projects.png" width="100%" alt="The projects page with PriceWatchy featured">
 </p>
 <p align="center">

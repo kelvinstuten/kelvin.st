@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 
 export default function Home() {
   return (
-      <div className='grid'>
+      <div className='mx-auto grid w-full max-w-4xl'>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(profilePageJsonLd()) }} />
         <section className='grid gap-2 mb-5 md:mb-10' aria-labelledby="intro-heading">
             <h2 id="intro-heading" className="text-3xl md:text-4xl 2xl:text-5xl">Hi, I&apos;m Kelvin!</h2>
