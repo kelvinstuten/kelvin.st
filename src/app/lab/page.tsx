@@ -13,6 +13,7 @@ export const metadata = pageMetadata({
   path: '/lab',
   title: 'Kelvin Stuten | Lab',
   description: 'Kelvin Stuten on how things work behind the scenes: how this site is built, and a homelab on Kubernetes for trying out apps.',
+  image: labPages[0].socialImage,
 })
 
 // Decorative picture per page, made from the same data as the page itself

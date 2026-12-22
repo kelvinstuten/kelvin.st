@@ -10,6 +10,7 @@ export const metadata = pageMetadata({
   path: '/lab/how-this-site-is-built',
   title: 'Kelvin Stuten | Same site, three years later',
   description: 'How Kelvin Stuten built kelvin.st: by hand since 2023, later with AI. About speed, SEO, structured data and the checks before every release.',
+  image: labPages.find(({ slug }) => slug === 'how-this-site-is-built')!.socialImage,
 })
 
 // Everything below comes from the git history of this site

@@ -50,10 +50,23 @@ describe('project pages', () => {
   })
 })
 
+describe('search descriptions', () => {
+  it('are short enough for search results', () => {
+    for (const { slug, description } of projects) {
+      const text = projectDetails[slug].metaDescription ?? description
+      assert.ok(text.length <= 160, `${slug}: ${text.length} characters`)
+    }
+  })
+})
+
 describe('lab', () => {
   it('lists every page under /lab, and nothing else', () => {
     const folders = readdirSync('src/app/lab', { withFileTypes: true }).filter((entry) => entry.isDirectory())
     assert.deepEqual(folders.map((entry) => entry.name).sort(), labPages.map(({ slug }) => slug).sort())
+  })
+
+  it('has a link preview image for every page', () => {
+    for (const { slug, socialImage } of labPages) assert.ok(existsSync(`public${socialImage.url}`), `missing link preview for ${slug}`)
   })
 })
 

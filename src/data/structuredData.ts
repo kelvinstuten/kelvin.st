@@ -85,7 +85,7 @@ export function labJsonLd(slug?: string) {
     '@graph': page
       ? [
           { '@type': 'WebPage', '@id': `${url}#page`, name: page.title, mainEntity: { '@id': `${url}#article` }, ...shared },
-          { '@type': 'Article', '@id': `${url}#article`, headline: page.title, description: page.summary, author: { '@id': PERSON_ID }, mainEntityOfPage: { '@id': `${url}#page` } },
+          { '@type': 'Article', '@id': `${url}#article`, headline: page.title, description: page.summary, image: `${SITE_URL}${page.socialImage.url}`, author: { '@id': PERSON_ID }, mainEntityOfPage: { '@id': `${url}#page` } },
           breadcrumb(url, ['Lab', LAB_URL], [page.title, url]),
         ]
       : [

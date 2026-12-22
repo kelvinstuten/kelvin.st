@@ -9,6 +9,8 @@ export type ProjectDetails = {
   accent: string
   /** Link preview, 1280x640 */
   socialImage: string
+  /** For search results and link previews, when the text on the page is too long (over 160 characters) */
+  metaDescription?: string
   /** One line under the buttons */
   availability: string
   features: { title: string; text: string; image: Shot }[]
@@ -25,6 +27,7 @@ export const projectDetails: Record<string, ProjectDetails> = {
   pricewatchy: {
     accent: '#ff7a5c',
     socialImage: '/images/projects/pricewatchy-social.jpg',
+    metaDescription: 'Browser extension that watches the price in any online store and shows you when it drops. Your own browser does the checking.',
     availability: 'Works in Chrome, Edge and Brave.',
     features: [
       {
@@ -102,6 +105,7 @@ export const projectDetails: Record<string, ProjectDetails> = {
   quickwatchpip: {
     accent: '#b79bff',
     socialImage: '/images/projects/quickwatchpip-social.jpg',
+    metaDescription: 'Browser extension that keeps Twitch, YouTube and Spotify floating on top while you work, and shows when a streamer goes live.',
     availability: 'Works in Chrome, Edge and Brave. Not in the Chrome Web Store yet; the steps to install it are on GitHub.',
     features: [
       {

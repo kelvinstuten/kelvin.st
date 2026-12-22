@@ -9,6 +9,7 @@ export const metadata = pageMetadata({
   path: '/lab/homelab',
   title: 'Kelvin Stuten | Homelab',
   description: 'The homelab of Kelvin Stuten: Kubernetes at home, and the apps tried out on it, from smart home and photos to local AI.',
+  image: labPages.find(({ slug }) => slug === 'homelab')!.socialImage,
 })
 
 const next = labPages.find(({ slug }) => slug === 'how-this-site-is-built')!

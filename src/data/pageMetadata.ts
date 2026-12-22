@@ -3,7 +3,8 @@
 import type { Metadata } from 'next'
 import { LLMS_TXT_ALTERNATE, OG_IMAGE } from './site.ts'
 
-type Page = { path: string; title: string; description: string; image?: typeof OG_IMAGE }
+type SocialImage = { url: string; width: number; height: number; alt: string }
+type Page = { path: string; title: string; description: string; image?: SocialImage }
 
 export function pageMetadata({ path, title, description, image = OG_IMAGE }: Page): Metadata {
   return {

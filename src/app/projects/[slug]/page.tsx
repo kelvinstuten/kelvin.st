@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return pageMetadata({
     path: `/projects/${slug}`,
     title: `Kelvin Stuten | ${project.name}`,
-    description: project.description,
+    description: projectDetails[slug].metaDescription ?? project.description,
     image: { url: projectDetails[slug].socialImage, width: 1280, height: 640, alt: project.name },
   })
 }

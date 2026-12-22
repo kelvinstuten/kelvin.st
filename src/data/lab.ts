@@ -4,11 +4,13 @@ export const labPages = [
     slug: 'how-this-site-is-built',
     title: 'Same site, three years later',
     summary: 'My homepage from 2023 next to the one from today, and what happened in between.',
+    socialImage: { url: '/images/lab/site-social.jpg', width: 1280, height: 640, alt: 'The homepage of kelvin.st in 2023 and in 2026' },
   },
   {
     slug: 'homelab',
     title: 'My homelab',
     summary: 'Kubernetes at home, where I try out apps like Home Assistant, Immich and local AI.',
+    socialImage: { url: '/images/lab/homelab-social.jpg', width: 1280, height: 640, alt: 'The apps Kelvin Stuten tried out in a homelab' },
   },
 ]
 
