@@ -12,7 +12,7 @@ The personal website of Kelvin Stuten, DevOps Tech Lead, live at **[kelvin.st](h
 - **Projects**: my browser extensions at [/projects](https://kelvin.st/projects), each with its own page: screenshots, what was tricky to build and what happens with your data.
 - **Lab**: how this site grew since 2023, the DevOps behind it and the apps I try out in my homelab, at [/lab](https://kelvin.st/lab).
 - **Menu in reach**: Home, Projects and Lab sit in the sidebar under my name; on phones a small menu bar slides in once you scroll past it.
-- **Collapsible sidebar**: the arrow on its edge folds the sidebar to icons on tablet and desktop, and the site remembers your choice.
+- **Collapsible sidebar**: the arrow on its edge folds the sidebar to icons on tablet and desktop, and the site remembers your choice. Open, it adapts to the height of the window.
 - **Light or dark**: follows your system setting. The button on my photo overrides it; switching back to your system's choice follows the system again.
 - **Fast and private**: statically rendered, images are served as AVIF/WebP, no cookies, and security headers.
 - **Works everywhere**: desktop, tablet and phone, with no sideways scrolling; respects reduced motion.
@@ -91,6 +91,7 @@ src/
     SidebarNav.tsx    the Home / Projects menu in the sidebar
     SidebarToggle.tsx    the arrow that folds the sidebar to icons (sidebarScript.ts restores the choice before the first paint)
     sidebarItem.ts       the shared look of the sidebar links, open and folded
+    menuScroll.ts        phones: a tap in the menu always ends at the title of the page
     StickyMobileNav.tsx  phones: a small menu bar that slides in once the sidebar menu scrolls away
     CompareSlider.tsx    the 2023 and 2026 slider on the Lab page
     Icon.tsx             draws a Font Awesome icon as plain SVG, without its React package

@@ -85,7 +85,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <StickyMobileNav />
           <div className="flex min-h-dvh flex-col md:flex-row">
             {/* Width in vw, not %, so the sidebar stays put when only one of the pages has a scrollbar */}
-            <header className="site-sidebar relative top-0 z-10 grid p-10 transition-[flex-basis,padding] duration-200 ease-out motion-reduce:transition-none md:sticky md:min-h-dvh md:min-w-0 md:shrink-0 md:basis-[calc(100vw/3)] md:self-start xl:p-12 2xl:basis-[25vw] short:py-6 mini:basis-20 mini:px-4 mini:py-6">
+            <header className="site-sidebar relative top-0 z-10 grid p-10 transition-[flex-basis,padding] duration-200 ease-out motion-reduce:transition-none md:sticky md:min-h-dvh md:min-w-0 md:shrink-0 md:basis-[calc(100vw/3)] md:self-start xl:p-12 2xl:basis-[25vw] mini:basis-20 mini:px-4 mini:py-6">
               <SidebarToggle />
               <Sidebar />
             </header>

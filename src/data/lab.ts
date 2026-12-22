@@ -23,7 +23,7 @@ export const labPages = [
 // The same homepage twice: commit 9f6d408 (August 2023) and today, both at 1440×900
 export const thenAndNow = [
   { year: '2023', src: '/images/lab/site-2023.jpg', alt: 'The homepage in August 2023: an older photo, and all skills in one long list' },
-  { year: '2026', src: '/images/lab/site-2026-12.jpg', alt: 'The homepage in December 2026: a new photo, a page menu and the skills in a terminal' },
+  { year: '2026', src: '/images/lab/site-2026.jpg', alt: 'The homepage in December 2026: a new photo, a page menu and the skills in a terminal' },
 ]
 
 // The way from a push to the live site; steps in the same group run at the same time

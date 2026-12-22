@@ -5,6 +5,7 @@ import { usePathname } from 'next/navigation'
 import Icon from './Icon'
 import { faTerminal, faLayerGroup, faFlask } from '@fortawesome/free-solid-svg-icons'
 import { currentPage, pages } from '@/data/navigation'
+import { onMenuClick } from './menuScroll'
 import { sidebarItem, sidebarLabel } from './sidebarItem'
 
 /** Also used by the menu bar on phones */
@@ -23,6 +24,7 @@ export default function SidebarNav() {
             <li key={href} className="font-bold">
               <Link
                 href={href}
+                onClick={(event) => onMenuClick(event, href, pathname)}
                 aria-current={active}
                 className={`${sidebarItem} text-left ${active ? 'bg-black/[0.06] dark:bg-white/10' : ''}`}
               >

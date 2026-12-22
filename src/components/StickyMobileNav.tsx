@@ -3,9 +3,10 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { useEffect, useState, type MouseEvent } from 'react'
+import { useEffect, useLayoutEffect, useState, type MouseEvent } from 'react'
 import Icon from './Icon'
 import { currentPage, pages } from '@/data/navigation'
+import { onMenuClick, onPageShown, opensNewTab, scrollBehavior } from './menuScroll'
 import { pageIcons } from './SidebarNav'
 
 // Phones only: once the sidebar menu has scrolled out of view, a small menu bar slides in at the top.
@@ -15,6 +16,8 @@ export default function StickyMobileNav() {
   const [scrolledPast, setScrolledPast] = useState(false)
   const subpage = !pages.some(({ href }) => href === pathname)
   const visible = subpage || scrolledPast
+
+  useLayoutEffect(() => onPageShown(pathname), [pathname])
 
   useEffect(() => {
     const target = document.getElementById('sidebar-nav')
@@ -30,11 +33,10 @@ export default function StickyMobileNav() {
 
   // The photo leads to the profile: at the top of this page, or of Home from a subpage, which has no profile
   const toTop = (event: MouseEvent<HTMLAnchorElement>) => {
-    if (event.metaKey || event.ctrlKey || event.shiftKey) return // opens a new tab or window
+    if (opensNewTab(event)) return
     event.currentTarget.blur()
     if (!subpage) event.preventDefault()
-    const smooth = !subpage && !window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    window.scrollTo({ top: 0, behavior: smooth ? 'smooth' : 'instant' })
+    window.scrollTo({ top: 0, behavior: subpage ? 'instant' : scrollBehavior() })
   }
 
   return (
@@ -64,6 +66,7 @@ export default function StickyMobileNav() {
               <Link
                 key={href}
                 href={href}
+                onClick={(event) => onMenuClick(event, href, pathname)}
                 aria-current={active}
                 className={`flex h-11 items-center justify-center gap-1.5 rounded-lg px-2 transition-colors ${active ? 'bg-white/15' : 'text-white/75 hover:bg-white/10'}`}
               >
