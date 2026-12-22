@@ -23,7 +23,8 @@ export default function StickyMobileNav() {
     })
     observer.observe(target)
     return () => observer.disconnect()
-  }, [])
+    // Start again when the sidebar returns after a subpage: hidden and scrolled past look the same to the observer
+  }, [subpage])
 
   return (
     <div

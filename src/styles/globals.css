@@ -42,6 +42,11 @@ html.dark {
 
 /* Phones: a page below Projects or Lab starts with its own content; the menu is in StickyMobileNav */
 @media (max-width: 767px) {
+  /* A new page scrolls to its title: stop below the menu bar (4rem), not behind it */
+  html {
+    scroll-padding-top: 6rem;
+  }
+
   body:has([data-subpage]) .site-sidebar {
     display: none;
   }
