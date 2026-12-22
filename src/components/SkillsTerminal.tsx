@@ -173,7 +173,8 @@ export default function SkillsTerminal() {
     } else if (el.scrollHeight > el.clientHeight) {
       el.scrollTop = el.scrollHeight
     } else {
-      // On phones the terminal grows with its content, so bring the end of it (prompt and buttons) into view instead
+      // The terminal grows with its content, so bring the prompt into view instead, and on phones the buttons below it
+      inputRef.current?.scrollIntoView({ block: 'nearest' })
       buttonsRef.current?.scrollIntoView({ block: 'nearest' })
     }
   }, [entries])
@@ -334,7 +335,7 @@ export default function SkillsTerminal() {
         </div>
       </div>
 
-      <div ref={buttonsRef} role="group" aria-label="Run a command" className="flex flex-wrap gap-2 border-t border-white/10 bg-white/5 px-4 py-3">
+      <div ref={buttonsRef} role="group" aria-label="Run a command" className="flex flex-wrap gap-2 border-t border-white/10 bg-white/5 px-4 py-3 md:hidden">
         {QUICK_COMMANDS.map((command) => (
           <button
             key={command}

@@ -6,7 +6,7 @@ The personal website of Kelvin Stuten, DevOps Tech Lead, live at **[kelvin.st](h
 
 - **The terminal types itself**: on load it runs `skills --all` and lists my skills in six groups. The text is in the HTML from the start; only the typing is a CSS animation.
 - **Type your own commands**: click inside and try `help`. There are commands for my projects, hobbies, favourites, tools and how to reach me. Tab completes, ↑/↓ walks the history, `ls` and `cat` browse it like files.
-- **Or click**: buttons under the terminal run the most useful commands, handy on a phone.
+- **Or tap**: on phones, buttons under the terminal run the most useful commands.
 - **Share a command**: the address follows what you run, so [kelvin.st/?cmd=hobbies](https://kelvin.st/?cmd=hobbies) opens with that command. Only a fixed list of commands works in a link.
 - **Hidden until you ask**: hobbies, favourites and tools only appear through a command, but are in the HTML so search engines can still read them.
 - **Projects page**: my browser extensions with their store images and links to the Chrome Web Store and GitHub, at [/projects](https://kelvin.st/projects).
@@ -20,7 +20,7 @@ The personal website of Kelvin Stuten, DevOps Tech Lead, live at **[kelvin.st](h
 <p>
   <img src=".github/readme/screenshot-1-dark.png" width="100%" alt="The homepage in dark mode, with the terminal listing the skill groups">
   <img src=".github/readme/screenshot-2-light.png" width="49%" alt="The homepage in light mode">
-  <img src=".github/readme/screenshot-3-terminal.png" width="49%" alt="The terminal after running help and whoami, with the command buttons below it">
+  <img src=".github/readme/screenshot-3-terminal.png" width="49%" alt="The terminal after running help and whoami">
   <img src=".github/readme/screenshot-5-projects.png" width="100%" alt="The projects page with PriceWatchy featured">
 </p>
 <p align="center">

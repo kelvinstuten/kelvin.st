@@ -19,7 +19,7 @@ export const COMMANDS = ['help', 'ls', 'cat', 'skills', ...ABOUT_IDS, 'whoami', 
 // Commands that `/?cmd=…` may run and the address bar shows. An exact list, so a crafted link can never
 // put its own text on the site (unknown commands echo what was typed)
 export const SHAREABLE = ['help', 'skills', ...skillGroups.map((g) => `skills ${g.id}`), ...ABOUT_IDS, 'whoami', 'contact', 'credits', 'ls']
-// Buttons under the terminal, for visitors who would rather not type
+// Buttons under the terminal on phones, where typing is a hassle
 export const QUICK_COMMANDS = ['projects', 'hobbies', 'favorites', 'contact', 'help']
 export const KONAMI = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a']
 
