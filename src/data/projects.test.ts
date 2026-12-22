@@ -1,10 +1,12 @@
 // Checks the projects data and the site menu. Run with `npm test`.
 import { describe, it } from 'node:test'
 import assert from 'node:assert/strict'
-import { existsSync } from 'node:fs'
+import { existsSync, readdirSync } from 'node:fs'
 import { projects } from './projects.ts'
 import { aboutById } from './about.ts'
-import { pages } from './navigation.ts'
+import { currentPage, pages } from './navigation.ts'
+import { projectDetails } from './projectDetails.ts'
+import { labPages } from './lab.ts'
 
 describe('projects', () => {
   it('has unique slugs and exactly one featured project', () => {
@@ -35,7 +37,34 @@ describe('projects', () => {
   })
 })
 
+describe('project pages', () => {
+  it('has a story, with existing images and alt texts, for every project and nothing else', () => {
+    assert.deepEqual(Object.keys(projectDetails).sort(), projects.map((p) => p.slug).sort())
+    for (const [slug, details] of Object.entries(projectDetails)) {
+      assert.ok(existsSync(`public${details.socialImage}`), `missing link preview for ${slug}`)
+      for (const { image } of details.features) {
+        assert.ok(existsSync(`public${image.src}`), `missing ${image.src}`)
+        assert.ok(image.alt.length > 20, `alt text too short for ${image.src}`)
+      }
+    }
+  })
+})
+
+describe('lab', () => {
+  it('lists every page under /lab, and nothing else', () => {
+    const folders = readdirSync('src/app/lab', { withFileTypes: true }).filter((entry) => entry.isDirectory())
+    assert.deepEqual(folders.map((entry) => entry.name).sort(), labPages.map(({ slug }) => slug).sort())
+  })
+})
+
 describe('navigation', () => {
+  it('marks the menu item of the page you are on, or below', () => {
+    assert.equal(currentPage('/projects', '/projects'), 'page')
+    assert.equal(currentPage('/projects', '/projects/pricewatchy'), 'true')
+    assert.equal(currentPage('/', '/projects'), undefined)
+    assert.equal(currentPage('/projects', '/projects-old'), undefined)
+  })
+
   it('only links to pages that exist', () => {
     for (const { href } of pages) {
       const file = href === '/' ? 'src/app/page.tsx' : `src/app${href}/page.tsx`

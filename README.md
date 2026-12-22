@@ -2,7 +2,7 @@
 
 ![kelvin.st](.github/social-preview-1280x640.png)
 
-The personal website of Kelvin Stuten, DevOps Tech Lead, live at **[kelvin.st](https://kelvin.st)**. Two fast, static pages: a short intro with an interactive terminal that shows my skills and answers to commands, and a page with my projects.
+The personal website of Kelvin Stuten, DevOps Tech Lead, live at **[kelvin.st](https://kelvin.st)**. A small, static site: a short intro with an interactive terminal that shows my skills and answers to commands, pages about my projects, and a look behind the scenes.
 
 - **The terminal types itself**: on load it runs `skills --all` and lists my skills in six groups. The text is in the HTML from the start; only the typing is a CSS animation.
 - **Type your own commands**: click inside and try `help`. There are commands for my projects, hobbies, favourites, tools and how to reach me. Tab completes, ↑/↓ walks the history, `ls` and `cat` browse it like files.
@@ -72,6 +72,8 @@ src/
     layout.tsx        the page frame: sidebar + main panel, metadata and structured data (WebSite, Person)
     page.tsx          the intro and the terminal
     projects/page.tsx the projects page: one featured card, the rest in a grid, each with its install button
+    projects/[slug]/  a page per project
+    lab/              behind the scenes: how this site is built, and the homelab
     not-found.tsx     the 404 page ("This page got lost in the pipeline")
     manifest.ts       web app manifest: name, colours and icons for a home screen
     sitemap.ts        sitemap.xml
@@ -90,6 +92,8 @@ src/
     ThemeToggle.tsx   the sun/moon button
   data/
     skills.ts         skill groups (also used for search engines' "knowsAbout")
+    projectDetails.ts the story on each project's own page: features, problems solved, privacy
+    lab.ts            the pages listed on /lab
     projects.ts       projects: the single source for the projects page and the terminal's `projects` command
     projects.test.ts  tests for the projects data and that every menu page exists
     about.ts          hobbies, favourites and tools (the projects section is derived from projects.ts)

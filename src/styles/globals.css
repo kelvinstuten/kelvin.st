@@ -31,6 +31,18 @@ html.dark {
   color: #ffffff;
 }
 
+/* Phones: a page below Projects or Lab starts with its own content; the menu is in StickyMobileNav */
+@media (max-width: 767px) {
+  body:has([data-subpage]) .site-sidebar {
+    display: none;
+  }
+
+  body:has([data-subpage]) .custom-main {
+    place-content: start stretch;
+    padding-top: 6rem;
+  }
+}
+
 /*
   Skills terminal intro. Pure CSS so the content is in the server HTML
   (search engines, no-JS) and only the presentation is animated.
@@ -76,6 +88,12 @@ html.dark {
 
 ::view-transition-new(.page-in) {
   animation: page-in 260ms ease-out 80ms both;
+}
+
+/* A project's image moves from its card to its own page and back */
+::view-transition-group(.morph) {
+  animation-duration: 340ms;
+  animation-timing-function: cubic-bezier(0.2, 0, 0, 1);
 }
 
 @keyframes page-out {

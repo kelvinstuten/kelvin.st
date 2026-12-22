@@ -20,7 +20,7 @@ export type Project = {
 export const projects: Project[] = [
   {
     slug: 'autotabgroups',
-    name: 'AutoTabGroups',
+    name: 'Auto Tab Groups',
     summary: 'browser extension that puts every tab into the right group the moment it opens, based on the website',
     tagline: 'Never sort a tab by hand again.',
     description: 'Every tab lands in the right group the moment it opens, based on the website. Set it up once and your tab bar stays tidy.',
@@ -28,6 +28,7 @@ export const projects: Project[] = [
     image: '/images/projects/autotabgroups.jpg',
     githubUrl: 'https://github.com/kelvinstuten/AutoTabGroups',
     storeUrl: 'https://chromewebstore.google.com/detail/iofemicojgilacoihakcpeiakpanhdfl',
+    featured: true,
   },
   {
     slug: 'pricewatchy',
@@ -40,7 +41,6 @@ export const projects: Project[] = [
     image: '/images/projects/pricewatchy.jpg',
     githubUrl: 'https://github.com/kelvinstuten/PriceWatchy',
     storeUrl: 'https://chromewebstore.google.com/detail/fhpepjgenabajhnfbcbpffohmfhjejkc',
-    featured: true,
   },
   {
     slug: 'quickwatchpip',

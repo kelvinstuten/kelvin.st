@@ -1,25 +1,60 @@
-// Structured data (schema.org) for /projects, built from projects.ts.
+// Structured data (schema.org) for every page, built from the site data.
 // Only describes what is visible on the page; every app links to the Person defined in layout.tsx.
 // Relative imports with .ts extensions so Node's test runner can load this file directly.
 import { PERSON_ID, SITE_URL, WEBSITE_ID } from './site.ts'
 import type { Project } from './projects.ts'
 import { PROJECTS_TITLE } from './pageMetadata.ts'
+import { labPages } from './lab.ts'
 
 const PROJECTS_URL = `${SITE_URL}/projects`
+const LAB_URL = `${SITE_URL}/lab`
 
-export function projectsJsonLd(projects: Project[]) {
-  const apps = projects.map((project) => ({
+const breadcrumb = (url: string, ...steps: [name: string, item: string][]) => ({
+  '@type': 'BreadcrumbList',
+  '@id': `${url}#breadcrumb`,
+  itemListElement: [['Home', SITE_URL], ...steps].map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })),
+})
+
+const app = (project: Project) => {
+  const page = `${PROJECTS_URL}/${project.slug}`
+  return {
     '@type': 'SoftwareApplication',
-    '@id': `${PROJECTS_URL}#${project.slug}`,
+    '@id': `${page}#app`,
     name: project.name,
     description: project.description,
     image: `${SITE_URL}${project.image}`,
-    url: project.storeUrl ?? project.githubUrl,
+    url: page,
     sameAs: [project.githubUrl, project.storeUrl].filter(Boolean),
     applicationCategory: 'BrowserApplication',
     operatingSystem: 'Chrome',
     creator: { '@id': PERSON_ID },
-  }))
+  }
+}
+
+// One project on its own page
+export function projectJsonLd(project: Project) {
+  const url = `${PROJECTS_URL}/${project.slug}`
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'WebPage',
+        '@id': `${url}#page`,
+        url,
+        name: `Kelvin Stuten | ${project.name}`,
+        isPartOf: { '@id': WEBSITE_ID },
+        author: { '@id': PERSON_ID },
+        breadcrumb: { '@id': `${url}#breadcrumb` },
+        mainEntity: { '@id': `${url}#app` },
+      },
+      breadcrumb(url, ['Projects', PROJECTS_URL], [project.name, url]),
+      app(project),
+    ],
+  }
+}
+
+export function projectsJsonLd(projects: Project[]) {
+  const apps = projects.map(app)
 
   return {
     '@context': 'https://schema.org',
@@ -34,16 +69,29 @@ export function projectsJsonLd(projects: Project[]) {
         breadcrumb: { '@id': `${PROJECTS_URL}#breadcrumb` },
         hasPart: apps.map((app) => ({ '@id': app['@id'] })),
       },
-      {
-        '@type': 'BreadcrumbList',
-        '@id': `${PROJECTS_URL}#breadcrumb`,
-        itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL },
-          { '@type': 'ListItem', position: 2, name: 'Projects', item: PROJECTS_URL },
-        ],
-      },
+      breadcrumb(PROJECTS_URL, ['Projects', PROJECTS_URL]),
       ...apps,
     ],
+  }
+}
+
+// The lab overview, or one page below it
+export function labJsonLd(slug?: string) {
+  const page = labPages.find((p) => p.slug === slug)
+  const url = page ? `${LAB_URL}/${page.slug}` : LAB_URL
+  const shared = { url, isPartOf: { '@id': WEBSITE_ID }, author: { '@id': PERSON_ID }, breadcrumb: { '@id': `${url}#breadcrumb` } }
+  return {
+    '@context': 'https://schema.org',
+    '@graph': page
+      ? [
+          { '@type': 'WebPage', '@id': `${url}#page`, name: page.title, mainEntity: { '@id': `${url}#article` }, ...shared },
+          { '@type': 'Article', '@id': `${url}#article`, headline: page.title, description: page.summary, author: { '@id': PERSON_ID }, mainEntityOfPage: { '@id': `${url}#page` } },
+          breadcrumb(url, ['Lab', LAB_URL], [page.title, url]),
+        ]
+      : [
+          { '@type': 'CollectionPage', '@id': `${url}#page`, name: 'Kelvin Stuten | Lab', hasPart: labPages.map((p) => ({ '@id': `${LAB_URL}/${p.slug}#article` })), ...shared },
+          breadcrumb(url, ['Lab', url]),
+        ],
   }
 }
 

@@ -95,7 +95,7 @@ export default function RootLayout({
           <StickyMobileNav />
           <div className="font-sans flex min-h-dvh flex-col md:flex-row">
             {/* Width in vw, not %, so the sidebar stays put when only one of the pages has a scrollbar */}
-            <div className="grid p-10 top-0 relative md:sticky md:self-start md:min-h-dvh md:p-10 xl:p-12 md:shrink-0 md:basis-[calc(100vw/3)] 2xl:basis-[25vw]">
+            <div className="site-sidebar grid p-10 top-0 relative md:sticky md:self-start md:min-h-dvh md:p-10 xl:p-12 md:shrink-0 md:basis-[calc(100vw/3)] 2xl:basis-[25vw]">
               <Sidebar/>
             </div>
             <main className="custom-main grid grid-cols-[minmax(0,64rem)] flex-1 p-10 md:p-10 xl:p-12 place-content-center md:basis-8/12 2xl:basis-9/12">

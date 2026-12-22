@@ -1,0 +1,84 @@
+import type { ReactNode } from 'react'
+import Image from 'next/image'
+import Link from 'next/link'
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
+import { faArrowRight } from '@fortawesome/free-solid-svg-icons'
+import { homelabGroups, thenAndNow, labPages } from '@/data/lab'
+import { pageMetadata } from '@/data/pageMetadata'
+import { labJsonLd } from '@/data/structuredData'
+import PageTransition from '@/components/PageTransition'
+import { AppChip, PageHeader } from '@/components/ui'
+
+export const metadata = pageMetadata({
+  path: '/lab',
+  title: 'Kelvin Stuten | Lab',
+  description: 'Kelvin Stuten on how things work behind the scenes: how this site is built, and a homelab on Kubernetes for trying out apps.',
+})
+
+// Decorative picture per page, made from the same data as the page itself
+const pictures: Record<string, ReactNode> = {
+  'how-this-site-is-built': (
+    <div className="relative aspect-16/11 w-full">
+      {thenAndNow.map(({ year, src }, i) => (
+        <div
+          key={year}
+          className={`absolute w-[74%] overflow-hidden rounded-lg shadow-2xl ring-1 ring-white/25 ${i === 0 ? 'left-0 top-0 -rotate-2' : 'bottom-0 right-0 rotate-1'}`}
+        >
+          <Image src={src} alt="" width={1440} height={900} sizes="(max-width: 768px) 75vw, 420px" className="h-auto w-full" priority />
+          <span className="absolute right-2 top-2 rounded-full bg-black/75 px-2.5 py-0.5 text-xs font-semibold">{year}</span>
+        </div>
+      ))}
+    </div>
+  ),
+  homelab: (
+    <ul className="flex flex-wrap justify-center gap-2">
+      {homelabGroups.flatMap(({ color, apps }) =>
+        apps.slice(0, 3).map((app) => (
+          <li key={app}>
+            <AppChip name={app} color={color} />
+          </li>
+        )),
+      )}
+    </ul>
+  ),
+}
+
+const backdrops: Record<string, string> = {
+  'how-this-site-is-built': 'from-emerald-500/30 to-sky-600/25',
+  homelab: 'from-violet-500/30 to-amber-500/20',
+}
+
+export default function LabPage() {
+  return (
+    <PageTransition>
+      <div className="@container grid w-full max-w-5xl gap-8">
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(labJsonLd()) }} />
+        <PageHeader title="Lab">
+          <p>How I built this site, and what I try out at home.</p>
+        </PageHeader>
+        <ul className="grid gap-6">
+          {labPages.map(({ slug, title, summary }) => (
+            <li key={slug}>
+              <Link
+                href={`/lab/${slug}`}
+                className="group grid overflow-hidden rounded-xl bg-black/25 ring-1 ring-white/10 transition-shadow hover:ring-white/30 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white @2xl:grid-cols-[3fr_2fr]"
+              >
+                <div className={`grid place-items-center bg-linear-to-br p-6 @2xl:min-h-72 ${backdrops[slug]}`} aria-hidden>
+                  {pictures[slug]}
+                </div>
+                <div className="grid content-center gap-3 p-6 @2xl:p-8">
+                  <h3 className="text-balance text-2xl md:text-3xl">{title}</h3>
+                  <p className="text-pretty text-white/75">{summary}</p>
+                  <p className="flex items-center gap-2 font-semibold" aria-hidden>
+                    <span className="underline decoration-white/30 underline-offset-4 transition-colors group-hover:decoration-white">Read more</span>
+                    <FontAwesomeIcon icon={faArrowRight} className="text-xs transition-transform group-hover:translate-x-1 motion-reduce:transition-none" />
+                  </p>
+                </div>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </PageTransition>
+  )
+}

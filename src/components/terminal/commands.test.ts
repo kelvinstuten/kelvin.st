@@ -82,7 +82,7 @@ describe('run', () => {
     assert.ok(output !== 'clear' && output.kind === 'sections')
     const [projects, page] = output.sections
     assert.equal(projects.title, 'Projects')
-    assert.deepEqual(projects.items.map((item) => item.label), ['AutoTabGroups', 'PriceWatchy', 'QuickWatchPiP'])
+    assert.deepEqual(projects.items.map((item) => item.label), ['Auto Tab Groups', 'PriceWatchy', 'QuickWatchPiP'])
     assert.ok(projects.items.every((item) => item.href?.startsWith('https://')))
     assert.deepEqual(page.items.map((item) => item.href), ['/projects'])
   })

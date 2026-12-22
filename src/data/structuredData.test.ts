@@ -2,7 +2,8 @@
 import { describe, it } from 'node:test'
 import assert from 'node:assert/strict'
 import { projects } from './projects.ts'
-import { profilePageJsonLd, projectsJsonLd } from './structuredData.ts'
+import { labPages } from './lab.ts'
+import { profilePageJsonLd, projectJsonLd, projectsJsonLd, labJsonLd } from './structuredData.ts'
 import { PERSON_ID, SITE_URL, WEBSITE_ID } from './site.ts'
 
 type Node = { '@type': string; '@id': string; [key: string]: unknown }
@@ -44,6 +45,24 @@ describe('projects structured data', () => {
       [1, 'Home', SITE_URL],
       [2, 'Projects', `${SITE_URL}/projects`],
     ])
+  })
+})
+
+describe('project page structured data', () => {
+  it('uses the same app id on the project page as on the overview', () => {
+    const overview = ofType('SoftwareApplication').map((app) => app['@id'])
+    const own = projects.map((p) => (projectJsonLd(p)['@graph'] as Node[]).find((n) => n['@type'] === 'SoftwareApplication')?.['@id'])
+    assert.deepEqual(own, overview)
+  })
+})
+
+describe('lab structured data', () => {
+  it('describes every page as an article by the site owner, listed on the overview', () => {
+    const overview = labJsonLd()['@graph'] as Node[]
+    const articles = labPages.map(({ slug }) => (labJsonLd(slug)['@graph'] as Node[]).find((n) => n['@type'] === 'Article'))
+    assert.deepEqual(articles.map((a) => a?.headline), labPages.map((p) => p.title))
+    for (const article of articles) assert.deepEqual(article?.author, { '@id': PERSON_ID })
+    assert.deepEqual(overview[0].hasPart, articles.map((a) => ({ '@id': a?.['@id'] })))
   })
 })
 
