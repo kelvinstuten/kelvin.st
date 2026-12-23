@@ -5,6 +5,7 @@ import { faPaperPlane } from '@fortawesome/free-solid-svg-icons'
 import { CONTACT_PATH, MAX, MIN_SECONDS, TRAP } from '@/data/contact'
 import { EMAIL } from '@/data/site'
 import Icon from './Icon'
+import MailPreview, { type Draft } from './MailPreview'
 import TerminalBar, { Prompt } from './TerminalBar'
 import { textLink } from './ui'
 
@@ -55,11 +56,17 @@ function Sent({ email, onAgain }: { email: string; onAgain: () => void }) {
 // when anything goes wrong the message stays in the form and can go out by mail instead.
 export default function ContactForm() {
   const [state, setState] = useState<State>({ step: 'writing' })
+  const [draft, setDraft] = useState<Draft>({ name: '', email: '', message: '' })
   const openedAt = useRef(0)
 
   useEffect(() => {
     openedAt.current = performance.now()
   }, [])
+
+  function onChange(event: FormEvent<HTMLFormElement>) {
+    const { name, email, message } = Object.fromEntries(new FormData(event.currentTarget)) as Draft
+    setDraft({ name, email, message })
+  }
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -94,55 +101,59 @@ export default function ContactForm() {
 
   const sending = state.step === 'sending'
   return (
-    <>
+    <div className="@container">
       {state.step === 'sent' && <Sent email={state.email} onAgain={() => setState({ step: 'writing' })} />}
       {/* Only hidden after sending, so "send it again" still has the text.
           method="post" matters without JavaScript: otherwise the message would end up in the address bar */}
-      <form method="post" action={CONTACT_PATH} onSubmit={onSubmit} className={state.step === 'sent' ? 'hidden' : 'grid gap-5'}>
-        <noscript>
-          <p className="rounded-lg bg-black/40 p-4 ring-1 ring-white/25">The form needs JavaScript. You can always write to {EMAIL}.</p>
-        </noscript>
-        <div className="grid gap-5 sm:grid-cols-2">
+      <div className={state.step === 'sent' ? 'hidden' : 'grid gap-7 @2xl:grid-cols-2'}>
+        <form method="post" action={CONTACT_PATH} onSubmit={onSubmit} onChange={onChange} className="grid gap-5">
+          <noscript>
+            <p className="rounded-lg bg-black/40 p-4 ring-1 ring-white/25">The form needs JavaScript. You can always write to {EMAIL}.</p>
+          </noscript>
+          <div className="grid gap-5 sm:grid-cols-2 @2xl:grid-cols-1">
+            <label className="grid gap-2 font-semibold">
+              Your name
+              <input className={field} name="name" autoComplete="name" required maxLength={MAX.name} pattern=".*\S.*" title="Your name" />
+            </label>
+            <label className="grid gap-2 font-semibold">
+              Your e-mail
+              <input className={field} name="email" type="email" autoComplete="email" required maxLength={MAX.email} />
+            </label>
+          </div>
           <label className="grid gap-2 font-semibold">
-            Your name
-            <input className={field} name="name" autoComplete="name" required maxLength={MAX.name} pattern=".*\S.*" title="Your name" />
+            Your message
+            <textarea className={`${field} min-h-40 resize-y`} name="message" rows={6} required maxLength={MAX.message} />
           </label>
-          <label className="grid gap-2 font-semibold">
-            Your e-mail
-            <input className={field} name="email" type="email" autoComplete="email" required maxLength={MAX.email} />
-          </label>
-        </div>
-        <label className="grid gap-2 font-semibold">
-          Your message
-          <textarea className={`${field} min-h-40 resize-y`} name="message" rows={6} required maxLength={MAX.message} />
-        </label>
-        {/* Trap for bots: out of sight, skipped by the Tab key, screen readers and password managers */}
-        <div aria-hidden className="absolute -left-[9999px] size-px overflow-hidden">
-          <label>
-            Leave this empty
-            <input name={TRAP} tabIndex={-1} autoComplete="off" data-1p-ignore data-lpignore="true" data-bwignore />
-          </label>
-        </div>
-        <div role="alert" className="empty:-mt-5">
-          {state.step === 'failed' && (
-            <p className="text-pretty rounded-lg bg-black/40 p-4 ring-1 ring-amber-300/60">
-              {(state.error && reasons[state.error]) ?? 'Sorry, that did not work. Your message is still here, so you can try again.'} Or{' '}
-              <a href={state.mailto} className={textLink}>
-                send it with your own mail app
-              </a>
-              .
-            </p>
-          )}
-        </div>
-        <button
-          type="submit"
-          aria-disabled={sending}
-          className="inline-flex min-h-11 w-fit cursor-pointer items-center gap-2 rounded-full bg-white px-6 py-2.5 font-semibold text-[#012030] transition-colors hover:bg-white/85 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white aria-disabled:cursor-default aria-disabled:opacity-60"
-        >
-          <Icon icon={faPaperPlane} />
-          {sending ? 'Sending…' : 'Send message'}
-        </button>
-      </form>
-    </>
+          {/* Trap for bots: out of sight, skipped by the Tab key, screen readers and password managers */}
+          <div aria-hidden className="absolute -left-[9999px] size-px overflow-hidden">
+            <label>
+              Leave this empty
+              <input name={TRAP} tabIndex={-1} autoComplete="off" data-1p-ignore data-lpignore="true" data-bwignore />
+            </label>
+          </div>
+          <div role="alert" className="empty:-mt-5">
+            {state.step === 'failed' && (
+              <p className="text-pretty rounded-lg bg-black/40 p-4 ring-1 ring-amber-300/60">
+                {(state.error && reasons[state.error]) ?? 'Sorry, that did not work. Your message is still here, so you can try again.'} Or{' '}
+                <a href={state.mailto} className={textLink}>
+                  send it with your own mail app
+                </a>
+                .
+              </p>
+            )}
+          </div>
+          <button
+            type="submit"
+            aria-disabled={sending}
+            className="inline-flex min-h-11 w-fit cursor-pointer items-center gap-2 rounded-full bg-white px-6 py-2.5 font-semibold text-[#012030] transition-colors hover:bg-white/85 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white aria-disabled:cursor-default aria-disabled:opacity-60"
+          >
+            <Icon icon={faPaperPlane} />
+            {sending ? 'Sending…' : 'Send message'}
+          </button>
+        </form>
+        {/* Only with enough room next to the form, so not on phones */}
+        <MailPreview {...draft} className="hidden @2xl:flex" />
+      </div>
+    </div>
   )
 }
