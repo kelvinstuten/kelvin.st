@@ -118,11 +118,11 @@ export default function ThisSitePage() {
               >
                 <span className="text-amber-300">{commit}</span> {message}
               </a>
-              <p className="max-w-2xl text-pretty text-white/75">{text}</p>
+              <p className="text-pretty text-white/75">{text}</p>
             </li>
           ))}
         </ol>
-        <p className="max-w-2xl text-pretty text-lg">
+        <p className="text-pretty text-lg">
           Claude and I discuss ideas and build them together, and I decide what goes live.
         </p>
       </Block>
@@ -132,7 +132,7 @@ export default function ThisSitePage() {
       </Block>
 
       <Block title="From push to live">
-        <p className="max-w-2xl text-pretty text-white/75">
+        <p className="text-pretty text-white/75">
           Every push goes through{' '}
           <Link href="/lab/devops" className={textLink}>
             six checks

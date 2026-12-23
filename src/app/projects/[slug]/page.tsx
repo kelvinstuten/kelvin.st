@@ -60,8 +60,8 @@ export default async function ProjectPage({ params }: Props) {
             <p className="font-semibold" style={{ color: details.accent }}>
               {project.name}
             </p>
-            <h1 className="max-w-3xl text-balance text-3xl leading-tight md:text-4xl 2xl:text-5xl">{project.tagline}</h1>
-            <p className="max-w-2xl text-pretty text-lg text-white/80">{project.description}</p>
+            <h1 className="text-balance text-3xl leading-tight md:text-4xl 2xl:text-5xl">{project.tagline}</h1>
+            <p className="text-pretty text-lg text-white/80">{project.description}</p>
           </div>
           <div className="grid gap-3">
             <div className="flex flex-wrap gap-2">

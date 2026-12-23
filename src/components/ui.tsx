@@ -49,7 +49,7 @@ export function PageHeader({ title, children }: { title: string; children: React
   return (
     <header className="grid gap-3">
       <h1 className="text-balance text-3xl md:text-4xl 2xl:text-5xl">{title}</h1>
-      <div className="max-w-2xl text-pretty text-lg text-white/80">{children}</div>
+      <div className="text-pretty text-lg text-white/80">{children}</div>
     </header>
   )
 }
@@ -59,7 +59,7 @@ export function Block({ title, intro, children }: { title: string; intro?: strin
     <section className="grid gap-6">
       <div className="grid gap-1">
         <h2 className="text-2xl md:text-3xl">{title}</h2>
-        {intro && <p className="max-w-2xl text-pretty text-white/70">{intro}</p>}
+        {intro && <p className="text-pretty text-white/70">{intro}</p>}
       </div>
       {children}
     </section>

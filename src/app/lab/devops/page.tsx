@@ -52,7 +52,7 @@ export default function DevOpsPage() {
             </li>
           ))}
         </ol>
-        <p className="max-w-2xl text-pretty text-white/75">If the build fails, the old version stays online.</p>
+        <p className="text-pretty text-white/75">If the build fails, the old version stays online.</p>
       </Block>
 
       <Block title="The six checks" intro="They run on every push, usually in under a minute.">

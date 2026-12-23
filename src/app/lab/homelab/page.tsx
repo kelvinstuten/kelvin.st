@@ -28,7 +28,7 @@ export default function HomelabPage() {
                   <h3 className="text-xl font-semibold">{name}</h3>
                   {figures.length > 0 && <p className="text-sm text-white/60">Snapshot, {figuresFrom}</p>}
                 </div>
-                <p className="max-w-2xl text-pretty text-white/75">{text}</p>
+                <p className="text-pretty text-white/75">{text}</p>
               </div>
               {figures.length > 0 && (
                 <ul className="grid gap-x-6 gap-y-3 sm:grid-cols-3">
