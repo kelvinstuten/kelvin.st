@@ -19,6 +19,6 @@ After a change in `worker.js`, paste it again (step 2). Changing `src/data/conta
 
 - The recipient is fixed in Cloudflare, so the form cannot be used to mail anyone else.
 - Nobody has to solve a puzzle. Bots are stopped by a hidden field, by sending too fast, by coming from another site, and by the limit of step 4.
-- Mail is plain text, and line breaks are taken out of names and addresses.
+- What a visitor types is only ever shown as text: code in it does nothing, links show their real address, and the mail loads no images or anything else. Line breaks are taken out of names and addresses.
 - Names, addresses and messages are not logged, only the code of a failed send.
 - "Sent" is only shown once Cloudflare accepted the mail. Otherwise the text stays in the form, with a link to send it by mail.

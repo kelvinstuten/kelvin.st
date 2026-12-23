@@ -11,7 +11,7 @@ The personal website of Kelvin Stuten, DevOps Tech Lead, live at **[kelvin.st](h
 - **Hidden until you ask**: hobbies, favourites and tools only appear through a command, but are in the HTML so search engines can still read them.
 - **Projects**: my browser extensions at [/projects](https://kelvin.st/projects), each with its own page: screenshots, how it works under the hood and what happens with your data.
 - **Lab**: how this site grew since 2023, the DevOps behind it and the apps I try out in my homelab, at [/lab](https://kelvin.st/lab).
-- **Say hello**: a contact form at [/contact](https://kelvin.st/contact), with spam protection that visitors never notice. A small Cloudflare Worker mails the message to me, see [workers/contact](workers/contact).
+- **Contact**: a form at [/contact](https://kelvin.st/contact), with spam protection that visitors never notice. A small Cloudflare Worker mails the message to me, see [workers/contact](workers/contact).
 - **Menu in reach**: Home, Projects and Lab sit in the sidebar under my name; on phones a small menu bar slides in once you scroll past it.
 - **Collapsible sidebar**: the arrow on its edge folds the sidebar to icons on tablet and desktop, and the site remembers your choice. Open, it adapts to the height of the window, and so do the text and spacing of every page. On phones the profile fills the first screen.
 - **Moving background**: thin lines drift slowly behind every page and bend around the mouse. Every visit gets one of six patterns at random, from height lines to dunes, and keeps it from page to page.

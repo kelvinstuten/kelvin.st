@@ -31,7 +31,7 @@ export function labMetadata(slug: string, description: string) {
   return pageMetadata({ path: `/lab/${slug}`, title: `${title} | Kelvin Stuten`, description, image: socialImage })
 }
 
-export const CONTACT_TITLE = 'Say hello!'
+export const CONTACT_TITLE = 'Contact'
 export const contactMetadata = pageMetadata({
   path: '/contact',
   title: `${CONTACT_TITLE} | Kelvin Stuten`,

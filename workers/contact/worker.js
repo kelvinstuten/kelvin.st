@@ -23,6 +23,39 @@ const reply = (status, error, headers) =>
 const oneLine = (value) => (typeof value === 'string' ? value.replace(UNSAFE, ' ').trim() : '')
 const manyLines = (value) => (typeof value === 'string' ? value.replace(/\r\n?/g, '\n').replace(UNSAFE_TEXT, '').trim() : '')
 
+// What a visitor typed is only ever text: nothing in it can become a tag or an image
+const escape = (value) => value.replace(/[&<>"']/g, (character) => `&#${character.charCodeAt(0)};`)
+
+const link = (href, color, text) => `<a href="${escape(href)}" style="color:${color};text-decoration:none">${escape(text)}</a>`
+const mailto = (email, color) => link(`mailto:${encodeURIComponent(email)}`, color, email)
+
+// Mail apps turn addresses into dark blue links, unreadable on black. So they get a light colour here, and always show where they go
+const ADDRESS = /(https?:\/\/[^\s<>"']*[^\s<>"'.,;:!?)]|[^\s<>"'@:]{1,64}@[^\s<>"'@]{1,190}\.[a-z]{2,24})/i
+const withLinks = (text) =>
+  text
+    .split(ADDRESS)
+    .map((part, index) => (index % 2 === 0 ? escape(part) : /^https?:/i.test(part) ? link(part, '#7dd3fc', part) : mailto(part, '#7dd3fc')))
+    .join('')
+
+const prompt = (command) => `${link('https://kelvin.st/contact', '#34d399', 'visitor@kelvin.st')}:<span style="color:#38bdf8">~</span>$ ${command}`
+const dot = (color) => `<span style="color:${color}">&#9679;</span>`
+
+// The mail as you see it in the inbox, and as the quote below a reply. Mail apps only understand tables and inline styles.
+// No images or fonts from elsewhere, so nothing has to load and nothing can follow who opens it
+const layout = ({ name, email, message }) => `<!doctype html>
+<html lang="en"><body style="margin:0;padding:0">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="#020d14" style="max-width:600px;border-collapse:separate;border-radius:12px;overflow:hidden;background-color:#020d14;font-family:Menlo,Consolas,monospace">
+<tr><td bgcolor="#0b1a23" style="padding:10px 16px;background-color:#0b1a23;font-size:12px;line-height:1.4">${dot('#f87171')} ${dot('#fbbf24')} ${dot('#34d399')}</td></tr>
+<tr><td style="padding:20px 16px 24px;font-size:12px;line-height:1.7;color:#ffffff">
+${prompt('whoami')}
+<div style="font-size:14px;color:#fcd34d;word-break:break-word">${escape(name)}</div>
+<div style="font-size:14px;word-break:break-word">${mailto(email, '#c3d0d7')}</div>
+<div style="padding-top:20px">${prompt('cat message')}</div>
+<div style="font-size:14px;color:#e6edf1;word-break:break-word">${withLinks(message).replaceAll('\n', '<br>')}</div>
+</td></tr>
+</table>
+</body></html>`
+
 // Stops reading as soon as it is too much, so nobody can fill the memory. Null when it is not what the form sends
 async function readBody(request) {
   try {
@@ -66,7 +99,8 @@ const worker = {
       to: env.CONTACT_TO,
       from: FROM,
       subject: `Message from ${name} via kelvin.st`,
-      // Plain text only, so nothing in a message can run or load
+      html: layout({ name, email, message }),
+      // The same for mail apps that only show text
       text: `${message}\n\n--\n${name}\n${email}\nSent with the form on https://kelvin.st/contact`,
     }
     try {

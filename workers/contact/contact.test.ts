@@ -5,7 +5,7 @@ import worker from './worker.js'
 import { MAX, MIN_SECONDS, TRAP } from '../../src/data/contact.ts'
 
 type Address = { name: string; email: string }
-type Sent = { to: string; from: Address; replyTo?: Address; subject: string; text: string }
+type Sent = { to: string; from: Address; replyTo?: Address; subject: string; text: string; html: string }
 const good = { name: 'Ada', email: 'ada@example.com', message: 'Hello!\nHow are you?', seconds: 12, [TRAP]: '' }
 
 function setup({ failures = 0 } = {}) {
@@ -41,6 +41,8 @@ describe('contact Worker', () => {
     assert.equal(sent[0].from.email, 'hello@kelvin.st')
     assert.deepEqual(sent[0].replyTo, { name: 'Ada', email: 'ada@example.com' })
     for (const part of [good.message, good.name, good.email]) assert.ok(sent[0].text.includes(part))
+    assert.ok(sent[0].html.includes('Hello!<br>How are you?'))
+    assert.ok(sent[0].html.includes('href="mailto:ada%40example.com"'))
   })
 
   it('never sends to an address from the request', async () => {
@@ -56,6 +58,20 @@ describe('contact Worker', () => {
     assert.doesNotMatch(sent[0].subject + sent[0].replyTo?.name, /[\r\n\u202E]/)
     assert.equal((await post({ ...good, email: 'a@example.com\r\nBcc:b@example.com' })).error, 'email')
     assert.equal((await post({ ...good, email: 'a@example.com,b@example.com' })).error, 'email')
+  })
+
+  it('shows code in a message as text, and never loads anything', async () => {
+    const { sent, post } = setup()
+    const attack = `</p><script>alert(1)</script><img src=x onerror=alert(1)><a href="https://evil.example">'"&amp;`
+    await post({ ...good, name: attack.slice(0, MAX.name), message: attack, email: "o'neil+a&b@example.com" })
+    const { html } = sent[0]
+    assert.doesNotMatch(html, /<(script|img|link|style|iframe)|onerror=alert\(1\)>/)
+    const own = 'https://kelvin.st/contact'
+    assert.deepEqual([...html.matchAll(/href="([^"]*)"/g)].map(([, href]) => href), [own, 'mailto:o&#39;neil%2Ba%26b%40example.com', own, 'https://evil.example'])
+    // A link in a message always shows its real address
+    assert.match(html, /<a href="https:\/\/evil\.example" style="[^"]*">https:\/\/evil\.example<\/a>/)
+    assert.ok(html.includes('&#60;script&#62;alert(1)&#60;/script&#62;'))
+    assert.ok(html.includes('&#38;amp;'))
   })
 
   it('tries again without the reply address, and only says sent when it is', async () => {
