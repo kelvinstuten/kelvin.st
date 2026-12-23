@@ -1,7 +1,8 @@
-// Site address and the structured-data ids that pages link to (the Person and the WebSite in layout.tsx)
+// Site address and the structured-data ids that pages link to (the Person and the WebSite, see siteJsonLd)
 export const SITE_URL = 'https://kelvin.st'
 export const PERSON_ID = `${SITE_URL}/#person`
 export const WEBSITE_ID = `${SITE_URL}/#website`
+export const SITE_TITLE = 'Kelvin Stuten | DevOps Tech Lead'
 export const SITE_DESCRIPTION =
   'Kelvin Stuten is a DevOps Tech Lead specializing in Azure, Kubernetes, CI/CD pipelines, AI agents and cloud-native web development.'
 

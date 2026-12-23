@@ -87,10 +87,12 @@ describe('run', () => {
     assert.deepEqual(page.items.map((item) => item.href), ['/projects'])
   })
 
-  it('makes every contact detail a link', () => {
+  it('makes every contact detail a link, with the form on this site', () => {
     const output = run('contact')
     assert.ok(output !== 'clear' && output.kind === 'sections')
-    assert.ok(output.sections[0].items.every((item) => /^(mailto:|https:\/\/)/.test(item.href ?? '')))
+    const [form, ...others] = output.sections[0].items.map((item) => item.href ?? '')
+    assert.equal(form, '/contact')
+    assert.ok(others.every((href) => /^(mailto:|https:\/\/)/.test(href)))
   })
 
   it('shows hobbies and tools', () => {

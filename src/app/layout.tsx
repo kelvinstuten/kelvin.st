@@ -8,11 +8,9 @@ import SidebarToggle from '@/components/SidebarToggle'
 import { sidebarScript } from '@/components/sidebarScript'
 import StickyMobileNav from '@/components/StickyMobileNav'
 import ThemeProvider from '@/components/ThemeProvider'
-import { EMAIL, OG_IMAGE, PERSON_ID, SITE_DESCRIPTION as description, SITE_URL, SOCIALS, WEBSITE_ID } from '@/data/site'
-import { skills } from '@/data/skills'
+import { OG_IMAGE, SITE_DESCRIPTION as description, SITE_TITLE as title, SITE_URL } from '@/data/site'
+import { siteJsonLd } from '@/data/structuredData'
 import '@/styles/globals.css'
-
-const title = 'Kelvin Stuten | DevOps Tech Lead'
 
 // Colour of the browser's own bar on phones, matching the sidebar
 export const viewport: Viewport = {
@@ -42,34 +40,6 @@ export const metadata: Metadata = {
   },
 }
 
-// Site-wide structured data (schema.org): the WebSite (site name) and the Person it is about.
-// Page-specific data lives with the page (ProfilePage on /, CollectionPage on /projects). Only describe what is visible.
-const structuredData = {
-  '@context': 'https://schema.org',
-  '@graph': [
-    {
-      '@type': 'WebSite',
-      '@id': WEBSITE_ID,
-      url: SITE_URL,
-      name: 'Kelvin Stuten',
-      alternateName: 'kelvin.st',
-      publisher: { '@id': PERSON_ID },
-    },
-    {
-      '@type': 'Person',
-      '@id': PERSON_ID,
-      name: 'Kelvin Stuten',
-      url: SITE_URL,
-      jobTitle: 'DevOps Tech Lead',
-      hasOccupation: { '@type': 'Occupation', name: 'DevOps Tech Lead' },
-      email: EMAIL,
-      image: `${SITE_URL}/images/kelvin-stuten-2026.jpg`,
-      sameAs: SOCIALS.map(({ href }) => href),
-      knowsAbout: skills,
-    },
-  ],
-}
-
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning>
@@ -81,7 +51,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         >
           Skip to content
         </a>
-        <JsonLd data={structuredData} />
+        <JsonLd data={siteJsonLd()} />
         <ThemeProvider>
           <StickyMobileNav />
           <div className="flex min-h-dvh flex-col md:flex-row">

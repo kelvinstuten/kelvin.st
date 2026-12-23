@@ -1,10 +1,10 @@
 import type { MetadataRoute } from 'next'
-import { SITE_DESCRIPTION } from '@/data/site'
+import { SITE_DESCRIPTION, SITE_TITLE } from '@/data/site'
 
 // Web app manifest: name, colours and icons used when the site is added to a home screen
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: 'Kelvin Stuten | DevOps Tech Lead',
+    name: SITE_TITLE,
     short_name: 'Kelvin Stuten',
     description: SITE_DESCRIPTION,
     start_url: '/',

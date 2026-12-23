@@ -67,65 +67,33 @@ Then open http://localhost:3000.
 | Terminal commands, their buttons, shareable links and the `help` text | `src/components/terminal/commands.ts` |
 | Intro text | `src/app/page.tsx` |
 | Limits of the contact form | `src/data/contact.ts` |
-| Photo and social links | `src/components/sidebar.tsx` |
-| Title, description and structured data for search engines | `src/app/layout.tsx` |
+| Texts on the page of a project | `src/data/projectDetails.ts` |
+| Lab: the pages, daily apps and homelab | `src/data/lab.ts`, texts in `src/app/lab/` |
+| Title and description of the site, mail address and social links | `src/data/site.ts` |
+| Titles and descriptions of the other pages | `src/data/pageMetadata.ts` |
+| Photo | `src/components/sidebar.tsx` |
 
 ## Code
 
 ```
 src/
-  app/
-    layout.tsx        the page frame: sidebar + main panel, metadata and structured data (WebSite, Person)
-    page.tsx          the intro and the terminal
-    projects/page.tsx the projects page: one featured card, the rest in a grid, each with its install button
-    projects/[slug]/  a page per project
-    lab/              behind the scenes: how this site is built, its DevOps, and the homelab
-    contact/          the contact form; the script that sends the mail is in workers/contact
-    not-found.tsx     the 404 page ("This page got lost in the pipeline")
-    manifest.ts       web app manifest: name, colours and icons for a home screen
-    sitemap.ts        sitemap.xml
-    favicon.ico       browser-tab icon (16, 32, 48 px); icon.png (192 px) for Google; apple-icon.png for iPhone
-    llms.txt/route.ts /llms.txt, a summary of the site for AI assistants (built from the data files)
+  app/                the pages, one folder each, plus sitemap, web app manifest, icons and /llms.txt
+    layout.tsx        the frame around every page: sidebar, main panel and background
   components/
-    SkillsTerminal.tsx  the terminal: renders output, input, history, the CSS intro animation
-    terminal/
-      commands.ts       what each command does: plain functions without React
-      commands.test.ts  tests for every command, run with Node's built-in test runner
-    background/
-      patterns.ts       the six moving backgrounds, one function each
-      MovingBackground.tsx  picks one per visit and draws it; stands still with reduced motion
-    sidebar.tsx       photo, name and links
-    SidebarNav.tsx    the Home / Projects menu in the sidebar
-    SidebarToggle.tsx    the arrow that folds the sidebar to icons (sidebarScript.ts restores the choice before the first paint)
-    sidebarItem.ts       the shared look of the sidebar links, open and folded
-    menuScroll.ts        phones: a tap in the menu always ends at the title of the page
-    StickyMobileNav.tsx  phones: a small menu bar that slides in once the sidebar menu scrolls away
-    CompareSlider.tsx    the 2023 and 2026 slider on the Lab page
-    Icon.tsx             draws a Font Awesome icon as plain SVG, without its React package
-    JsonLd.tsx           structured data in the page, safely escaped
-    PageTransition.tsx   the soft fade between Home and Projects (motion in globals.css)
-    ThemeProvider.tsx light/dark, following the system (next-themes)
-    ThemeToggle.tsx   the sun/moon button
-  data/
-    skills.ts         skill groups (also used for search engines' "knowsAbout")
-    projectDetails.ts the story on each project's own page: features, problems solved, privacy, updates
-    lab.ts            the pages listed on /lab
-    projects.ts       projects: the single source for the projects page and the terminal's `projects` command
-    projects.test.ts  tests for the projects data and that every menu page exists
-    about.ts          hobbies, favourites and tools (the projects section is derived from projects.ts)
-    navigation.ts     the pages in the menu
-    site.ts           site address, description and the structured-data ids
-    structuredData.ts structured data for the homepage (ProfilePage) and /projects (apps, breadcrumb)
-    llms.ts           the text of /llms.txt
-  styles/
-    globals.css       colours, the terminal's typing animation and scrollbar
-public/               photo, project images, link-preview image, Android icons, robots.txt, .well-known/security.txt
+    sidebar.tsx       photo, name, menu and links; SidebarNav and SidebarToggle (fold to icons) belong to it
+    StickyMobileNav.tsx  phones: the menu bar that slides in once the sidebar menu scrolls away
+    SkillsTerminal.tsx   the terminal: draws the output, handles typing, history and the intro
+    terminal/         what each command does: plain functions without React
+    background/       the six moving backgrounds, and the canvas that draws them
+    ContactForm.tsx   the contact form
+    LabArticle.tsx    the frame of every page below /lab
+    ui.tsx            small building blocks: links, buttons, headers and lists
+  data/               all content, and what is made from it: metadata, structured data and llms.txt
+  styles/globals.css  colours, how the sidebar fits the window, and the animations
+workers/contact/      the Cloudflare Worker that mails a message from the form, with its own README
+public/               images, icons, robots.txt and .well-known/security.txt
 next.config.js        security headers and image settings
-.npmrc                no install scripts, only releases at least 3 days old
-.github/
-  workflows/ci.yml    lint, typecheck, tests, build and npm audit on every pull request
-  dependabot.yml      weekly updates with a 3-day cooldown
-  readme/             the screenshots above
+.github/              CI, Dependabot and the screenshots above
 ```
 
 How it fits together: the content lives in `src/data/`, the terminal logic in `commands.ts`, and `SkillsTerminal.tsx` only draws what a command returns. The first output (`skills --all`) is part of the server-rendered HTML; everything after that runs in the browser, and nothing a visitor types is ever executed: commands are matched against a fixed list.
@@ -136,7 +104,7 @@ How it fits together: the content lives in `src/data/`, the terminal logic in `c
 npm test
 ```
 
-They cover `help`, `skills`, `projects`, `hobbies`, `favorites`, `tools`, `credits`, `ls` and `cat`, Tab completion, shareable links and unknown commands, and check that the favourite websites and projects link out over https. The projects tests also check that every project has an image, that exactly one is featured, that the terminal and the page list the same projects, and that every menu page exists.
+They cover every terminal command, Tab completion and shareable links, the Worker behind the contact form (including bots, wrong addresses and failing mail), the backgrounds, the structured data and llms.txt. They also check that every project and Lab page has its images, and that every link in the menu leads to a page.
 
 ## Quality and security
 

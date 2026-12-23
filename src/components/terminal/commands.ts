@@ -2,6 +2,7 @@
 // Relative imports with .ts extensions so Node's test runner can load this file directly.
 import { skillGroups, type SkillGroup } from '../../data/skills.ts'
 import { aboutById, type AboutSection } from '../../data/about.ts'
+import { EMAIL, SOCIALS } from '../../data/site.ts'
 
 export type Tone = 'default' | 'muted' | 'accent' | 'error'
 export type Output =
@@ -12,13 +13,15 @@ export type Output =
   | { kind: 'none' }
 
 // Top-level personal commands; favourite games and cars only appear under `favorites`
-export const ABOUT_IDS = ['projects', 'hobbies', 'favorites', 'tools']
+const ABOUT_IDS = ['projects', 'hobbies', 'favorites', 'tools']
+const GROUP_IDS = skillGroups.map((g) => g.id)
+const [linkedIn, gitHub] = SOCIALS
 export const FILES = ['skills/', ...ABOUT_IDS.map((id) => `${id}.txt`)]
 // Commands offered by Tab completion (hidden gimmicks are left out on purpose)
 export const COMMANDS = ['help', 'ls', 'cat', 'skills', ...ABOUT_IDS, 'whoami', 'contact', 'credits', 'clear']
 // Commands that `/?cmd=…` may run and the address bar shows. An exact list, so a crafted link can never
 // put its own text on the site (unknown commands echo what was typed)
-export const SHAREABLE = ['help', 'skills', ...skillGroups.map((g) => `skills ${g.id}`), ...ABOUT_IDS, 'whoami', 'contact', 'credits', 'ls']
+export const SHAREABLE = ['help', 'skills', ...GROUP_IDS.map((id) => `skills ${id}`), ...ABOUT_IDS, 'whoami', 'contact', 'credits', 'ls']
 // Buttons under the terminal on phones, where typing is a hassle
 export const QUICK_COMMANDS = ['projects', 'hobbies', 'favorites', 'contact', 'help']
 export const KONAMI = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a']
@@ -32,15 +35,14 @@ export const FORTUNES = [
   'It is always DNS.',
   '99 little bugs in the code, take one down, patch it around… 127 little bugs in the code.',
 ]
-export const GROUP_IDS = skillGroups.map((g) => g.id)
 
-export const text = (...lines: (string | { text: string; tone?: Tone })[]): Output => ({
+const text = (...lines: (string | { text: string; tone?: Tone })[]): Output => ({
   kind: 'text',
   lines: lines.map((line) => (typeof line === 'string' ? { text: line } : line)),
 })
 
 // `favorites` bundles the favourite games, cars and websites
-export function sectionsFor(id: string): AboutSection[] | undefined {
+function sectionsFor(id: string): AboutSection[] | undefined {
   if (!ABOUT_IDS.includes(id)) return undefined
   const section = aboutById(id)
   if (!section) return undefined
@@ -126,10 +128,10 @@ export function run(raw: string): Output | 'clear' {
             id: 'contact',
             title: 'Contact',
             items: [
-              { label: 'kelvin.st/contact', note: 'form', href: 'https://kelvin.st/contact' },
-              { label: 'hello@kelvin.st', note: 'email', href: 'mailto:hello@kelvin.st' },
-              { label: 'linkedin.com/in/kelvinstuten', note: 'LinkedIn', href: 'https://www.linkedin.com/in/kelvinstuten' },
-              { label: 'github.com/kelvinstuten', note: 'GitHub', href: 'https://github.com/kelvinstuten' },
+              { label: 'kelvin.st/contact', note: 'form', href: '/contact' },
+              { label: EMAIL, note: 'email', href: `mailto:${EMAIL}` },
+              { label: 'linkedin.com/in/kelvinstuten', note: 'LinkedIn', href: linkedIn.href },
+              { label: 'github.com/kelvinstuten', note: 'GitHub', href: gitHub.href },
             ],
           },
         ],
@@ -163,10 +165,10 @@ export function run(raw: string): Output | 'clear' {
     case 'ping':
       return text(
         `PING ${arg || 'kelvin.st'}: 64 bytes, time=1ms`,
-        { text: 'For a real reply: hello@kelvin.st 📬', tone: 'muted' },
+        { text: `For a real reply: ${EMAIL} 📬`, tone: 'muted' },
       )
     case 'hire':
-      return text({ text: 'Great choice! 📬 hello@kelvin.st', tone: 'accent' })
+      return text({ text: `Great choice! 📬 ${EMAIL}`, tone: 'accent' })
     case 'vim':
     case 'vi':
     case 'nano':

@@ -1,7 +1,8 @@
 // Structured data (schema.org) for every page, built from the site data.
-// Only describes what is visible on the page; every app links to the Person defined in layout.tsx.
+// Only describes what is visible on the page; every page links to the Person and the WebSite of siteJsonLd.
 // Relative imports with .ts extensions so Node's test runner can load this file directly.
-import { PERSON_ID, SITE_URL, WEBSITE_ID } from './site.ts'
+import { EMAIL, PERSON_ID, SITE_TITLE, SITE_URL, SOCIALS, WEBSITE_ID } from './site.ts'
+import { skills } from './skills.ts'
 import type { Project } from './projects.ts'
 import { CONTACT_TITLE, PROJECTS_TITLE } from './pageMetadata.ts'
 import { labPages } from './lab.ts'
@@ -29,6 +30,35 @@ const app = (project: Project) => {
     operatingSystem: 'Chrome',
     offers: { '@type': 'Offer', price: 0, priceCurrency: 'EUR' },
     creator: { '@id': PERSON_ID },
+  }
+}
+
+// On every page, from the layout: the WebSite (site name) and the Person it is about
+export function siteJsonLd() {
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'WebSite',
+        '@id': WEBSITE_ID,
+        url: SITE_URL,
+        name: 'Kelvin Stuten',
+        alternateName: 'kelvin.st',
+        publisher: { '@id': PERSON_ID },
+      },
+      {
+        '@type': 'Person',
+        '@id': PERSON_ID,
+        name: 'Kelvin Stuten',
+        url: SITE_URL,
+        jobTitle: 'DevOps Tech Lead',
+        hasOccupation: { '@type': 'Occupation', name: 'DevOps Tech Lead' },
+        email: EMAIL,
+        image: `${SITE_URL}/images/kelvin-stuten-2026.jpg`,
+        sameAs: SOCIALS.map(({ href }) => href),
+        knowsAbout: skills,
+      },
+    ],
   }
 }
 
@@ -122,7 +152,7 @@ export function profilePageJsonLd() {
     '@type': 'ProfilePage',
     '@id': `${SITE_URL}/#profilepage`,
     url: SITE_URL,
-    name: 'Kelvin Stuten | DevOps Tech Lead',
+    name: SITE_TITLE,
     isPartOf: { '@id': WEBSITE_ID },
     mainEntity: { '@id': PERSON_ID },
   }

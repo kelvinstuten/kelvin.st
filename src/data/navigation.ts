@@ -3,7 +3,7 @@ export const pages = [
   { href: '/', label: 'Home' },
   { href: '/projects', label: 'Projects' },
   { href: '/lab', label: 'Lab' },
-]
+] as const
 
 /** 'page' on the page itself, 'true' on a page below it (such as /projects/pricewatchy) */
 export function currentPage(href: string, pathname: string): 'page' | 'true' | undefined {

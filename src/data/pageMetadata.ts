@@ -1,7 +1,8 @@
 // Metadata per page: title, description and its own link preview (otherwise a page inherits the homepage's).
 // Relative .ts import so Node's test runner can load this file directly.
 import type { Metadata } from 'next'
-import { LLMS_TXT_ALTERNATE, OG_IMAGE } from './site.ts'
+import { labPage } from './lab.ts'
+import { EMAIL, LLMS_TXT_ALTERNATE, OG_IMAGE } from './site.ts'
 
 type SocialImage = { url: string; width: number; height: number; alt: string }
 type Page = { path: string; title: string; description: string; image?: SocialImage }
@@ -24,9 +25,15 @@ export const PROJECTS_DESCRIPTION =
 
 export const projectsMetadata = pageMetadata({ path: '/projects', title: PROJECTS_TITLE, description: PROJECTS_DESCRIPTION })
 
+/** A page below /lab; the title in search results is the title on the page */
+export function labMetadata(slug: string, description: string) {
+  const { title, socialImage } = labPage(slug)
+  return pageMetadata({ path: `/lab/${slug}`, title: `${title} | Kelvin Stuten`, description, image: socialImage })
+}
+
 export const CONTACT_TITLE = 'Say hello!'
 export const contactMetadata = pageMetadata({
   path: '/contact',
   title: `${CONTACT_TITLE} | Kelvin Stuten`,
-  description: 'Contact Kelvin Stuten, DevOps Tech Lead: send a message with the form or write to hello@kelvin.st.',
+  description: `Contact Kelvin Stuten, DevOps Tech Lead: send a message with the form or write to ${EMAIL}.`,
 })

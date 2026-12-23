@@ -1,16 +1,16 @@
 'use client'
 
-import TerminalBar from '@/components/TerminalBar'
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from 'react'
 import { skillGroups } from '@/data/skills'
 import { aboutSections, type AboutSection } from '@/data/about'
+import TerminalBar, { Prompt } from './TerminalBar'
 import { complete, KONAMI, QUICK_COMMANDS, run, shareable, type Output, type Tone } from './terminal/commands'
 
 type Entry = { id: number; command: string; output: Output; intro?: boolean }
 
-// Delays (ms) for the CSS intro animation; see .term-* in globals.css
-
 const INTRO_COMMAND = 'skills --all'
+
+// Delays (ms) for the CSS intro animation; see .term-* in globals.css
 const TYPE_START_MS = 300
 const TYPE_DURATION_MS = 700
 const REVEAL_START_MS = TYPE_START_MS + TYPE_DURATION_MS + 250
@@ -22,17 +22,6 @@ const toneClass: Record<Tone, string> = {
   muted: 'text-white/55',
   accent: 'text-amber-300',
   error: 'text-rose-400',
-}
-
-function Prompt() {
-  return (
-    <span className="select-none whitespace-pre">
-      <span className="text-emerald-400">visitor@kelvin.st</span>
-      <span className="text-white/50">:</span>
-      <span className="text-sky-400">~</span>
-      <span className="text-white/50">$ </span>
-    </span>
-  )
 }
 
 // Keep the address in step with the last command, so copying it shares that command
@@ -266,7 +255,7 @@ export default function SkillsTerminal() {
 
   return (
     <div className="w-full max-w-4xl overflow-hidden rounded-xl bg-[color-mix(in_srgb,var(--main)_65%,black)] font-mono text-[13px] leading-relaxed shadow-lg ring-1 ring-white/10 has-[input:focus-visible]:ring-2 has-[input:focus-visible]:ring-emerald-400/70 md:text-sm">
-      <TerminalBar title="visitor@kelvin.st: ~" />
+      <TerminalBar />
 
       <div
         ref={scrollRef}

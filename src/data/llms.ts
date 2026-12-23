@@ -1,11 +1,13 @@
 // Builds /llms.txt: a short Markdown summary of the site for AI assistants (llmstxt.org format).
 // Generated from the same data as the site, so it never drifts. Relative .ts imports for Node's test runner.
-import { SITE_DESCRIPTION, SITE_URL } from './site.ts'
+import { EMAIL, SITE_DESCRIPTION, SITE_URL, SOCIALS } from './site.ts'
 import { projectsInOrder } from './projects.ts'
 import { PROJECTS_TAGLINE } from './pageMetadata.ts'
 import { labPages } from './lab.ts'
 import { aboutSections } from './about.ts'
 import { skillGroups } from './skills.ts'
+
+const [linkedIn, gitHub] = SOCIALS
 
 export function llmsTxt(): string {
   // Everything the terminal shows about Kelvin (hobbies, favourites, tools); projects have their own section above
@@ -49,9 +51,9 @@ export function llmsTxt(): string {
     '## Contact',
     '',
     `- Form: ${SITE_URL}/contact`,
-    '- Email: hello@kelvin.st',
-    '- LinkedIn: https://www.linkedin.com/in/kelvinstuten',
-    '- GitHub: https://github.com/kelvinstuten',
+    `- Email: ${EMAIL}`,
+    `- LinkedIn: ${linkedIn.href}`,
+    `- GitHub: ${gitHub.href}`,
     '',
   ]
   return lines.join('\n')

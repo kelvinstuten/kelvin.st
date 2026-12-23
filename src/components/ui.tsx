@@ -5,10 +5,14 @@ import Icon from './Icon'
 import { faArrowLeft, faArrowRight, type IconDefinition } from '@fortawesome/free-solid-svg-icons'
 
 const focus = 'focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white'
+const quietLink = `-my-3 inline-flex w-fit items-center gap-2 rounded py-3 text-sm text-white/70 transition-colors hover:text-white ${focus}`
+
+/** A link in the middle of a text */
+export const textLink = `rounded font-semibold text-white underline decoration-white/30 underline-offset-4 transition-colors hover:decoration-white ${focus}`
 
 export function BackLink({ href, children }: { href: string; children: ReactNode }) {
   return (
-    <Link href={href} className={`-my-3 inline-flex w-fit items-center gap-2 rounded py-3 text-sm text-white/70 transition-colors hover:text-white ${focus}`}>
+    <Link href={href} className={quietLink}>
       <Icon icon={faArrowLeft} className="text-xs" />
       {children}
     </Link>
@@ -91,7 +95,7 @@ export function PageNav({ back, next }: { back: { href: string; name: string }; 
   return (
     <nav aria-label="More pages" className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-t border-white/15 pt-6">
       <BackLink href={back.href}>{back.name}</BackLink>
-      <Link href={next.href} className={`-my-3 inline-flex items-center gap-2 rounded py-3 text-sm text-white/70 transition-colors hover:text-white ${focus}`}>
+      <Link href={next.href} className={quietLink}>
         {next.name}
         <Icon icon={faArrowRight} className="text-xs" />
       </Link>

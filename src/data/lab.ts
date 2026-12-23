@@ -20,6 +20,8 @@ export const labPages = [
   },
 ]
 
+export const labPage = (slug: string) => labPages.find((page) => page.slug === slug)!
+
 // The page after this one, in the order of /lab; after the last one it starts again
 export const nextLabPage = (slug: string) => labPages[(labPages.findIndex((page) => page.slug === slug) + 1) % labPages.length]
 

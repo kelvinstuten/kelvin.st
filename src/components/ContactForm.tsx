@@ -5,6 +5,8 @@ import { faPaperPlane } from '@fortawesome/free-solid-svg-icons'
 import { CONTACT_PATH, MAX, MIN_SECONDS, TRAP } from '@/data/contact'
 import { EMAIL } from '@/data/site'
 import Icon from './Icon'
+import TerminalBar, { Prompt } from './TerminalBar'
+import { textLink } from './ui'
 
 type State = { step: 'writing' | 'sending' } | { step: 'sent'; email: string } | { step: 'failed'; error?: string; mailto: string }
 
@@ -16,21 +18,48 @@ const reasons: Record<string, string> = {
 const field =
   'w-full rounded-lg bg-black/40 px-4 py-3 text-base font-normal text-white ring-1 ring-white/25 transition-shadow placeholder:text-white/50 hover:ring-white/40 focus:outline-none focus:ring-2 focus:ring-emerald-400'
 
+// The answer in the terminal style of the site. The form is out of sight by then, so take keyboard and screen reader users along
+function Sent({ email, onAgain }: { email: string; onAgain: () => void }) {
+  const box = useRef<HTMLDivElement>(null)
+  useEffect(() => box.current?.focus(), [])
+
+  return (
+    <div ref={box} tabIndex={-1} role="status" className="overflow-hidden rounded-xl bg-black/40 font-mono text-[13px] leading-relaxed ring-1 ring-white/10 focus:outline-none md:text-sm">
+      <TerminalBar />
+      <div className="grid gap-1 p-4 text-white/80">
+        <p aria-hidden>
+          <Prompt />
+          <span className="text-white">mail kelvin &lt; message.txt</span>
+        </p>
+        <p className="text-emerald-400">Thanks, your message is on its way!</p>
+        <p className="text-pretty">
+          I will write back to <strong className="break-all text-white">{email}</strong>.
+        </p>
+        <p className="text-pretty">
+          Not your address? Then{' '}
+          <button type="button" onClick={onAgain} className={`cursor-pointer ${textLink}`}>
+            send it again
+          </button>
+          .
+        </p>
+        <p aria-hidden>
+          <Prompt />
+          <span className="motion-safe:animate-pulse">▍</span>
+        </p>
+      </div>
+    </div>
+  )
+}
+
 // Sends the message to the Worker in workers/contact. Only says "sent" when the Worker says so;
 // when anything goes wrong the message stays in the form and can go out by mail instead.
 export default function ContactForm() {
   const [state, setState] = useState<State>({ step: 'writing' })
   const openedAt = useRef(0)
-  const result = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     openedAt.current = performance.now()
   }, [])
-
-  // The form is out of sight after sending: take keyboard and screen reader users along to the message that replaces it
-  useEffect(() => {
-    if (state.step === 'sent') result.current?.focus()
-  }, [state])
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -49,10 +78,10 @@ export default function ContactForm() {
         body: JSON.stringify({ name, email, message, [TRAP]: trap, seconds: (performance.now() - openedAt.current) / 1000 }),
         signal: AbortSignal.timeout(20_000),
       })
-      if (response.status === 429) error = 'limit' // from the rate limiting rule at Cloudflare, so not JSON
+      if (response.status === 429) error = 'limit' // from the rate limiting rule at Cloudflare
       const answer: { ok?: boolean; error?: string } = await response.json()
       if (response.ok && answer.ok === true) return setState({ step: 'sent', email })
-      error = answer.error
+      error ??= answer.error
     } catch {
       // No connection, no answer in time, or an answer that is not from the Worker
     }
@@ -66,18 +95,7 @@ export default function ContactForm() {
   const sending = state.step === 'sending'
   return (
     <>
-      {state.step === 'sent' && (
-        <div ref={result} tabIndex={-1} role="status" className="grid gap-2 rounded-xl bg-black/40 p-6 ring-1 ring-emerald-400/50 focus:outline-none">
-          <p className="text-2xl">Thanks, your message is on its way!</p>
-          <p className="text-pretty text-white/80">
-            I will write back to <strong className="break-all text-white">{state.email}</strong>. Not your address? Then{' '}
-            <button type="button" onClick={() => setState({ step: 'writing' })} className="cursor-pointer rounded font-semibold underline decoration-white/30 underline-offset-4 hover:decoration-white">
-              send it again
-            </button>
-            .
-          </p>
-        </div>
-      )}
+      {state.step === 'sent' && <Sent email={state.email} onAgain={() => setState({ step: 'writing' })} />}
       {/* Only hidden after sending, so "send it again" still has the text.
           method="post" matters without JavaScript: otherwise the message would end up in the address bar */}
       <form method="post" action={CONTACT_PATH} onSubmit={onSubmit} className={state.step === 'sent' ? 'hidden' : 'grid gap-5'}>
@@ -109,7 +127,7 @@ export default function ContactForm() {
           {state.step === 'failed' && (
             <p className="text-pretty rounded-lg bg-black/40 p-4 ring-1 ring-amber-300/60">
               {(state.error && reasons[state.error]) ?? 'Sorry, that did not work. Your message is still here, so you can try again.'} Or{' '}
-              <a href={state.mailto} className="rounded font-semibold underline decoration-white/30 underline-offset-4 hover:decoration-white">
+              <a href={state.mailto} className={textLink}>
                 send it with your own mail app
               </a>
               .

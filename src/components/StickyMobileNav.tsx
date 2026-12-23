@@ -70,7 +70,7 @@ export default function StickyMobileNav() {
                 aria-current={active}
                 className={`flex h-11 items-center justify-center gap-1.5 rounded-lg px-2 transition-colors ${active ? 'bg-white/15' : 'text-white/75 hover:bg-white/10'}`}
               >
-                <Icon icon={pageIcons[href as keyof typeof pageIcons]} />
+                <Icon icon={pageIcons[href]} />
                 {label}
               </Link>
             )

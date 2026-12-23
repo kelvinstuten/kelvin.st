@@ -54,5 +54,5 @@ export const skillGroups: SkillGroup[] = [
   },
 ]
 
-/** Flat list, kept for anything that just needs every skill */
+/** Every skill in one list, for the structured data */
 export const skills: string[] = skillGroups.flatMap((group) => group.skills)

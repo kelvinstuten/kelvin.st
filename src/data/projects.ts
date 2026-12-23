@@ -12,7 +12,6 @@ export type Project = {
   searchTitle: string
   /** Under the tagline. That it is a free browser extension is said once per page, in `availability` */
   description: string
-  tags: string[]
   image: string
   githubUrl: string
   storeUrl?: string
@@ -28,7 +27,6 @@ export const projects: Project[] = [
     searchTitle: 'Auto Tab Groups - group Chrome tabs automatically | Kelvin Stuten',
     description:
       'Every tab goes into the right group as soon as you open it. You only have to say once which website goes where.',
-    tags: ['Chrome extension', 'Productivity'],
     image: '/images/projects/autotabgroups.jpg',
     githubUrl: 'https://github.com/kelvinstuten/AutoTabGroups',
     storeUrl: 'https://chromewebstore.google.com/detail/iofemicojgilacoihakcpeiakpanhdfl',
@@ -42,7 +40,6 @@ export const projects: Project[] = [
     searchTitle: 'PriceWatchy - price tracker for any online store | Kelvin Stuten',
     description:
       'PriceWatchy keeps an eye on prices in any online store and shows you when one drops. Your own browser does the checking, so it also works for shops that block servers, like Albert Heijn and Zalando.',
-    tags: ['Chrome extension', 'Privacy-first', 'Price tracker'],
     image: '/images/projects/pricewatchy.jpg',
     githubUrl: 'https://github.com/kelvinstuten/PriceWatchy',
     storeUrl: 'https://chromewebstore.google.com/detail/fhpepjgenabajhnfbcbpffohmfhjejkc',
@@ -55,7 +52,6 @@ export const projects: Project[] = [
     searchTitle: 'QuickWatchPiP - Twitch and YouTube in a floating window | Kelvin Stuten',
     description:
       'Your favourite Twitch streams, YouTube videos and Spotify music float on top of everything while you do something else. A number on the icon tells you when a streamer goes live.',
-    tags: ['Chrome extension', 'Twitch · YouTube · Spotify'],
     image: '/images/projects/quickwatchpip.jpg',
     githubUrl: 'https://github.com/kelvinstuten/QuickWatchPiP',
   },

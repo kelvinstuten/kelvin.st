@@ -60,22 +60,22 @@ export default function ProjectsPage() {
   const [featured, ...others] = projectsInOrder
   return (
     <PageTransition>
-    <div className="grid w-full max-w-5xl gap-6">
-      <JsonLd data={projectsJsonLd(projects)} />
-      <section className="grid gap-2" aria-labelledby="projects-heading">
-        <h1 id="projects-heading" className="text-3xl md:text-4xl 2xl:text-5xl">
-          Projects
-        </h1>
-        <p className="text-pretty text-lg md:text-xl 2xl:text-2xl">Browser extensions I built because they are handy in my own day-to-day work.</p>
-        <p className="text-white/70">{PROJECTS_TAGLINE}</p>
-      </section>
-      <ProjectCard project={featured} />
-      <div className="grid gap-6 md:grid-cols-2">
-        {others.map((project) => (
-          <ProjectCard key={project.slug} project={project} />
-        ))}
+      <div className="grid w-full max-w-5xl gap-6">
+        <JsonLd data={projectsJsonLd(projects)} />
+        <section className="grid gap-2" aria-labelledby="projects-heading">
+          <h1 id="projects-heading" className="text-3xl md:text-4xl 2xl:text-5xl">
+            Projects
+          </h1>
+          <p className="text-pretty text-lg md:text-xl 2xl:text-2xl">Browser extensions I built because they are handy in my own day-to-day work.</p>
+          <p className="text-white/70">{PROJECTS_TAGLINE}</p>
+        </section>
+        <ProjectCard project={featured} />
+        <div className="grid gap-6 md:grid-cols-2">
+          {others.map((project) => (
+            <ProjectCard key={project.slug} project={project} />
+          ))}
+        </div>
       </div>
-    </div>
     </PageTransition>
   )
 }
