@@ -40,7 +40,7 @@ export default async function ProjectPage({ params }: Props) {
 
   return (
     <PageTransition>
-      <article className="@container grid w-full gap-12">
+      <article className="@container grid gap-12">
         <JsonLd data={projectJsonLd(project)} />
 
         <header className="grid gap-6">

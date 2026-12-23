@@ -60,7 +60,7 @@ export default function ProjectsPage() {
   const [featured, ...others] = projectsInOrder
   return (
     <PageTransition>
-      <div className="grid w-full max-w-5xl gap-6">
+      <div className="grid gap-6">
         <JsonLd data={projectsJsonLd(projects)} />
         <section className="grid gap-2" aria-labelledby="projects-heading">
           <h1 id="projects-heading" className="text-3xl md:text-4xl 2xl:text-5xl">

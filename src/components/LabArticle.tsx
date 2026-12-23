@@ -13,7 +13,7 @@ export default function LabArticle({ slug, intro, source, children }: Props) {
   const next = nextLabPage(slug)
   return (
     <PageTransition>
-      <article className="@container grid w-full max-w-4xl gap-12">
+      <article className="@container grid gap-12">
         <JsonLd data={labJsonLd(slug)} />
         <div className="grid gap-6">
           <BackLink href="/lab">Lab</BackLink>

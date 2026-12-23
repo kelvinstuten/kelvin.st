@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 export default function Home() {
   return (
     <PageTransition>
-      <div className="mx-auto grid w-full max-w-4xl">
+      <div className="grid">
         <JsonLd data={profilePageJsonLd()} />
         <section className="grid gap-2 mb-5 md:mb-10" aria-labelledby="intro-heading">
           <h1 id="intro-heading" className="text-3xl md:text-4xl 2xl:text-5xl">Hi, I&apos;m Kelvin!</h1>

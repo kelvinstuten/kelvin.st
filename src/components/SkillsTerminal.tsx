@@ -254,7 +254,7 @@ export default function SkillsTerminal() {
   }
 
   return (
-    <div className="w-full max-w-4xl overflow-hidden rounded-xl bg-[color-mix(in_srgb,var(--main)_65%,black)] font-mono text-[13px] leading-relaxed shadow-lg ring-1 ring-white/10 has-[input:focus-visible]:ring-2 has-[input:focus-visible]:ring-emerald-400/70 md:text-sm">
+    <div className="overflow-hidden rounded-xl bg-[color-mix(in_srgb,var(--main)_65%,black)] font-mono text-[13px] leading-relaxed shadow-lg ring-1 ring-white/10 has-[input:focus-visible]:ring-2 has-[input:focus-visible]:ring-emerald-400/70 md:text-sm">
       <TerminalBar />
 
       <div

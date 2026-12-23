@@ -60,10 +60,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <SidebarToggle />
               <Sidebar />
             </header>
+            {/* One column in the middle, as wide on every page */}
             <main
               id="content"
               tabIndex={-1}
-              className="custom-main grid flex-1 grid-cols-[minmax(0,64rem)] place-content-center px-5 py-10 outline-none min-[400px]:px-6 md:basis-8/12 md:p-10 xl:p-12 2xl:basis-9/12"
+              className="custom-main grid flex-1 grid-cols-[minmax(0,56rem)] place-content-center px-5 py-10 outline-none min-[400px]:px-6 md:basis-8/12 md:p-10 xl:p-12 2xl:basis-9/12"
             >
               <MovingBackground />
               {children}

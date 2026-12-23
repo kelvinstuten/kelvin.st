@@ -69,7 +69,7 @@ const backdrops: Record<string, string> = {
 export default function LabPage() {
   return (
     <PageTransition>
-      <div className="@container grid w-full max-w-5xl gap-8">
+      <div className="@container grid gap-8">
         <JsonLd data={labJsonLd()} />
         <PageHeader title="Lab">
           <p>How I build and run my site, and what I try out at home.</p>

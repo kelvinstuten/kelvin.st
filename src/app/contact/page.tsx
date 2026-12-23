@@ -11,7 +11,7 @@ export const metadata = contactMetadata
 export default function ContactPage() {
   return (
     <PageTransition>
-      <div className="mx-auto grid w-full max-w-4xl gap-8">
+      <div className="grid gap-8">
         <JsonLd data={contactJsonLd()} />
         <PageHeader title={CONTACT_TITLE}>
           <p>Got a question, an idea or want to work together? Or just want to say hi? Your message goes straight to my inbox.</p>
