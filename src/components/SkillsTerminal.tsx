@@ -1,5 +1,6 @@
 'use client'
 
+import TerminalBar from '@/components/TerminalBar'
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from 'react'
 import { skillGroups } from '@/data/skills'
 import { aboutSections, type AboutSection } from '@/data/about'
@@ -265,12 +266,7 @@ export default function SkillsTerminal() {
 
   return (
     <div className="w-full max-w-4xl overflow-hidden rounded-xl bg-[color-mix(in_srgb,var(--main)_65%,black)] font-mono text-[13px] leading-relaxed shadow-lg ring-1 ring-white/10 has-[input:focus-visible]:ring-2 has-[input:focus-visible]:ring-emerald-400/70 md:text-sm">
-      <div className="flex items-center gap-2 border-b border-white/10 bg-white/5 px-4 py-2.5" aria-hidden>
-        <span className="h-3 w-3 rounded-full bg-rose-400/80" />
-        <span className="h-3 w-3 rounded-full bg-amber-300/80" />
-        <span className="h-3 w-3 rounded-full bg-emerald-400/80" />
-        <span className="ml-2 text-xs text-white/50">visitor@kelvin.st: ~</span>
-      </div>
+      <TerminalBar title="visitor@kelvin.st: ~" />
 
       <div
         ref={scrollRef}

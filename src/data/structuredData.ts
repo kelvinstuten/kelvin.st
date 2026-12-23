@@ -3,7 +3,7 @@
 // Relative imports with .ts extensions so Node's test runner can load this file directly.
 import { PERSON_ID, SITE_URL, WEBSITE_ID } from './site.ts'
 import type { Project } from './projects.ts'
-import { PROJECTS_TITLE } from './pageMetadata.ts'
+import { CONTACT_TITLE, PROJECTS_TITLE } from './pageMetadata.ts'
 import { labPages } from './lab.ts'
 
 const PROJECTS_URL = `${SITE_URL}/projects`
@@ -93,6 +93,25 @@ export function labJsonLd(slug?: string) {
           { '@type': 'CollectionPage', '@id': `${url}#page`, name: 'Lab | Kelvin Stuten', hasPart: labPages.map((p) => ({ '@id': `${LAB_URL}/${p.slug}#article` })), ...shared },
           breadcrumb(url, ['Lab', url]),
         ],
+  }
+}
+
+export function contactJsonLd() {
+  const url = `${SITE_URL}/contact`
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'ContactPage',
+        '@id': `${url}#page`,
+        url,
+        name: CONTACT_TITLE,
+        isPartOf: { '@id': WEBSITE_ID },
+        about: { '@id': PERSON_ID },
+        breadcrumb: { '@id': `${url}#breadcrumb` },
+      },
+      breadcrumb(url, ['Contact', url]),
+    ],
   }
 }
 

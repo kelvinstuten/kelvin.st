@@ -11,6 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...projectsInOrder.map(({ slug }) => ({ url: `${SITE_URL}/projects/${slug}`, priority: 0.8 })),
     { url: `${SITE_URL}/lab`, priority: 0.6 },
     ...labPages.map(({ slug }) => ({ url: `${SITE_URL}/lab/${slug}`, priority: 0.6 })),
+    { url: `${SITE_URL}/contact`, priority: 0.5 },
     // Summary for AI assistants; listed so crawlers that follow the sitemap find it too
     { url: `${SITE_URL}/llms.txt`, priority: 0.5 },
   ]

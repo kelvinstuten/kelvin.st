@@ -1,6 +1,8 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import Icon from '@/components/Icon'
+import MissingPath from '@/components/MissingPath'
+import TerminalBar from '@/components/TerminalBar'
 import { faRotateLeft } from '@fortawesome/free-solid-svg-icons'
 
 export const metadata: Metadata = {
@@ -19,16 +21,16 @@ export default function NotFound() {
         </p>
       </div>
 
-      <pre
-        aria-hidden
-        className="whitespace-pre-wrap break-words rounded-xl bg-black/30 p-4 font-mono text-xs leading-relaxed text-white/80 ring-1 ring-white/10 md:text-sm"
-      >
-        <span className="text-emerald-400">kelvin@st</span>:<span className="text-sky-400">~</span>$ kubectl get page
-        {'\n'}
-        <span className="text-rose-400">Error from server (NotFound)</span>: pages &quot;this-one&quot; not found
-        {'\n'}
-        <span className="text-emerald-400">kelvin@st</span>:<span className="text-sky-400">~</span>$ <span className="animate-pulse">▍</span>
-      </pre>
+      <div aria-hidden className="overflow-hidden rounded-xl bg-black/30 font-mono ring-1 ring-white/10">
+        <TerminalBar title="visitor@kelvin.st: ~" />
+        <pre className="whitespace-pre-wrap break-words p-4 text-xs leading-relaxed text-white/80 md:text-sm">
+          <span className="text-emerald-400">visitor@kelvin.st</span>:<span className="text-sky-400">~</span>$ kubectl get page <MissingPath />
+          {'\n'}
+          <span className="text-rose-400">Error from server (NotFound)</span>: pages &quot;<MissingPath />&quot; not found
+          {'\n'}
+          <span className="text-emerald-400">visitor@kelvin.st</span>:<span className="text-sky-400">~</span>$ <span className="animate-pulse">▍</span>
+        </pre>
+      </div>
 
       <Link
         href="/"

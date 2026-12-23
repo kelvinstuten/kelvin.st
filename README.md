@@ -11,6 +11,7 @@ The personal website of Kelvin Stuten, DevOps Tech Lead, live at **[kelvin.st](h
 - **Hidden until you ask**: hobbies, favourites and tools only appear through a command, but are in the HTML so search engines can still read them.
 - **Projects**: my browser extensions at [/projects](https://kelvin.st/projects), each with its own page: screenshots, how it works under the hood and what happens with your data.
 - **Lab**: how this site grew since 2023, the DevOps behind it and the apps I try out in my homelab, at [/lab](https://kelvin.st/lab).
+- **Say hello**: a contact form at [/contact](https://kelvin.st/contact), with spam protection that visitors never notice. A small Cloudflare Worker mails the message to me, see [workers/contact](workers/contact).
 - **Menu in reach**: Home, Projects and Lab sit in the sidebar under my name; on phones a small menu bar slides in once you scroll past it.
 - **Collapsible sidebar**: the arrow on its edge folds the sidebar to icons on tablet and desktop, and the site remembers your choice. Open, it adapts to the height of the window, and so do the text and spacing of every page. On phones the profile fills the first screen.
 - **Moving background**: thin lines drift slowly behind every page and bend around the mouse. Every visit gets one of six patterns at random, from height lines to dunes, and keeps it from page to page.
@@ -53,7 +54,7 @@ Then open http://localhost:3000.
 | `npm start` | Serve the production build |
 | `npm run lint` | ESLint |
 | `npm run typecheck` | TypeScript type check |
-| `npm test` | Unit tests: terminal commands, backgrounds, projects data and the menu |
+| `npm test` | Unit tests: terminal commands, backgrounds, projects data, the menu and the contact form |
 
 ## Changing the content
 
@@ -65,6 +66,7 @@ Then open http://localhost:3000.
 | Menu pages | `src/data/navigation.ts` |
 | Terminal commands, their buttons, shareable links and the `help` text | `src/components/terminal/commands.ts` |
 | Intro text | `src/app/page.tsx` |
+| Limits of the contact form | `src/data/contact.ts` |
 | Photo and social links | `src/components/sidebar.tsx` |
 | Title, description and structured data for search engines | `src/app/layout.tsx` |
 
@@ -78,6 +80,7 @@ src/
     projects/page.tsx the projects page: one featured card, the rest in a grid, each with its install button
     projects/[slug]/  a page per project
     lab/              behind the scenes: how this site is built, its DevOps, and the homelab
+    contact/          the contact form; the script that sends the mail is in workers/contact
     not-found.tsx     the 404 page ("This page got lost in the pipeline")
     manifest.ts       web app manifest: name, colours and icons for a home screen
     sitemap.ts        sitemap.xml

@@ -27,7 +27,7 @@ const upkeep = [
   },
   {
     title: 'Security',
-    text: 'There is no login, database or form, so there is not much to break into. Packages cannot run scripts while they install, and security headers limit what your browser can load.',
+    text: 'There is no login or database, so there is not much to break into. The contact form runs apart from the site, in a small script at Cloudflare that can only send mail to me. Packages cannot run scripts while they install, and security headers limit what your browser can load.',
   },
   {
     title: 'Few packages',

@@ -1,7 +1,8 @@
 import Image from 'next/image'
+import Link from 'next/link'
 import { faEnvelope } from '@fortawesome/free-solid-svg-icons'
 import { faGithub, faInstagram, faLinkedin } from '@fortawesome/free-brands-svg-icons'
-import { EMAIL, SOCIALS } from '@/data/site'
+import { SOCIALS } from '@/data/site'
 import Icon from './Icon'
 import SidebarNav from './SidebarNav'
 import ThemeToggle from './ThemeToggle'
@@ -58,10 +59,10 @@ export default function Sidebar() {
       <div className={section}>
         <p className="sidebar-hello mb-2 text-center uppercase mini:sr-only">or say hello!</p>
         <p className="grid place-content-center font-bold">
-          <a className={sidebarItem} href={`mailto:${EMAIL}`}>
+          <Link className={sidebarItem} href="/contact">
             <Icon className="text-3xl" icon={faEnvelope} />
-            <span className={sidebarLabel}>E-mail</span>
-          </a>
+            <span className={sidebarLabel}>Contact</span>
+          </Link>
         </p>
       </div>
       {/* Folded, the photo is too small for the button */}

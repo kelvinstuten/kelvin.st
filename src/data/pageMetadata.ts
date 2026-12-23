@@ -23,3 +23,10 @@ export const PROJECTS_DESCRIPTION =
   'Free browser tools by Kelvin Stuten that run on your device: Auto Tab Groups, PriceWatchy and QuickWatchPiP. No account. No server. No tracking.'
 
 export const projectsMetadata = pageMetadata({ path: '/projects', title: PROJECTS_TITLE, description: PROJECTS_DESCRIPTION })
+
+export const CONTACT_TITLE = 'Say hello!'
+export const contactMetadata = pageMetadata({
+  path: '/contact',
+  title: `${CONTACT_TITLE} | Kelvin Stuten`,
+  description: 'Contact Kelvin Stuten, DevOps Tech Lead: send a message with the form or write to hello@kelvin.st.',
+})

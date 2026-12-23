@@ -126,6 +126,7 @@ export function run(raw: string): Output | 'clear' {
             id: 'contact',
             title: 'Contact',
             items: [
+              { label: 'kelvin.st/contact', note: 'form', href: 'https://kelvin.st/contact' },
               { label: 'hello@kelvin.st', note: 'email', href: 'mailto:hello@kelvin.st' },
               { label: 'linkedin.com/in/kelvinstuten', note: 'LinkedIn', href: 'https://www.linkedin.com/in/kelvinstuten' },
               { label: 'github.com/kelvinstuten', note: 'GitHub', href: 'https://github.com/kelvinstuten' },
