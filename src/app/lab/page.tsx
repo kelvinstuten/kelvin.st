@@ -12,7 +12,7 @@ import { AppChip, PageHeader } from '@/components/ui'
 
 export const metadata = pageMetadata({
   path: '/lab',
-  title: 'Kelvin Stuten | Lab',
+  title: 'Lab | Kelvin Stuten',
   description: 'Kelvin Stuten on how things work behind the scenes: how this site is built, the DevOps behind it, and a homelab on Kubernetes.',
   image: labPages[0].socialImage,
 })
@@ -72,7 +72,7 @@ export default function LabPage() {
       <div className="@container grid w-full max-w-5xl gap-8">
         <JsonLd data={labJsonLd()} />
         <PageHeader title="Lab">
-          <p>How I build and run this site, and what I try out at home.</p>
+          <p>How I build and run my site, and what I try out at home.</p>
         </PageHeader>
         <ul className="grid grid-cols-1 gap-6">
           {labPages.map(({ slug, title, summary }) => (

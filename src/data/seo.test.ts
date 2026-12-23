@@ -63,7 +63,7 @@ describe('/projects link preview', () => {
   const twitter = projectsMetadata.twitter as { card: string; title: string; description: string }
 
   it('has its own title, address and description, not the homepage ones', () => {
-    assert.equal(PROJECTS_TITLE, 'Kelvin Stuten | Projects')
+    assert.equal(PROJECTS_TITLE, 'Projects | Kelvin Stuten')
     assert.equal(projectsMetadata.title, PROJECTS_TITLE)
     assert.equal(og.url, '/projects')
     for (const preview of [og, twitter]) {

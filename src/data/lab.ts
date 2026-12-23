@@ -2,21 +2,21 @@
 export const labPages = [
   {
     slug: 'how-this-site-is-built',
-    title: 'Then and now',
+    title: 'From solo to duo',
     summary: 'My homepage from 2023 next to the one from today, and what happened in between.',
     socialImage: { url: '/images/lab/site-social.jpg', width: 1280, height: 640, alt: 'The homepage of kelvin.st in 2023 and in 2026' },
   },
   {
     slug: 'devops',
     title: 'The DevOps behind this site',
-    summary: 'What happens between a git push and the live site, with GitHub, Vercel and Cloudflare.',
+    summary: 'What happens when I push a change to this site, with GitHub, Vercel and Cloudflare.',
     socialImage: { url: '/images/lab/devops-social.jpg', width: 1280, height: 640, alt: 'A terminal where git push starts six checks, and kelvin.st goes live' },
   },
   {
     slug: 'homelab',
-    title: 'My homelab',
-    summary: 'Kubernetes at home, where I try out apps like Home Assistant, Immich and local AI.',
-    socialImage: { url: '/images/lab/homelab-social.jpg', width: 1280, height: 640, alt: 'The apps Kelvin Stuten tried out in a homelab' },
+    title: 'Kubernetes playground at home',
+    summary: 'My homelab, where I try out apps like Home Assistant, Immich and local AI.',
+    socialImage: { url: '/images/lab/homelab-social.jpg', width: 1280, height: 640, alt: 'The apps Kelvin Stuten uses and tried out in a homelab' },
   },
 ]
 
@@ -57,7 +57,7 @@ export const dailyApps = [
     name: 'Pi-hole + Unbound',
     apps: ['Pi-hole', 'Unbound'],
     color: '#fda4af',
-    text: 'Pi-hole blocks ads and trackers for every device at home. Unbound looks up the rest itself, so no DNS provider sees the full list of sites.',
+    text: 'Pi-hole blocks ads and trackers for every device in my house. Unbound looks up the rest itself, so no DNS provider gets to see the full list of sites.',
     figures: [
       { figure: '85,449', text: 'lookups in a day' },
       { figure: '12.2%', text: 'of them blocked' },
@@ -68,7 +68,7 @@ export const dailyApps = [
     name: 'P1 Monitor',
     apps: ['P1 Monitor'],
     color: '#fcd34d',
-    text: 'Reads the smart meter, so I can see what the house uses right now and what that costs.',
+    text: 'Reads my smart meter, so I can see what the house uses right now and what that costs me.',
     figures: [
       { figure: '7.7 kWh', text: 'electricity in a day' },
       { figure: '2.4 m³', text: 'gas in a day' },
@@ -79,28 +79,28 @@ export const dailyApps = [
     name: 'Immich',
     apps: ['Immich', 'Photo search in Immich'],
     color: '#6ee7b7',
-    text: 'All my photos and videos, on my own server. Type "beach" and it finds them.',
+    text: 'All my photos and videos are on my own server. I type "beach" and it finds them.',
     figures: [],
   },
   {
     name: 'Homebridge',
     apps: ['Homebridge'],
     color: '#fdba74',
-    text: 'Puts devices without Apple Home support in the Home app anyway.',
+    text: 'With this, devices that do not support Apple Home still show up in my Home app.',
     figures: [],
   },
   {
     name: 'Syncthing',
     apps: ['Syncthing'],
     color: '#7dd3fc',
-    text: 'Keeps folders the same on all my devices, without a cloud in between.',
+    text: 'Keeps my folders the same on all my devices, without needing a cloud.',
     figures: [],
   },
   {
     name: 'Zerobyte',
     apps: ['Zerobyte'],
     color: '#c4b5fd',
-    text: 'Makes my backups, on a schedule.',
+    text: 'Makes my backups on a schedule.',
     figures: [],
   },
 ]

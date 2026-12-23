@@ -27,6 +27,7 @@ const app = (project: Project) => {
     sameAs: [project.githubUrl, project.storeUrl].filter(Boolean),
     applicationCategory: 'BrowserApplication',
     operatingSystem: 'Chrome',
+    offers: { '@type': 'Offer', price: 0, priceCurrency: 'EUR' },
     creator: { '@id': PERSON_ID },
   }
 }
@@ -41,7 +42,7 @@ export function projectJsonLd(project: Project) {
         '@type': 'WebPage',
         '@id': `${url}#page`,
         url,
-        name: `Kelvin Stuten | ${project.name}`,
+        name: project.searchTitle,
         isPartOf: { '@id': WEBSITE_ID },
         author: { '@id': PERSON_ID },
         breadcrumb: { '@id': `${url}#breadcrumb` },
@@ -89,7 +90,7 @@ export function labJsonLd(slug?: string) {
           breadcrumb(url, ['Lab', LAB_URL], [page.title, url]),
         ]
       : [
-          { '@type': 'CollectionPage', '@id': `${url}#page`, name: 'Kelvin Stuten | Lab', hasPart: labPages.map((p) => ({ '@id': `${LAB_URL}/${p.slug}#article` })), ...shared },
+          { '@type': 'CollectionPage', '@id': `${url}#page`, name: 'Lab | Kelvin Stuten', hasPart: labPages.map((p) => ({ '@id': `${LAB_URL}/${p.slug}#article` })), ...shared },
           breadcrumb(url, ['Lab', url]),
         ],
   }

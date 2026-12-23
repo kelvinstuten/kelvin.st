@@ -16,10 +16,10 @@ export function pageMetadata({ path, title, description, image = OG_IMAGE }: Pag
   }
 }
 
-export const PROJECTS_TITLE = 'Kelvin Stuten | Projects'
+export const PROJECTS_TITLE = 'Projects | Kelvin Stuten'
 // Brand line at the top of the projects page, also used in llms.txt
-export const PROJECTS_TAGLINE = 'Browser tools that run on your device. No account. No server. No tracking.'
+export const PROJECTS_TAGLINE = 'Free browser tools that run on your device. No account. No server. No tracking.'
 export const PROJECTS_DESCRIPTION =
-  'Browser tools by Kelvin Stuten that run on your device: Auto Tab Groups, PriceWatchy and QuickWatchPiP. No account. No server. No tracking.'
+  'Free browser tools by Kelvin Stuten that run on your device: Auto Tab Groups, PriceWatchy and QuickWatchPiP. No account. No server. No tracking.'
 
 export const projectsMetadata = pageMetadata({ path: '/projects', title: PROJECTS_TITLE, description: PROJECTS_DESCRIPTION })

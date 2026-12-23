@@ -62,9 +62,17 @@ describe("what's new", () => {
 })
 
 describe('search descriptions', () => {
+  it('say right away what each project is', () => {
+    for (const { slug, name, searchTitle } of projects) {
+      const { availability, metaDescription } = projectDetails[slug]
+      for (const text of [availability, metaDescription]) assert.ok(text.startsWith('Free browser extension'), text)
+      assert.ok(searchTitle.startsWith(`${name} - `) && searchTitle.endsWith(' | Kelvin Stuten'), searchTitle)
+    }
+  })
+
   it('are short enough for search results', () => {
-    for (const { slug, description } of projects) {
-      const text = projectDetails[slug].metaDescription ?? description
+    for (const { slug } of projects) {
+      const text = projectDetails[slug].metaDescription
       assert.ok(text.length <= 160, `${slug}: ${text.length} characters`)
     }
   })

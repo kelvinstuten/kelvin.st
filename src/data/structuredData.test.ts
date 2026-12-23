@@ -3,6 +3,7 @@ import { describe, it } from 'node:test'
 import assert from 'node:assert/strict'
 import { projects } from './projects.ts'
 import { labPages } from './lab.ts'
+import { projectDetails } from './projectDetails.ts'
 import { profilePageJsonLd, projectJsonLd, projectsJsonLd, labJsonLd } from './structuredData.ts'
 import { PERSON_ID, SITE_URL, WEBSITE_ID } from './site.ts'
 
@@ -24,7 +25,9 @@ describe('projects structured data', () => {
   it('only uses text that is visible on the page', () => {
     for (const [i, app] of ofType('SoftwareApplication').entries()) {
       assert.equal(app.description, projects[i].description)
-      assert.equal('offers' in app || 'aggregateRating' in app, false)
+      assert.match(projectDetails[projects[i].slug].availability, /^Free\b/)
+      assert.equal((app.offers as { price: number }).price, 0)
+      assert.equal('aggregateRating' in app, false)
     }
   })
 

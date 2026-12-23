@@ -66,8 +66,8 @@ export default function ProjectsPage() {
         <h1 id="projects-heading" className="text-3xl md:text-4xl 2xl:text-5xl">
           Projects
         </h1>
-        <p className="text-lg md:text-xl 2xl:text-2xl">{PROJECTS_TAGLINE}</p>
-        <p className="text-white/70">No data is ever sent to me.</p>
+        <p className="text-pretty text-lg md:text-xl 2xl:text-2xl">Browser extensions I built because they are handy in my own day-to-day work.</p>
+        <p className="text-white/70">{PROJECTS_TAGLINE}</p>
       </section>
       <ProjectCard project={featured} />
       <div className="grid gap-6 md:grid-cols-2">

@@ -25,7 +25,7 @@ export function llmsTxt(): string {
     '',
     '## Projects',
     '',
-    ...projectsInOrder.map((p) => `- [${p.name}](${SITE_URL}/projects/${p.slug}): ${p.description}${p.storeUrl ? ` Install: ${p.storeUrl}` : ''} Source: ${p.githubUrl}`),
+    ...projectsInOrder.map((p) => `- [${p.name}](${SITE_URL}/projects/${p.slug}): Browser extension. ${p.description}${p.storeUrl ? ` Install: ${p.storeUrl}` : ''} Source: ${p.githubUrl}`),
     '',
     '## Lab',
     '',

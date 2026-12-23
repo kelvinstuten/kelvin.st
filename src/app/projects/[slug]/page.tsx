@@ -24,8 +24,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!project) return {}
   return pageMetadata({
     path: `/projects/${slug}`,
-    title: `Kelvin Stuten | ${project.name}`,
-    description: projectDetails[slug].metaDescription ?? project.description,
+    title: project.searchTitle,
+    description: projectDetails[slug].metaDescription,
     image: { url: projectDetails[slug].socialImage, width: 1280, height: 640, alt: project.name },
   })
 }
@@ -97,11 +97,11 @@ export default async function ProjectPage({ params }: Props) {
           ))}
         </section>
 
-        <Block title="Under the hood" intro="What was tricky to build.">
+        <Block title="Under the hood">
           <Rows items={details.challenges.map(({ problem, solution }) => ({ title: problem, text: solution }))} />
         </Block>
 
-        <Block title="Your data" intro="No account, no server, no tracking. Nothing is ever sent to me.">
+        <Block title="Your data" intro="Nothing is ever sent to me.">
           <dl className="grid gap-6 @2xl:grid-cols-3 @2xl:gap-8">
             {details.privacy.map(({ label, text }) => (
               <div key={label} className="grid content-start gap-1 border-t-2 pt-3" style={{ borderColor: details.accent }}>

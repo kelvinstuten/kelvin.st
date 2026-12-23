@@ -11,7 +11,7 @@ const next = nextLabPage('devops')
 
 export const metadata = pageMetadata({
   path: '/lab/devops',
-  title: `Kelvin Stuten | ${page.title}`,
+  title: `${page.title} | Kelvin Stuten`,
   description: 'How kelvin.st goes from a git push to live: checks in GitHub Actions, builds on Vercel, Cloudflare in front and updates from Dependabot.',
   image: page.socialImage,
 })
@@ -19,19 +19,19 @@ export const metadata = pageMetadata({
 const upkeep = [
   {
     title: 'Updates',
-    text: 'Dependabot looks for new versions every week and opens a pull request. They have to be at least three days old, and I decide what goes in.',
+    text: 'Every week Dependabot opens a pull request with new versions. They have to be at least three days old, and then I decide what goes in.',
   },
   {
     title: 'Going back',
-    text: 'Vercel keeps the previous version. If something turns out to be wrong, I can put that one back without a new build.',
+    text: 'If I break something, the previous version can go right back. Vercel still has it, so it does not need a new build.',
   },
   {
     title: 'Security',
-    text: 'There is no login, database or form, so there is not much to attack. Packages cannot run scripts while they install, and security headers limit what the browser is allowed to load.',
+    text: 'There is no login, database or form, so there is not much to break into. Packages cannot run scripts while they install, and security headers limit what your browser can load.',
   },
   {
     title: 'Few packages',
-    text: 'The terminal, the slider and the page transitions are built with what React and the browser already have. That also means fewer updates.',
+    text: 'The terminal, the slider and the page transitions only use what React and the browser already have. That saves me some updates too.',
   },
 ]
 
@@ -43,7 +43,7 @@ export default function DevOpsPage() {
         <div className="grid gap-6">
           <BackLink href="/lab">Lab</BackLink>
           <PageHeader title={page.title}>
-            <p>DevOps is my job, so my own site runs on a pipeline too. I push to main, and the rest happens by itself.</p>
+            <p>DevOps is my job, so of course my own site has a pipeline too. I push to main and the rest happens by itself.</p>
           </PageHeader>
           <ButtonLink href="https://github.com/kelvinstuten/kelvin.st/tree/main/.github" icon={faGithub}>
             See the workflow

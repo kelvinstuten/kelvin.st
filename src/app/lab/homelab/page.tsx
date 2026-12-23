@@ -6,14 +6,15 @@ import JsonLd from '@/components/JsonLd'
 import PageTransition from '@/components/PageTransition'
 import { AppChip, BackLink, Block, ButtonLink, PageHeader, PageNav } from '@/components/ui'
 
+const page = labPages.find(({ slug }) => slug === 'homelab')!
+const next = nextLabPage('homelab')
+
 export const metadata = pageMetadata({
   path: '/lab/homelab',
-  title: 'Kelvin Stuten | Homelab',
-  description: 'The homelab of Kelvin Stuten: Kubernetes at home, and the apps tried out on it, from smart home and photos to local AI.',
-  image: labPages.find(({ slug }) => slug === 'homelab')!.socialImage,
+  title: `${page.title} | Kelvin Stuten`,
+  description: 'The homelab of Kelvin Stuten: Kubernetes at home, and the apps used and tried out on it, from smart home and photos to local AI.',
+  image: page.socialImage,
 })
-
-const next = nextLabPage('homelab')
 
 // The rest: everything that is not already shown under the daily apps
 const daily = dailyApps.flatMap(({ apps }) => apps)
@@ -26,8 +27,8 @@ export default function HomelabPage() {
         <JsonLd data={labJsonLd('homelab')} />
         <div className="grid gap-6">
           <BackLink href="/lab">Lab</BackLink>
-          <PageHeader title="My homelab">
-            <p>My Kubernetes setup at home, where I try out a lot of apps. Some I use every day, others were just to see how they work.</p>
+          <PageHeader title={page.title}>
+            <p>This is my homelab, where I try out a lot of apps. Some I use every day, others I just wanted to see working.</p>
           </PageHeader>
           <ButtonLink href="https://github.com/kelvinstuten/kubernetes-homelab-examples" icon={faGithub}>
             See the configuration
@@ -62,7 +63,7 @@ export default function HomelabPage() {
           </ul>
         </Block>
 
-        <Block title="What else I have tried (and many more)">
+        <Block title="Other apps I use or have tried (and many more)">
           <ul className="grid gap-2">
             {otherGroups.map(({ name, what, color, apps }) => (
               <li key={name} className="grid gap-3 rounded-xl bg-black/25 p-4 ring-1 ring-white/10 sm:grid-cols-[13rem_1fr] sm:items-center">

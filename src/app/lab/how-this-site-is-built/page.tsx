@@ -8,11 +8,13 @@ import JsonLd from '@/components/JsonLd'
 import PageTransition from '@/components/PageTransition'
 import { BackLink, Block, ButtonLink, PageHeader, PageNav, Rows } from '@/components/ui'
 
+const page = labPages.find(({ slug }) => slug === 'how-this-site-is-built')!
+
 export const metadata = pageMetadata({
   path: '/lab/how-this-site-is-built',
-  title: 'Kelvin Stuten | Then and now',
+  title: `${page.title} | Kelvin Stuten`,
   description: 'How Kelvin Stuten built kelvin.st: by hand since 2023, later with AI. About speed, SEO, structured data and accessibility.',
-  image: labPages.find(({ slug }) => slug === 'how-this-site-is-built')!.socialImage,
+  image: page.socialImage,
 })
 
 // Everything below comes from the git history of this site
@@ -30,54 +32,54 @@ const history = [
     when: 'August 2023',
     commit: '6efdeb9',
     message: 'initial website added',
-    text: 'The first version. The design, the CSS and the two columns are done by hand. I wanted to rank well on Google, so it had a sitemap from day one.',
+    text: 'My first version. I did the design, the CSS and the two columns by hand, and there was a sitemap from day one.',
   },
   {
     when: 'April 2024',
     commit: '7615fb9',
     message: 'Create dependabot.yml',
-    text: 'Since then I get a pull request when a package has an update, and I decide whether it goes in.',
+    text: 'Ever since, I get a pull request when a package has an update.',
   },
   {
     when: 'May 2026',
     commit: 'a65918d',
     message: 'Add dark/light mode support with next-themes integration',
-    text: 'A dark and a light theme. The site follows your device, unless you choose one yourself.',
+    text: 'A dark and a light theme. The site follows your device, unless you pick one yourself.',
   },
   {
     when: 'November 2026',
     commit: '2c9c628',
     message: 'feat: interactive skills terminal, SEO headings and full-height layout',
-    text: 'My skills used to be one long list. Together with Claude I turned them into a terminal you can type in.',
+    text: 'My skills used to be one long list. Claude and I turned them into a terminal you can type in.',
   },
   {
     when: 'December 2026',
     commit: '4766137',
     message: 'feat: add projects page with project cards and sidebar navigation',
-    text: 'The browser extensions I make got their own place on the site.',
+    text: 'My browser extensions got their own page.',
   },
 ]
 
 const seo = [
   {
     title: 'Speed',
-    text: 'Every page is a static file, so nobody waits for a server to build it. The homepage is about 15 KB of HTML, and my photo is sent in the size your screen needs.',
+    text: 'All pages are ready before you visit, so there is no waiting for a server. The homepage is about 15 KB of HTML, and you get my photo in the size your screen needs.',
   },
   {
     title: 'Structured data',
-    text: 'Each page tells Google in schema.org data (JSON-LD) what it is about: me and my job, my projects, and where the page sits in the site.',
+    text: 'Every page has some extra data for Google (schema.org, in JSON-LD) that says what it is about.',
   },
   {
     title: 'The basics',
-    text: 'Every page has its own title, description, link preview and canonical address. New pages end up in the sitemap.',
+    text: 'Every page has its own title, description, link preview and canonical address, and new pages end up in the sitemap.',
   },
   {
     title: 'AI search',
-    text: 'More and more people ask ChatGPT or Claude instead of Google. For them there is an llms.txt, a plain summary of the whole site.',
+    text: 'A lot of people ask ChatGPT or Claude these days instead of Google. For them there is an llms.txt, a summary of my site in plain text.',
   },
   {
     title: 'Accessibility',
-    text: 'You can use everything with just a keyboard. If you turned off animations on your device, they are off here too.',
+    text: 'Everything works with just your keyboard. If you turned off animations on your device, they are off here too.',
   },
 ]
 
@@ -90,8 +92,11 @@ export default function ThisSitePage() {
         <JsonLd data={labJsonLd('how-this-site-is-built')} />
         <div className="grid gap-6">
           <BackLink href="/lab">Lab</BackLink>
-          <PageHeader title="Then and now">
-            <p>I got my homepage from August 2023 running again and put it next to the one from today. In between are three years of evenings, first by hand and later with some help from Claude.</p>
+          <PageHeader title={page.title}>
+            <p>
+              I started this site in 2023 to learn Next.js, React, TypeScript and Tailwind CSS, and most of all to have a business card that is easy to find on Google. That first version was built completely by hand.
+              Now I have a creative AI buddy to build it with: Claude.
+            </p>
           </PageHeader>
           <ButtonLink href={REPO} icon={faGithub}>
             Read the code
@@ -138,7 +143,7 @@ export default function ThisSitePage() {
             ))}
           </ol>
           <p className="max-w-2xl text-pretty text-lg">
-            Claude is my buddy for this site now. We discuss ideas and build them together, and I decide what goes live.
+            Claude and I discuss ideas and build them together, and I decide what goes live.
           </p>
         </Block>
 

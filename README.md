@@ -9,7 +9,7 @@ The personal website of Kelvin Stuten, DevOps Tech Lead, live at **[kelvin.st](h
 - **Or tap**: on phones, buttons under the terminal run the most useful commands.
 - **Share a command**: the address follows what you run, so [kelvin.st/?cmd=hobbies](https://kelvin.st/?cmd=hobbies) opens with that command. Only a fixed list of commands works in a link.
 - **Hidden until you ask**: hobbies, favourites and tools only appear through a command, but are in the HTML so search engines can still read them.
-- **Projects**: my browser extensions at [/projects](https://kelvin.st/projects), each with its own page: screenshots, what was tricky to build and what happens with your data.
+- **Projects**: my browser extensions at [/projects](https://kelvin.st/projects), each with its own page: screenshots, how it works under the hood and what happens with your data.
 - **Lab**: how this site grew since 2023, the DevOps behind it and the apps I try out in my homelab, at [/lab](https://kelvin.st/lab).
 - **Menu in reach**: Home, Projects and Lab sit in the sidebar under my name; on phones a small menu bar slides in once you scroll past it.
 - **Collapsible sidebar**: the arrow on its edge folds the sidebar to icons on tablet and desktop, and the site remembers your choice. Open, it adapts to the height of the window, and so do the text and spacing of every page. On phones the profile fills the first screen.
