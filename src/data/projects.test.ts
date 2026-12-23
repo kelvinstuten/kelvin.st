@@ -6,7 +6,7 @@ import { projects } from './projects.ts'
 import { aboutById } from './about.ts'
 import { currentPage, pages } from './navigation.ts'
 import { projectDetails } from './projectDetails.ts'
-import { dailyApps, homelabGroups, labPages } from './lab.ts'
+import { dailyApps, homelabGroups, labPages, nextLabPage } from './lab.ts'
 
 describe('projects', () => {
   it('has unique slugs and exactly one featured project', () => {
@@ -74,6 +74,13 @@ describe('lab', () => {
   it('lists every page under /lab, and nothing else', () => {
     const folders = readdirSync('src/app/lab', { withFileTypes: true }).filter((entry) => entry.isDirectory())
     assert.deepEqual(folders.map((entry) => entry.name).sort(), labPages.map(({ slug }) => slug).sort())
+  })
+
+  it('leads past every page with the next links, and back to the start', () => {
+    const visited = [labPages[0].slug]
+    for (let i = 1; i < labPages.length; i++) visited.push(nextLabPage(visited[i - 1]).slug)
+    assert.deepEqual(visited, labPages.map(({ slug }) => slug))
+    assert.equal(nextLabPage(visited[visited.length - 1]).slug, visited[0])
   })
 
   it('takes the daily apps from the homelab list, so none is shown twice', () => {

@@ -1,8 +1,6 @@
 import Link from 'next/link'
-import Icon from '@/components/Icon'
-import { faArrowRight } from '@fortawesome/free-solid-svg-icons'
 import { faGithub } from '@fortawesome/free-brands-svg-icons'
-import { thenAndNow, labPages } from '@/data/lab'
+import { labPages, nextLabPage, thenAndNow } from '@/data/lab'
 import { pageMetadata } from '@/data/pageMetadata'
 import { labJsonLd } from '@/data/structuredData'
 import CompareSlider from '@/components/CompareSlider'
@@ -83,8 +81,7 @@ const seo = [
   },
 ]
 
-const devops = labPages.find(({ slug }) => slug === 'devops')!
-const next = labPages.find(({ slug }) => slug === 'homelab')!
+const next = nextLabPage('how-this-site-is-built')
 
 export default function ThisSitePage() {
   return (
@@ -150,14 +147,13 @@ export default function ThisSitePage() {
         </Block>
 
         <Block title="From push to live">
-          <p className="max-w-2xl text-pretty text-white/75">Every push goes through six checks, and Vercel and Cloudflare do the rest.</p>
-          <Link
-            href={`/lab/${devops.slug}`}
-            className="group inline-flex items-center gap-2 justify-self-start rounded font-semibold focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
-          >
-            <span className="underline decoration-white/30 underline-offset-4 transition-colors group-hover:decoration-white">{devops.title}</span>
-            <Icon icon={faArrowRight} className="text-xs transition-transform group-hover:translate-x-1 motion-reduce:transition-none" />
-          </Link>
+          <p className="max-w-2xl text-pretty text-white/75">
+            Every push goes through{' '}
+            <Link href="/lab/devops" className="rounded font-semibold text-white underline decoration-white/30 underline-offset-4 transition-colors hover:decoration-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
+              six checks
+            </Link>
+            , and Vercel and Cloudflare do the rest.
+          </p>
         </Block>
 
         <PageNav back={{ href: '/lab', name: 'Lab' }} next={{ href: `/lab/${next.slug}`, name: next.title }} />

@@ -1,5 +1,5 @@
 import { faGithub } from '@fortawesome/free-brands-svg-icons'
-import { dailyApps, figuresFrom, homelabGroups, labPages } from '@/data/lab'
+import { dailyApps, figuresFrom, homelabGroups, labPages, nextLabPage } from '@/data/lab'
 import { pageMetadata } from '@/data/pageMetadata'
 import { labJsonLd } from '@/data/structuredData'
 import JsonLd from '@/components/JsonLd'
@@ -13,7 +13,7 @@ export const metadata = pageMetadata({
   image: labPages.find(({ slug }) => slug === 'homelab')!.socialImage,
 })
 
-const next = labPages.find(({ slug }) => slug === 'how-this-site-is-built')!
+const next = nextLabPage('homelab')
 
 // The rest: everything that is not already shown under the daily apps
 const daily = dailyApps.flatMap(({ apps }) => apps)

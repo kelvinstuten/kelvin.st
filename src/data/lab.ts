@@ -20,6 +20,9 @@ export const labPages = [
   },
 ]
 
+// The page after this one, in the order of /lab; after the last one it starts again
+export const nextLabPage = (slug: string) => labPages[(labPages.findIndex((page) => page.slug === slug) + 1) % labPages.length]
+
 // The same homepage twice: commit 9f6d408 (August 2023) and today, both at 1440×900
 export const thenAndNow = [
   { year: '2023', src: '/images/lab/site-2023.jpg', alt: 'The homepage in August 2023: an older photo, and all skills in one long list' },

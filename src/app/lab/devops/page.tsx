@@ -1,5 +1,5 @@
 import { faGithub } from '@fortawesome/free-brands-svg-icons'
-import { ciSteps, labPages, route } from '@/data/lab'
+import { ciSteps, labPages, nextLabPage, route } from '@/data/lab'
 import { pageMetadata } from '@/data/pageMetadata'
 import { labJsonLd } from '@/data/structuredData'
 import JsonLd from '@/components/JsonLd'
@@ -7,7 +7,7 @@ import PageTransition from '@/components/PageTransition'
 import { BackLink, Block, ButtonLink, PageHeader, PageNav, Rows } from '@/components/ui'
 
 const page = labPages.find(({ slug }) => slug === 'devops')!
-const next = labPages.find(({ slug }) => slug === 'homelab')!
+const next = nextLabPage('devops')
 
 export const metadata = pageMetadata({
   path: '/lab/devops',
