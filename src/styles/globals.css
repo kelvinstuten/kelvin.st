@@ -43,6 +43,29 @@ html.dark {
   --main: #071a24;
 }
 
+/*
+  Tablet and desktop: in a low window the text and the space of every page get smaller together, like the sidebar.
+  From 1rem in windows of about 950px and higher, down to 0.875rem (14px). These are the values Tailwind's
+  classes (text-lg, p-5, gap-3) are built on, so the pages themselves need nothing for it.
+  svh, not dvh: nothing may move while the bars of a tablet browser slide away.
+*/
+@media (width >= 48rem) {
+  .custom-main {
+    --fit: clamp(0.875rem, 1.68svh, 1rem);
+    --spacing: calc(var(--fit) * 0.25);
+    --text-xs: max(0.6875rem, var(--fit) * 0.75);
+    --text-sm: calc(var(--fit) * 0.875);
+    --text-base: var(--fit);
+    --text-lg: calc(var(--fit) * 1.125);
+    --text-xl: calc(var(--fit) * 1.25);
+    --text-2xl: calc(var(--fit) * 1.5);
+    --text-3xl: calc(var(--fit) * 1.875);
+    --text-4xl: calc(var(--fit) * 2.25);
+    --text-5xl: calc(var(--fit) * 3);
+    font-size: var(--fit);
+  }
+}
+
 /* Sidebar: white by default, dark when toggled */
 .custom-sidebar {
   background-color: #ffffff;

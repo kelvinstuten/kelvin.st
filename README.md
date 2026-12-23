@@ -12,7 +12,7 @@ The personal website of Kelvin Stuten, DevOps Tech Lead, live at **[kelvin.st](h
 - **Projects**: my browser extensions at [/projects](https://kelvin.st/projects), each with its own page: screenshots, what was tricky to build and what happens with your data.
 - **Lab**: how this site grew since 2023, the DevOps behind it and the apps I try out in my homelab, at [/lab](https://kelvin.st/lab).
 - **Menu in reach**: Home, Projects and Lab sit in the sidebar under my name; on phones a small menu bar slides in once you scroll past it.
-- **Collapsible sidebar**: the arrow on its edge folds the sidebar to icons on tablet and desktop, and the site remembers your choice. Open, it adapts to the height of the window. On phones the profile fills the first screen.
+- **Collapsible sidebar**: the arrow on its edge folds the sidebar to icons on tablet and desktop, and the site remembers your choice. Open, it adapts to the height of the window, and so do the text and spacing of every page. On phones the profile fills the first screen.
 - **Moving background**: thin lines drift slowly behind every page and bend around the mouse. Every visit gets one of six patterns at random, from height lines to dunes, and keeps it from page to page.
 - **Light or dark**: follows your system setting. The button on my photo overrides it; switching back to your system's choice follows the system again.
 - **Fast and private**: statically rendered, images are served as AVIF/WebP, no cookies, and security headers.
