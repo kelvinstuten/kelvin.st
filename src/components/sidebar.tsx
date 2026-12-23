@@ -14,6 +14,9 @@ const BLUR = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAASABIAAD/wAARCAAKAAoDASI
 
 const section = 'mb-12 last-of-type:mb-0 place-content-center self-center mini:mb-4 mini:border-t mini:border-current/15 mini:pt-4'
 
+// Between the groups; folded, the groups have a border of their own
+const line = <hr className="mx-auto w-38 border-current/15 mini:hidden" />
+
 // `mini:` is the sidebar folded to icons. How the open one fits the height of the window is in globals.css.
 export default function Sidebar() {
   return (
@@ -41,11 +44,9 @@ export default function Sidebar() {
           <SidebarNav />
         </div>
       </div>
+      {line}
       <div className={section}>
-        <p id="follow" className="mb-2 text-center text-xl uppercase mini:sr-only">
-          Follow me on
-        </p>
-        <ul className="grid place-content-center gap-1.5" aria-labelledby="follow">
+        <ul className="grid place-content-center gap-1.5" aria-label="Social media">
           {SOCIALS.map(({ label, href }) => (
             <li key={label} className="font-bold">
               <a className={sidebarItem} href={href} target="_blank" rel="noopener noreferrer">
@@ -56,8 +57,8 @@ export default function Sidebar() {
           ))}
         </ul>
       </div>
+      {line}
       <div className={section}>
-        <p className="sidebar-hello mb-2 text-center uppercase mini:sr-only">or say hello!</p>
         <p className="grid place-content-center font-bold">
           <Link className={sidebarItem} href="/contact">
             <Icon className="text-3xl" icon={faEnvelope} />
